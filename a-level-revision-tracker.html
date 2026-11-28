@@ -108,11 +108,9 @@ nav button.on{color:var(--c);background:var(--fill)}
 .sheet p{margin:0;color:var(--fg2);font-size:14px}
 .sheet textarea{width:100%;min-height:160px;border:0;border-radius:12px;background:var(--fill);padding:12px;font:13px/1.4 ui-monospace,Menlo,monospace;resize:vertical}
 .sheet .foot{padding:0;justify-content:flex-end}
-.pace{display:block}
 .ph{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;font-size:14px}.ph span{color:var(--fg2)}
 .okc{color:var(--green)}.bad{color:var(--red)}
 .pbar{height:6px;border-radius:3px;background:var(--fill);margin:8px 0 6px;overflow:hidden}.pbar i{display:block;height:100%;background:var(--ac);border-radius:3px}
-.pace small{color:var(--fg2);font-size:13px;display:block}
 .rag{padding:14px 16px;display:grid;gap:12px}
 .rh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px;align-items:baseline}.rh b{font-size:17px}
 .lg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:var(--fg2)}
@@ -185,6 +183,32 @@ body.drag{user-select:none;-webkit-user-select:none;cursor:grabbing}
 .tpr.sec{padding-left:8px;font-weight:700;font-size:15px}
 .tpr i{flex:none;width:22px;height:22px;border-radius:6px;border:2px solid var(--fg2);display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:800;color:#fff}
 .tpr.on i,.tpr.some i{background:var(--ac);border-color:var(--ac)}.tpr span{flex:1;min-width:0}.tpr small{color:var(--fg2);font-size:12px;white-space:nowrap}
+/* Calmer look: quieter header, compact summary, muted secondary controls */
+.top{min-height:40px}.eye{font-size:12px;font-weight:600;letter-spacing:.05em;color:var(--fg2)}
+.tbtn{min-height:32px;padding:0 12px;font-size:14px;font-weight:500;color:var(--fg2)}
+h1{font-size:30px;font-weight:700;margin:0 0 14px}
+.rings{padding:12px 16px;gap:14px}.ring svg{width:46px;height:46px}.ring b{font-size:15px;font-weight:600}
+.row{min-height:46px;padding:6px 16px}.row label{font-weight:500;color:var(--fg2);font-size:15px;flex:0 0 auto}
+.row:has(#exam){flex-wrap:nowrap}.row input[type=date]{background:none;padding:4px 2px;min-height:34px;font-size:15px;color:var(--fg);flex:1 1 0;min-width:0;width:0}
+.days{font-size:13px}.days b{font-size:inherit;color:var(--fg);font-weight:600}
+.rag{padding:2px 16px 14px;gap:6px}.rag .sb{height:8px}
+.rgh{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;text-align:left}
+.rgt{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 10px}.rgt b{font-size:15px;font-weight:600}
+.rgt .sw{margin:0 3px 0 6px}.rgh[aria-expanded=true] .chev{transform:rotate(45deg)}
+.rsec{font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--fg2);margin-top:6px}
+.search{min-height:40px}.search input{min-height:40px}
+.grp{font-size:17px;font-weight:650;margin:20px 4px 4px}.grp small{font-size:11px;font-weight:600;color:var(--fg2)}
+.sh{min-height:52px}.sh .tt{font-weight:600}.sh.sub .tt{font-weight:500}
+.sh>.ib:not(.del),.pr>.ib:not(.added):not(.del){color:var(--fg2);font-size:21px;opacity:.75}
+.tsh b{font-size:15px;font-weight:600}.tsh{padding:4px 6px 4px 16px;min-height:48px;align-items:center}
+.donet{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;padding:0 16px;border-top:.5px solid var(--sep);font-size:14px;font-weight:600;color:var(--fg2);text-align:left}
+.donet span:first-of-type{flex:1}.donet.open .chev{transform:rotate(45deg)}
+.doneL .tk{opacity:.75}.empty.sm{padding:14px 16px;font-size:14px}
+.mday{display:grid;gap:8px;font-size:14px}.mday small{color:var(--fg2);font-size:13px}.mday .chips:empty{display:none}
+.two select{flex:1;min-width:0;border:0;border-radius:10px;background:var(--fill);padding:8px 10px;min-height:44px;font:inherit;color:inherit}
+.two .abtn{flex:none}
+#sch .card{max-height:calc(100dvh - 40px);overflow-y:auto;grid-template-columns:minmax(0,1fr)}
+.actb.rep{color:var(--fg2)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 
@@ -193,7 +217,7 @@ body.drag{user-select:none;-webkit-user-select:none;cursor:grabbing}
   <h1 id="ttl"></h1>
   <div class="stack" id="subj">
     <div class="card"><div class="rings" id="rings"></div>
-      <div class="row"><label for="exam">Exam date</label><input type="date" id="exam"><span class="days" id="days"></span></div><div class="row pace" id="pace"></div></div>
+      <div class="row"><label for="exam">Exam date</label><input type="date" id="exam"><span class="days" id="days"></span></div></div>
     <div class="card tests" id="tests"></div>
     <div class="card rag" id="rag"></div>
     <div class="search"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" style="color:var(--fg2)"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search spec points" autocomplete="off"></div>
@@ -208,7 +232,7 @@ body.drag{user-select:none;-webkit-user-select:none;cursor:grabbing}
 <div class="toast" id="toast"></div>
 <div class="sheet" id="tstS" hidden><div class="card"><h2 id="tsH">New test</h2><div class="two"><input id="tsn" placeholder="Test name, e.g. Mock 1" aria-label="Test name"><input type="date" id="tsd" aria-label="Test date"></div><div class="lrow tph"><b>Topics in this test</b><span><button class="lnk" data-a="tpall">Select all</button><button class="lnk" data-a="tpnone">Clear</button></span></div><div class="tpk" id="tsT"></div><div class="foot"><button class="abtn g" data-a="tsX">Cancel</button><button class="abtn" id="tsGo" data-a="tsSave">Save test</button></div></div></div>
 <div class="sheet" id="addS" hidden><div class="card"><h2 id="addH"></h2><p id="addT" class="addt"></p><div class="acts" id="addA"></div><p id="addP"></p><div class="foot"><button class="abtn g" data-a="addX">Cancel</button><button class="abtn" id="addGo" data-a="addSave">Add task</button></div></div></div>
-<div class="sheet" id="sch" hidden><div class="card"><h2 id="schH">Plan task</h2><p id="schT"></p><div class="chips" id="schQ"></div><div class="two"><input type="date" id="schD" aria-label="Date"><input type="time" id="schM" aria-label="Time (optional)"></div><label class="until" id="schUw" hidden>Spread until (optional)<input type="date" id="schU"><small>Leave blank to give every task the same day. Pick an end date to share the tasks out evenly between the two dates.</small></label><div class="foot"><button class="abtn r" data-a="schClr">Remove date</button><button class="abtn g" data-a="schX">Cancel</button><button class="abtn" data-a="schSave">Save</button></div></div></div>
+<div class="sheet" id="sch" hidden><div class="card"><h2 id="schH">Plan task</h2><p id="schT"></p><div class="chips" id="schQ"></div><div class="two"><input type="date" id="schD" aria-label="Date"><input type="time" id="schM" aria-label="Time (optional)"></div><div class="mday" id="schMw"><b>Also do it on</b><div class="chips" id="schL"></div><div class="two"><input type="date" id="schE" aria-label="Another day"><button class="abtn g" data-a="schAdd">Add day</button></div><div class="two"><select id="schR" aria-label="Repeat"><option value="">Don’t repeat</option><option value="1">Every day</option><option value="2">Every other day</option><option value="7">Every week</option></select><input type="date" id="schRU" aria-label="Repeat until"></div><small>Each day gets its own copy of the task, so you tick each day off separately.</small></div><label class="until" id="schUw" hidden>Spread until (optional)<input type="date" id="schU"><small>Leave blank to give every task the same day. Pick an end date to share the tasks out evenly between the two dates.</small></label><div class="foot"><button class="abtn r" data-a="schClr">Remove date</button><button class="abtn g" data-a="schX">Cancel</button><button class="abtn" data-a="schSave">Save</button></div></div></div>
 <div class="sheet" id="sheet" hidden><div class="card"><h2 id="shT"></h2><p id="shP"></p><textarea id="shX" spellcheck="false"></textarea><div class="foot"><button class="abtn g" data-a="shClose">Cancel</button><button class="abtn" id="shGo" data-a="shGo"></button></div></div></div>
 
 <script type="text/plain" id="d-m">
@@ -1127,10 +1151,12 @@ const CN=['Not rated','Red','Amber','Green'];
 function rag(a){const c=[0,0,0,0];a.forEach(n=>c[P(n.id).c||0]++);return c}
 function sbar(c,lab){const tot=c[0]+c[1]+c[2]+c[3]||1;return`<div class="sb" role="img" aria-label="${esc(lab)}: ${[1,2,3,0].map(i=>`${c[i]} ${CN[i].toLowerCase()}`).join(', ')}">${[1,2,3,0].filter(i=>c[i]).map(i=>`<i class="k${i}" style="flex-grow:${c[i]}" title="${CN[i]}: ${c[i]} (${Math.round(c[i]/tot*100)}%)"></i>`).join('')||'<i class="k0" style="flex-grow:1"></i>'}</div>`}
 const nums=c=>`<span class="nums"><b>${c[1]}</b> red · <b>${c[2]}</b> amber · <b>${c[3]}</b> green · ${c[0]} not rated</span>`;
-function renderRag(k){let h=`<div class="rh"><b>Confidence</b><div class="lg">${[1,2,3,0].map(i=>`<span><i class="sw k${i}"></i>${CN[i]}</span>`).join('')}</div></div>`;
- KS.forEach(x=>{const c=rag(pts({c:tree(x)}));h+=`<div class="rr${x==k?' cur':''}"><div class="rn"><span>${SUB[x].n}</span>${nums(c)}</div>${sbar(c,SUB[x].n)}</div>`});
- const o=U.open['rag'+k];h+=`<button class="more" data-a="tog" data-id="rag${k}" aria-expanded="${!!o}"><i class="chev"></i>${o?'Hide':'Show'} ${SUB[k].n} by section</button>`;
- if(o)tree(k).forEach(sec=>{const c=rag(pts(sec)),nm=(sec.g?sec.g.split('|')[0]+' · ':'')+sec.t.replace('|',' ');h+=`<div class="rr sm"><div class="rn"><span>${esc(nm)}</span><span class="nums"><b>${c[1]}</b> R · <b>${c[2]}</b> A · <b>${c[3]}</b> G · ${c[0]} –</span></div>${sbar(c,nm)}</div>`});
+function renderRag(k){const c=rag(pts({c:tree(k)})),o=U.open['rag'+k],dots=c=>`<span class="nums">${[1,2,3].map(i=>`<i class="sw k${i}"></i><b>${c[i]}</b>`).join(' ')}${c[0]?` · ${c[0]} not rated`:''}</span>`;
+ let h=`<button class="rgh" data-a="tog" data-id="rag${k}" aria-expanded="${!!o}" aria-label="${o?'Hide':'Show'} confidence details"><span class="rgt"><b>Confidence</b>${dots(c)}</span><i class="chev"></i></button>${sbar(c,SUB[k].n)}`;
+ if(o){h+=`<div class="lg">${[1,2,3,0].map(i=>`<span><i class="sw k${i}"></i>${CN[i]}</span>`).join('')}</div>`;
+  KS.filter(x=>x!=k).forEach(x=>{const c=rag(pts({c:tree(x)}));h+=`<div class="rr"><div class="rn"><span>${SUB[x].n}</span>${nums(c)}</div>${sbar(c,SUB[x].n)}</div>`});
+  h+=`<div class="rsec">${SUB[k].n} by section</div>`;
+  tree(k).forEach(sec=>{const c=rag(pts(sec)),nm=(sec.g?sec.g.split('|')[0]+' · ':'')+sec.t.replace('|',' ');h+=`<div class="rr sm"><div class="rn"><span>${esc(nm)}</span><span class="nums"><b>${c[1]}</b> R · <b>${c[2]}</b> A · <b>${c[3]}</b> G · ${c[0]} –</span></div>${sbar(c,nm)}</div>`})}
  $('rag').innerHTML=h}
 /* ---------- tests: date, topics, focus list ---------- */
 const testsOf=k=>S.tests.filter(x=>x.s==k).sort((a,b)=>(a.date||'9')<(b.date||'9')?-1:1);
@@ -1162,13 +1188,7 @@ function renderSubj(k){const t=tree(k),all=pts({c:t}),N=all.length||1,rd=all.fil
  $('rings').innerHTML=ring(pc(rd,N),'','Ready',`${rd} of ${all.length} points`)+(SUB[k].notes?ring(pc(nt,N),'rnote','Notes',`${nt} of ${all.length} done`):'');
  $('exam').value=S.exam[k]||'';const d=S.exam[k]?daysTo(S.exam[k]):null;
  $('days').innerHTML=d==null?'Pick a date':d>0?`<b>${d}</b> day${d==1?'':'s'} to go`:d==0?'<b>Today</b>':'Exam passed';
- const rem=all.length-rd;let pace;
- if(d==null)pace='<small>Set an exam date to see the pace you need.</small>';
- else if(!rem)pace='<div class="ph"><b class="okc">Every point is Ready</b></div>';
- else if(d<=0)pace=`<small>${rem} points not Ready yet.</small>`;
- else{const need=Math.ceil(rem/Math.max(d/7,1/7)),wk=all.filter(n=>(P(n.id).rt||0)>Date.now()-6048e5).length,on=wk>=need;
-  pace=`<div class="ph"><b class="${on?'okc':'bad'}">${on?'On track':'Behind'}</b><span>${wk} made Ready in the last 7 days · need ${need} a week</span></div><div class="pbar"><i style="width:${Math.min(100,wk/need*100)}%"></i></div><small>${on?`${rem} left with ${d} days to go. Keep this up.`:`Mark ${need-wk} more Ready this week to catch up. ${rem} left with ${d} days to go.`}</small>`}
- $('pace').innerHTML=pace;renderRag(k);renderTests(k);
+ renderRag(k);renderTests(k);
  $('flt').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.f==U.flt));
  const tf=(U.tf||{})[k],ft=tf&&S.tests.find(x=>x.id==tf);tfSet=ft?new Set(ft.topics):null;
  const searching=q||U.flt!='all'||tfSet;let h=ft?`<div class="card warn tfb"><span>Showing the ${ft.topics.length} topic${ft.topics.length==1?'':'s'} in <b>${esc(ft.name)}</b></span><button class="abtn g" data-a="tfilt" data-id="${ft.id}">Show all</button></div>`:'',g=null;
@@ -1187,8 +1207,12 @@ const actsFor=k=>['l',...(SUB[k].notes?['n']:[]),'q','r'];
 function linkTick(t){if(!t.pid||!t.act)return;const s=S.p[t.pid]=Object.assign({},S.p[t.pid]);
  if(t.d){t.prev=s[t.act]?1:0;s[t.act]=1;if(t.act=='r'){s.l=1;s.rt=s.rt||Date.now()}}else if(!t.prev){s[t.act]=0;if(t.act=='r')delete s.rt}}
 const tag=s=>`<em class="tag"><i style="background:var(--${s})"></i>${TL[s]}</em>`;
+/* finished tasks sink into a collapsible Done section at the bottom of each list */
+function withDone(L,key,fn){const o=L.filter(i=>!i.d),dn=L.filter(i=>i.d),op=U.open['dn:'+key];
+ return o.map(fn).join('')+(dn.length?`${o.length?'':'<div class="empty sm">All done here.</div>'}<button class="donet${op?' open':''}" data-a="tog" data-id="dn:${key}" aria-expanded="${!!op}"><i class="chev"></i><span>Done</span><span class="cnt full">${dn.length}</span></button>${op?`<div class="doneL">${dn.map(fn).join('')}</div>`:''}`:'')}
+function serBadge(i){if(!i.ser)return'';const L=S.todo.items.filter(x=>x.ser==i.ser).sort((a,b)=>(a.due||'9').localeCompare(b.due||'9'));return L.length>1?`<em class="actb rep" title="Repeated task">Day ${L.indexOf(i)+1}/${L.length}</em>`:''}
 function task(i,showTag,inDay){const ov=i.due&&!i.d&&i.due<today();
- return`<div class="tk${i.d?' d':''}" data-tid="${i.id}"><button class="hd" aria-label="Drag to move">${GRIP}</button><button class="ck" data-a="tick" data-id="${i.id}" aria-pressed="${!!i.d}" aria-label="Done"><i>${i.d?'✓':''}</i></button><span class="tx">${i.act?`<em class="actb">${ACT[i.act][1]}</em>`:''}${esc(showTag?i.t:i.t.replace(TL[i.s]+' · ',''))}${showTag?tag(i.s):''}</span><button class="due${i.due?' set':''}${ov?' ov':''}" data-a="sched" data-id="${i.id}">${inDay&&i.due?(i.tm||'Move'):i.due?fmtD(i.due)+(i.tm?' · '+i.tm:''):'Plan'}</button><button class="x" data-a="rmtask" data-id="${i.id}" aria-label="Delete task">×</button></div>`}
+ return`<div class="tk${i.d?' d':''}" data-tid="${i.id}"><button class="hd" aria-label="Drag to move">${GRIP}</button><button class="ck" data-a="tick" data-id="${i.id}" aria-pressed="${!!i.d}" aria-label="Done"><i>${i.d?'✓':''}</i></button><span class="tx">${i.act?`<em class="actb">${ACT[i.act][1]}</em>`:''}${serBadge(i)}${esc(showTag?i.t:i.t.replace(TL[i.s]+' · ',''))}${showTag?tag(i.s):''}</span><button class="due${i.due?' set':''}${ov?' ov':''}" data-a="sched" data-id="${i.id}">${inDay&&i.due?(i.tm||'Move'):i.due?fmtD(i.due)+(i.tm?' · '+i.tm:''):'Plan'}</button><button class="x" data-a="rmtask" data-id="${i.id}" aria-label="Delete task">×</button></div>`}
 const kidsOf=id=>S.todo.groups.filter(g=>g.p==id);
 function gItems(id,seen=new Set()){if(seen.has(id))return[];seen.add(id);return[...kidsOf(id).flatMap(g=>gItems(g.id,seen)),...S.todo.items.filter(i=>i.g==id)]}
 function descIds(id,seen=new Set()){if(seen.has(id))return[];seen.add(id);return[id,...kidsOf(id).flatMap(g=>descIds(g.id,seen))]}
@@ -1199,11 +1223,11 @@ function grp(g,d){const gi=gItems(g.id),dn=gi.filter(i=>i.d).length,o=U.open[g.i
  let h=`<div class="sh gh${o?' open':''}" data-drop="grp:${g.id}" data-gid="${g.id}"><button class="hd" aria-label="Drag group">${GRIP}</button>${sel?`<button class="ck gsel${on?' on':''}" data-a="csel" data-id="${g.id}" aria-pressed="${on}" aria-label="Select ${esc(g.name)}"><i>${on?'✓':''}</i></button>`:''}`;
  h+=renaming==g.id?`<input class="ed" data-e="gren" data-id="${g.id}" value="${esc(g.name)}" aria-label="Group name">`:`<button class="tt" data-a="${sel?'csel':'tog'}" data-id="${g.id}" aria-expanded="${!!o}">${sel?'':'<i class="chev"></i>'}<span>${esc(g.name)}${kids.length?`<em class="tag">${kids.length} group${kids.length==1?'':'s'}</em>`:''}</span></button><span class="cnt${gi.length&&dn==gi.length?' full':''}">${dn}/${gi.length}</span>`;
  h+=`<button class="due${ds.set?' set':''}${ds.ov?' ov':''}" data-a="gsched" data-id="${g.id}" aria-label="Plan dates for ${esc(g.name)}">${ds.t}</button></div>`;
- if(o&&!sel)h+=`<div class="pts">${kids.map(c=>`<div class="ng${U.open[c.id]?' open':''}">${grp(c,d+1)}</div>`).join('')}${own.map(i=>task(i)).join('')}<div class="add"><input class="ed" id="gt-${g.id}" placeholder="Add a task to this group" data-enter="addgt" data-id="${g.id}"><button class="abtn" data-a="addgt" data-id="${g.id}">Add</button></div><div class="gact"><button class="lnk" data-a="gren" data-id="${g.id}">${renaming==g.id?'Done':'Rename'}</button>${kids.length?`<button class="lnk" data-a="gsplit" data-id="${g.id}">Split up</button>`:''}${g.p?`<button class="lnk" data-a="gout" data-id="${g.id}">Move out</button>`:''}<button class="lnk red${armed=='g'+g.id?' arm':''}" data-a="gdel" data-id="${g.id}">${armed=='g'+g.id?`Delete ${gi.length} task${gi.length==1?'':'s'}?`:'Delete'}</button></div></div>`;
+ if(o&&!sel)h+=`<div class="pts">${kids.map(c=>`<div class="ng${U.open[c.id]?' open':''}">${grp(c,d+1)}</div>`).join('')}${withDone(own,g.id,i=>task(i))}<div class="add"><input class="ed" id="gt-${g.id}" placeholder="Add a task to this group" data-enter="addgt" data-id="${g.id}"><button class="abtn" data-a="addgt" data-id="${g.id}">Add</button></div><div class="gact"><button class="lnk" data-a="gren" data-id="${g.id}">${renaming==g.id?'Done':'Rename'}</button>${kids.length?`<button class="lnk" data-a="gsplit" data-id="${g.id}">Split up</button>`:''}${g.p?`<button class="lnk" data-a="gout" data-id="${g.id}">Move out</button>`:''}<button class="lnk red${armed=='g'+g.id?' arm':''}" data-a="gdel" data-id="${g.id}">${armed=='g'+g.id?`Delete ${gi.length} task${gi.length==1?'':'s'}?`:'Delete'}</button></div></div>`;
  return h}
 /* To do views: Today and This weekend list tasks by day; All is the full list by subject and group */
 function dayCard(d,L){const byD=(a,b)=>((a.d?1:0)-(b.d?1:0))||(a.tm||'99').localeCompare(b.tm||'99');L=L.slice().sort(byD);const dn=L.filter(i=>i.d).length;
- return`<div class="lbl lrow"><span>${fmtD(d,1)}${d==today()?' · Today':''}</span>${L.length?`<span class="cnt${dn==L.length?' full':''}">${dn}/${L.length} done</span>`:''}</div><div class="card">${L.length?L.map(i=>task(i,1)).join(''):'<div class="empty">Nothing planned for this day. Plan tasks from the Plan tab or a task’s Plan button.</div>'}</div>`}
+ return`<div class="lbl lrow"><span>${fmtD(d,1)}${d==today()?' · Today':''}</span>${L.length?`<span class="cnt${dn==L.length?' full':''}">${dn}/${L.length} done</span>`:''}</div><div class="card">${L.length?withDone(L,'d'+d,i=>task(i,1)):'<div class="empty">Nothing planned for this day. Plan tasks from the Plan tab or a task’s Plan button.</div>'}</div>`}
 function renderTodo(){const T=S.todo,k=U.tt,its=T.items.filter(i=>i.s==k),loose=its.filter(i=>!i.g),tv=U.tv||'a',t=today();
  const vseg=`<div class="seg">${[['t','Today'],['w','This weekend'],['a','All']].map(([v,l])=>`<button class="${tv==v?'on':''}" data-a="tv" data-v="${v}" aria-pressed="${tv==v}">${l}</button>`).join('')}</div>`;
  if(tv!='a'){let h=vseg;
@@ -1212,7 +1236,7 @@ function renderTodo(){const T=S.todo,k=U.tt,its=T.items.filter(i=>i.s==k),loose=
   $('todo').innerHTML=`<div class="stack nodrag">${h}</div>`;return}
  let h=vseg+`<div class="seg tseg">${TK.map(x=>{const n=T.items.filter(i=>i.s==x&&!i.d).length;return`<button class="${x==k?'on':''}" data-a="tt" data-t="${x}" data-drop="sub:${x}"><i style="background:var(--${x})"></i>${TL[x]}${n?` <span class="n">${n}</span>`:''}</button>`}).join('')}</div>`;
  h+=`<div class="card"><div class="add" style="border:0;padding-left:12px"><input class="ed" id="nt" placeholder="Add a ${k=='g'?'general':TL[k]} task" data-enter="addtask"><button class="abtn" data-a="addtask">Add</button></div></div>`;
- h+=`<div class="lbl">Tasks</div><div class="card" data-drop="loose">${loose.length?loose.map(i=>task(i)).join(''):'<div class="empty">Nothing here yet. Add a task above'+(k=='g'?'.':', or tap + on any spec point.')+'</div>'}</div>`;
+ h+=`<div class="lbl">Tasks</div><div class="card" data-drop="loose">${loose.length?withDone(loose,'l'+k,i=>task(i)):'<div class="empty">Nothing here yet. Add a task above'+(k=='g'?'.':', or tap + on any spec point.')+'</div>'}</div>`;
  const tops=T.groups.filter(g=>g.s==k&&!g.p),nsel=tops.filter(g=>csel.has(g.id)).length;
  h+=`<div class="lbl lrow" data-drop="grptop"><span>Groups</span>${tops.length>1||combine?`<button class="lnk" data-a="combine">${combine?'Cancel':'Combine groups'}</button>`:''}</div>`;
  h+=combine?`<div class="card"><p class="hint in" style="padding-top:12px">Tick the groups to put inside one big group. Nothing inside them changes.</p><div class="add" style="border:0;padding-left:12px"><input class="ed" id="cn" placeholder="Big group name, e.g. Electricity" data-enter="docombine"><button class="abtn" data-a="docombine"${nsel?'':' disabled'}>Combine ${nsel}</button></div></div>`
@@ -1232,9 +1256,9 @@ function planItems(list,commit){const per=S.plan.per,t=today(),load={},out=[];S.
   load[best]=(load[best]||0)+1;out.push([i,best]);if(commit){i.due=best;i.ap=1}});return out}
 function rootOf(gid){let g=S.todo.groups.find(x=>x.id==gid),n=0;while(g&&g.p&&n++<9){const p=S.todo.groups.find(x=>x.id==g.p);if(!p)break;g=p}return g}
 function dayGrp(g,its,d){const kids=d<8?kidsOf(g.id).map(c=>{const ids=descIds(c.id);return[c,its.filter(i=>ids.includes(i.g))]}).filter(x=>x[1].length):[],own=its.filter(i=>i.g==g.id),dn=its.filter(i=>i.d).length,all=dn==its.length,o=U.open['d'+g.id],tm=its.map(i=>i.tm).filter(Boolean).sort()[0];
- return`<div class="sh gh dg${o?' open':''}" data-gid="${g.id}"><button class="hd" aria-label="Drag group to another day">${GRIP}</button><button class="ck${all?' on':''}" data-a="dgtick" data-id="${g.id}" aria-pressed="${all}" aria-label="Mark all of ${esc(g.name)} done for this day"><i>${all?'✓':''}</i></button><button class="tt" data-a="tog" data-id="d${g.id}" aria-expanded="${!!o}"><i class="chev"></i><span>${esc(g.name)}<em class="tag">${d?'':`<i style="background:var(--${g.s})"></i>${TL[g.s]} · `}${its.length} task${its.length==1?'':'s'}${kids.length?` in ${kids.length} group${kids.length==1?'':'s'}`:''}${tm?' · from '+tm:''}</em></span></button><span class="cnt${all?' full':''}">${dn}/${its.length}</span></div>${o?`<div class="pts">${kids.map(([c,ci])=>`<div class="ng${U.open['d'+c.id]?' open':''}">${dayGrp(c,ci,d+1)}</div>`).join('')}${own.map(i=>task(i,0,1)).join('')}</div>`:''}`}
-function dayList(dl){const out=[],seen={};dl.forEach(i=>{const r=i.g&&rootOf(i.g);if(!r)return out.push({i});if(!seen[r.id])out.push(seen[r.id]={g:r,its:[]});seen[r.id].its.push(i)});
- return out.map(e=>e.i?task(e.i,1,1):`<div class="dgw">${dayGrp(e.g,e.its,0)}</div>`).join('')}
+ return`<div class="sh gh dg${o?' open':''}" data-gid="${g.id}"><button class="hd" aria-label="Drag group to another day">${GRIP}</button><button class="ck${all?' on':''}" data-a="dgtick" data-id="${g.id}" aria-pressed="${all}" aria-label="Mark all of ${esc(g.name)} done for this day"><i>${all?'✓':''}</i></button><button class="tt" data-a="tog" data-id="d${g.id}" aria-expanded="${!!o}"><i class="chev"></i><span>${esc(g.name)}<em class="tag">${d?'':`<i style="background:var(--${g.s})"></i>${TL[g.s]} · `}${its.length} task${its.length==1?'':'s'}${kids.length?` in ${kids.length} group${kids.length==1?'':'s'}`:''}${tm?' · from '+tm:''}</em></span></button><span class="cnt${all?' full':''}">${dn}/${its.length}</span></div>${o?`<div class="pts">${kids.map(([c,ci])=>`<div class="ng${U.open['d'+c.id]?' open':''}">${dayGrp(c,ci,d+1)}</div>`).join('')}${withDone(own,'g'+g.id+U.day,i=>task(i,0,1))}</div>`:''}`}
+function dayList(dl){const out=[],seen={},dn=dl.filter(i=>!(i.g&&rootOf(i.g))&&i.d);dl.forEach(i=>{const r=i.g&&rootOf(i.g);if(!r){if(!i.d)out.push({i});return}if(!seen[r.id])out.push(seen[r.id]={g:r,its:[]});seen[r.id].its.push(i)});
+ return out.map(e=>e.i?task(e.i,1,1):`<div class="dgw">${dayGrp(e.g,e.its,0)}</div>`).join('')+(dn.length?withDone(dn,'c'+U.day,i=>task(i,1,1)):'')}
 function renderCal(){const t=today();if(!U.mon)U.mon=t.slice(0,7);if(!U.day)U.day=t;
  const [y,m]=U.mon.split('-').map(Number),first=new Date(y,m-1,1),start=new Date(y,m-1,1-((first.getDay()+6)%7)),T=S.todo.items,by={},ex={};
  T.forEach(i=>{if(i.due)(by[i.due]=by[i.due]||[]).push(i)});KS.forEach(k=>{if(S.exam[k])(ex[S.exam[k]]=ex[S.exam[k]]||[]).push(k)});const tx={};S.tests.forEach(x=>{if(x.date)(tx[x.date]=tx[x.date]||[]).push(x)});
@@ -1299,7 +1323,7 @@ const A={
  addtask:()=>{const v=val('nt');if(!v)return;S.todo.items.push({id:uid(),t:v,s:U.tt,d:0});save();render();$('nt').focus()},
  addgt:e=>{const g=e.dataset.id,v=val('gt-'+g);if(!v)return;S.todo.items.push({id:uid(),t:v,g,s:S.todo.groups.find(x=>x.id==g).s,d:0});save();render();$('gt-'+g).focus()},
  addgrp:()=>{const v=val('ng');if(!v)return;const g={id:uid(),name:v,s:U.tt};S.todo.groups.push(g);U.open[g.id]=1;saveUI();save();render()},
- tick:e=>{const t=S.todo.items.find(i=>i.id==e.dataset.id);if(t){t.d=t.d?0:1;linkTick(t);if(t.fid){const f=findF(t.fid)[1];if(f)f.d=t.d}if(t.d&&t.act&&t.pid)toast(`${ACT[t.act][1]} ticked off on the ${TL[t.s]} spec point`);save();render()}},
+ tick:e=>{const t=S.todo.items.find(i=>i.id==e.dataset.id);if(t){t.d=t.d?0:1;linkTick(t);if(t.fid){const f=findF(t.fid)[1];if(f)f.d=t.d}if(t.d&&t.act&&t.pid)toast(`${ACT[t.act][1]} ticked off. Moved to Done.`);else if(t.d)toast('Moved to Done');save();render()}},
  rmtask:e=>{S.todo.items=S.todo.items.filter(i=>i.id!=e.dataset.id);save();render()},
  gren:e=>{if(renaming==e.dataset.id)commitG($('todo').querySelector('[data-e=gren]'));else{renaming=e.dataset.id;render()}},
  gdel:e=>{const g=e.dataset.id;if(!arm('g'+g))return;const ids=new Set(descIds(g));S.todo.groups=S.todo.groups.filter(x=>!ids.has(x.id));S.todo.items=S.todo.items.filter(i=>!ids.has(i.g));save();toast('Group deleted');render()},
@@ -1338,7 +1362,15 @@ const A={
   if(!d)its.forEach(i=>{delete i.due;delete i.tm;delete i.ap});
   else if(u&&u>d){const n=daysTo(u)-daysTo(d)+1;its.forEach((i,x)=>{i.due=addD(d,Math.floor(x*n/its.length));i.tm=tm;delete i.ap});toast(`Spread ${its.length} task${its.length==1?'':'s'} from ${fmtD(d)} to ${fmtD(u)}`)}
   else{its.forEach(i=>{i.due=d;i.tm=tm;delete i.ap});toast(`Planned ${its.length} task${its.length==1?'':'s'} for ${fmtD(d)}`)}save();hide('sch');return render()}
-  const i=S.todo.items.find(x=>x.id==schId);if(i){const d=$('schD').value;if(d){i.due=d;i.tm=$('schM').value;delete i.ap;toast(`Planned for ${fmtD(d)}`)}else{delete i.due;delete i.tm}save()}hide('sch');render()},
+  const i=S.todo.items.find(x=>x.id==schId);if(i){let d0=$('schD').value;const ds=new Set(extraD),rp=+$('schR').value,ru=$('schRU').value;
+   if(rp&&d0&&ru>d0)for(let x=addD(d0,rp);x<=ru;x=addD(x,rp))ds.add(x);if(!d0&&ds.size){d0=[...ds].sort()[0]}ds.delete(d0);
+   if(d0){i.due=d0;i.tm=$('schM').value;delete i.ap;let n=0;
+    if(ds.size){const ser=i.ser||(i.ser=uid()),at=S.todo.items.indexOf(i)+1,add=[];
+     [...ds].sort().forEach(x=>{if(S.todo.items.some(y=>y.ser==ser&&y.due==x))return;const c={id:uid(),t:i.t,s:i.s,d:0,due:x,ser};['g','pid','act','tm'].forEach(f=>{if(i[f]!=null)c[f]=i[f]});add.push(c);n++});
+     S.todo.items.splice(at,0,...add)}
+    toast(n?`Planned on ${n+1} days, starting ${fmtD(d0)}`:`Planned for ${fmtD(d0)}`)}else{delete i.due;delete i.tm}save()}hide('sch');render()},
+ schAdd:()=>{const v=$('schE').value;if(!v)return $('schE').focus();extraD.add(v);$('schE').value='';renderExtra()},
+ schDel:e=>{extraD.delete(e.dataset.d);renderExtra()},
  schClr:()=>{if(schG){gItems(schId).forEach(i=>{if(!i.d){delete i.due;delete i.tm;delete i.ap}});save();hide('sch');return render()}const i=S.todo.items.find(x=>x.id==schId);if(i){delete i.due;delete i.tm;delete i.ap;save()}hide('sch');render()},
  schX:()=>hide('sch'),
  copy:()=>{const txt=JSON.stringify(S);const fb=()=>sheet('Copy backup','Select all and copy this text, then keep it somewhere safe.',txt,null);
@@ -1353,8 +1385,9 @@ function openSched(id,isG){const g=isG&&S.todo.groups.find(x=>x.id==id),i=!isG&&
  const Q=[['Suggested · '+fmtD(sug),sug],['Today',t],['Tomorrow',addD(t,1)],['Saturday',addD(t,(6-dow+7)%7||7)],['Next Monday',addD(t,(8-dow)%7||7)]];
  $('schH').textContent=g?'Plan group':'Plan task';$('schT').textContent=g?`${its.length} unfinished task${its.length==1?'':'s'} in ${g.name}${kidsOf(id).length?', including its smaller groups':''}.`:i.t;
  const seen=new Set();$('schQ').innerHTML=Q.filter(([l,d])=>!seen.has(d)&&seen.add(d)).map(([l,d])=>`<button data-a="schQ" data-d="${d}" class="${(cur||'')==d?'on':''}">${esc(l)}</button>`).join('');
- $('schUw').hidden=!g;$('schU').value='';$('schD').value=cur||'';$('schM').value=g?'':i.tm||'';$('sch').hidden=false}
-let addCtx=null;
+ $('schUw').hidden=!g;$('schMw').hidden=!!g;extraD.clear();renderExtra();$('schE').value='';$('schR').value='';$('schRU').value='';$('schU').value='';$('schD').value=cur||'';$('schM').value=g?'':i.tm||'';$('sch').hidden=false}
+let addCtx=null;const extraD=new Set();
+function renderExtra(){$('schL').innerHTML=[...extraD].sort().map(x=>`<button class="on" data-a="schDel" data-d="${x}" aria-label="Remove ${fmtD(x,1)}">${fmtD(x)} ×</button>`).join('')}
 function addBtn(){const n=$('addA').querySelectorAll('.on').length,ex=addCtx&&addCtx.has;$('addGo').disabled=!n&&!ex;$('addGo').textContent=ex?'Save':n>1?`Add ${n} tasks`:'Add task'}
 function openAdd(k,pid,sec,tid){let title,has=[];const tx=tid&&S.tests.find(x=>x.id==tid);if(tx){const c=testSubs(tx).reduce((a,[s,u])=>a+u.c.length,0);title=`${tx.name} · ${c} spec point${c==1?'':'s'}`}else if(pid){const sub=parentOf(k,pid),n=sub.c.find(x=>x.id==pid);title=label(k,n,sub).replace(SUB[k].n+' · ','');has=S.todo.items.filter(i=>i.pid==pid&&i.act&&!i.d).map(i=>i.act)}
  else{const r=find(k,sec,1);if(!r)return;const c=pts(r.n).length;title=`${r.n.t.replace('|',' – ')} · ${c} spec point${c==1?'':'s'}`}
@@ -1414,6 +1447,7 @@ function push(){if(!doc)return;clearTimeout(pT);pT=setTimeout(async()=>{if(busy)
 render();
 })();
 </script>
+
 
 
 </body>
