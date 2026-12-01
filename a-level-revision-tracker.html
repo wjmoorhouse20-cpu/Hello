@@ -11,9 +11,9 @@
 <style>
 /* Layout: iOS grouped-list app — large-title header, white rounded cards on grey, floating frosted tab bar */
 :root{--bg:#F2F2F7;--card:#FFFFFF;--fg:#000000;--fg2:rgba(60,60,67,.62);--sep:rgba(60,60,67,.16);--fill:rgba(118,118,128,.12);--bar:rgba(250,250,252,.74);--shadow:0 8px 30px rgba(0,0,0,.10);
---m:#007AFF;--p:#5856D6;--e:#0E9AA7;--t:#FF8A00;--g:#8E8E93;--c:#E0245E;--red:#D92D20;--amber:#E0A000;--green:#1B7F3B;--ac:var(--m);--ff:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",Roboto,system-ui,sans-serif;--fd:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Segoe UI",Roboto,system-ui,sans-serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000000;--card:#1C1C1E;--fg:#FFFFFF;--fg2:rgba(235,235,245,.6);--sep:rgba(84,84,88,.55);--fill:rgba(118,118,128,.26);--bar:rgba(28,28,30,.72);--shadow:0 8px 30px rgba(0,0,0,.6);--m:#0A84FF;--p:#7D7AFF;--e:#3CC8D2;--t:#FF9F0A;--g:#98989D;--c:#FF4F7E;--red:#EF4B3F;--amber:#E8AE1A;--green:#24914A;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#000000;--card:#1C1C1E;--fg:#FFFFFF;--fg2:rgba(235,235,245,.6);--sep:rgba(84,84,88,.55);--fill:rgba(118,118,128,.26);--bar:rgba(28,28,30,.72);--shadow:0 8px 30px rgba(0,0,0,.6);--m:#0A84FF;--p:#7D7AFF;--e:#3CC8D2;--t:#FF9F0A;--g:#98989D;--c:#FF4F7E;--red:#EF4B3F;--amber:#E8AE1A;--green:#24914A;color-scheme:dark}
+--m:#007AFF;--p:#5856D6;--e:#0E9AA7;--t:#FF8A00;--g:#8E8E93;--c:#E0245E;--x:#9B51E0;--red:#D92D20;--amber:#E0A000;--green:#1B7F3B;--ac:var(--m);--ff:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",Roboto,system-ui,sans-serif;--fd:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Segoe UI",Roboto,system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000000;--card:#1C1C1E;--fg:#FFFFFF;--fg2:rgba(235,235,245,.6);--sep:rgba(84,84,88,.55);--fill:rgba(118,118,128,.26);--bar:rgba(28,28,30,.72);--shadow:0 8px 30px rgba(0,0,0,.6);--m:#0A84FF;--p:#7D7AFF;--e:#3CC8D2;--t:#FF9F0A;--g:#98989D;--c:#FF4F7E;--x:#B57BFF;--red:#EF4B3F;--amber:#E8AE1A;--green:#24914A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#000000;--card:#1C1C1E;--fg:#FFFFFF;--fg2:rgba(235,235,245,.6);--sep:rgba(84,84,88,.55);--fill:rgba(118,118,128,.26);--bar:rgba(28,28,30,.72);--shadow:0 8px 30px rgba(0,0,0,.6);--m:#0A84FF;--p:#7D7AFF;--e:#3CC8D2;--t:#FF9F0A;--g:#98989D;--c:#FF4F7E;--x:#B57BFF;--red:#EF4B3F;--amber:#E8AE1A;--green:#24914A;color-scheme:dark}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 body{background:var(--bg);color:var(--fg);font:16px/1.38 var(--ff);margin:0;-webkit-font-smoothing:antialiased}
@@ -275,6 +275,16 @@ nav button.on{background:color-mix(in srgb,var(--c) 14%,transparent)}
 .acts button{border-radius:18px}
 .tile,.tpk{border-radius:18px}
 .warn{border-radius:var(--r)}
+nav{transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .25s}
+nav.hid{transform:translate(-50%,calc(100% + 24px + env(safe-area-inset-bottom,0px)));opacity:0;pointer-events:none}
+.navh{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:21;width:72px;height:30px;border-radius:999px;display:grid;place-items:center;background:var(--glass);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);box-shadow:0 6px 20px rgba(0,0,0,.14),inset 0 0 0 .5px var(--hair)}
+.navh i{width:28px;height:5px;border-radius:3px;background:var(--fg2)}
+.uprow{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:6px 16px;border-top:.5px solid var(--sep);text-align:left}
+.uprow .tx{flex:1;min-width:0;display:grid}.uprow .tx b{font-size:15px;font-weight:600}.uprow .tag{margin:1px 0 0}.uprow .chev{transform:rotate(-45deg)}
+.upd{flex:none;width:46px;height:46px;border-radius:14px;background:var(--fill);display:grid;place-items:center;align-content:center;line-height:1.05}
+.upd b{font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}.upd small{font-size:10px;color:var(--fg2)}
+#tsup{padding-bottom:4px}
+nav button{font-size:10px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 
@@ -284,8 +294,6 @@ nav button.on{background:color-mix(in srgb,var(--c) 14%,transparent)}
   <div class="stack" id="subj">
     <div class="card"><div class="rings" id="rings"></div>
       <div class="row"><label for="exam">Exam date</label><input type="date" id="exam"><span class="days" id="days"></span></div></div>
-    <div class="card tests" id="tests"></div>
-    <div class="card results" id="results" hidden></div>
     <div class="card rag" id="rag"></div>
     <div class="search"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" style="color:var(--fg2)"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search spec points" autocomplete="off"></div>
     <div class="seg" id="flt"><button data-a="flt" data-f="all">All</button><button data-a="flt" data-f="nl">Not learnt yet</button><button data-a="flt" data-f="rv">To revise</button></div>
@@ -293,9 +301,11 @@ nav button.on{background:color-mix(in srgb,var(--c) 14%,transparent)}
   </div>
   <div class="stack" id="todo" hidden></div>
   <div class="stack" id="cal" hidden></div>
+  <div class="stack" id="tsx" hidden><div class="seg tseg" id="tseg"></div><div class="card" id="tsup" hidden></div><div class="card tests" id="tests"></div><div class="card results" id="results" hidden></div></div>
   <div class="card" style="margin-top:20px"><div class="foot"><button class="abtn g" data-a="copy">Copy backup</button><button class="abtn g" data-a="restore">Restore backup</button><button class="abtn r" id="untick" data-a="untick" hidden>Untick all</button></div><div class="sync" id="sync"><i></i>Saved on this device</div></div>
 </div>
 <nav id="nav"></nav>
+<button class="navh" id="navh" hidden aria-label="Show tab bar" aria-controls="nav" aria-expanded="false"><i></i></button>
 <div class="toast" id="toast"></div>
 <div class="sheet" id="tstS" hidden><div class="card"><h2 id="tsH">New test</h2><div class="two"><input id="tsn" placeholder="Test name, e.g. Mock 1" aria-label="Test name"><input type="date" id="tsd" aria-label="Test date"></div><div class="lrow tph"><b>Topics in this test</b><span><button class="lnk" data-a="tpall">Select all</button><button class="lnk" data-a="tpnone">Clear</button></span></div><div class="tpk" id="tsT"></div><div class="foot"><button class="abtn g" data-a="tsX">Cancel</button><button class="abtn" id="tsGo" data-a="tsSave">Save test</button></div></div></div>
 <div class="sheet" id="addS" hidden><div class="card"><h2 id="addH"></h2><p id="addT" class="addt"></p><div class="acts" id="addA"></div><p id="addP"></p><div class="foot"><button class="abtn g" data-a="addX">Cancel</button><button class="abtn" id="addGo" data-a="addSave">Add task</button></div></div></div>
@@ -1167,9 +1177,9 @@ Evaluation: theoretical causes and corrections for each weakness (25 marks)
 
 <script>
 (()=>{
-const SUB={m:{n:'Maths',eye:'Edexcel · 9MA0',notes:0},p:{n:'Physics',eye:'OCR A · H556',notes:1},e:{n:'PE',eye:'AQA · 7582',notes:1},t:{n:'To do',eye:'Your list'},c:{n:'Plan',eye:'Smart calendar'}};
+const SUB={m:{n:'Maths',eye:'Edexcel · 9MA0',notes:0},p:{n:'Physics',eye:'OCR A · H556',notes:1},e:{n:'PE',eye:'AQA · 7582',notes:1},x:{n:'Tests',eye:'Scores and topics'},t:{n:'To do',eye:'Your list'},c:{n:'Plan',eye:'Smart calendar'}};
 const KS=['m','p','e'],TK=['g','m','p','e'],TL={g:'General',m:'Maths',p:'Physics',e:'PE'};
-const ICON={m:'<path d="M5 12h14M12 5v14"/><circle cx="12" cy="12" r="9.5"/>',p:'<circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="9.5" ry="4"/><ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(120 12 12)"/>',e:'<circle cx="13.5" cy="4.5" r="2"/><path d="m7 21 3-7 3 3v5M6 12l3-4 5 1 3 4M10 14l-4 1"/>',t:'<path d="m4 7 2 2 4-4M4 16l2 2 4-4M13 7h7M13 16h7"/>',c:'<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>'};
+const ICON={x:'<path d="M8 4h8l1 2h1.5A1.5 1.5 0 0 1 20 7.5v12A1.5 1.5 0 0 1 18.5 21h-13A1.5 1.5 0 0 1 4 19.5v-12A1.5 1.5 0 0 1 5.5 6H7z"/><path d="M8 16l2.5-3 2 2 3.5-4.5"/>',m:'<path d="M5 12h14M12 5v14"/><circle cx="12" cy="12" r="9.5"/>',p:'<circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="9.5" ry="4"/><ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="4" transform="rotate(120 12 12)"/>',e:'<circle cx="13.5" cy="4.5" r="2"/><path d="m7 21 3-7 3 3v5M6 12l3-4 5 1 3 4M10 14l-4 1"/>',t:'<path d="m4 7 2 2 4-4M4 16l2 2 4-4M13 7h7M13 16h7"/>',c:'<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/>'};
 const GRIP='<svg width="14" height="20" viewBox="0 0 14 20" fill="currentColor" aria-hidden="true"><circle cx="4" cy="4" r="1.7"/><circle cx="10" cy="4" r="1.7"/><circle cx="4" cy="10" r="1.7"/><circle cx="10" cy="10" r="1.7"/><circle cx="4" cy="16" r="1.7"/><circle cx="10" cy="16" r="1.7"/></svg>';
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const uid=()=>Math.random().toString(36).slice(2,9);
@@ -1285,7 +1295,7 @@ function renderSubj(k){const t=tree(k),all=pts({c:t}),N=all.length||1,rd=all.fil
  $('rings').innerHTML=ring(pc(rd,N),'','Ready',`${rd} of ${all.length} points`)+(SUB[k].notes?ring(pc(nt,N),'rnote','Notes',`${nt} of ${all.length} done`):'');
  $('exam').value=S.exam[k]||'';const d=S.exam[k]?daysTo(S.exam[k]):null;
  $('days').innerHTML=d==null?'Pick a date':d>0?`<b>${d}</b> day${d==1?'':'s'} to go`:d==0?'<b>Today</b>':'Exam passed';
- renderRag(k);renderTests(k);renderResults(k);
+ renderRag(k);
  $('flt').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.f==U.flt));
  const tf=(U.tf||{})[k],ft=tf&&S.tests.find(x=>x.id==tf);tfSet=ft?new Set(ft.topics):null;
  const searching=q||U.flt!='all'||tfSet;let h=ft?`<div class="card warn tfb"><span>Showing the ${ft.topics.length} topic${ft.topics.length==1?'':'s'} in <b>${esc(ft.name)}</b></span><button class="abtn g" data-a="tfilt" data-id="${ft.id}">Show all</button></div>`:'',g=null;
@@ -1378,20 +1388,27 @@ function renderCal(){const t=today();if(!U.mon)U.mon=t.slice(0,7);if(!U.day)U.da
  h+=`<div class="lbl">Unplanned</div><div class="card" data-drop="unsched">${un.length?un.map(i=>task(i,1)).join(''):'<div class="empty">Every task has a day. Drag a task here to unplan it.</div>'}</div><p class="hint">Drag a task onto a day in the calendar, or tap its Plan button to pick a date and time.</p>`;
  $('cal').innerHTML=h}
 /* ---------- render ---------- */
-function render(){const k=U.tab,isT=k=='t',isC=k=='c',sub=!isT&&!isC;document.documentElement.style.setProperty('--ac',`var(--${k})`);
+/* ---------- Tests tab: subject picker, coming up, tests and results ---------- */
+const curK=()=>U.tab=='x'?(U.ts||'m'):U.tab;
+function renderTestsTab(){const k=U.ts=U.ts||'m',t=today();
+ $('tseg').innerHTML=KS.map(x=>{const n=S.tests.filter(y=>y.s==x).length;return`<button class="${x==k?'on':''}" data-a="ts" data-t="${x}" aria-pressed="${x==k}"><i style="background:var(--${x})"></i>${SUB[x].n}${n?` <span class="n">${n}</span>`:''}</button>`}).join('');
+ const up=S.tests.filter(y=>y.date&&y.date>=t).sort((a,b)=>a.date<b.date?-1:1).slice(0,4);
+ $('tsup').hidden=!up.length;$('tsup').innerHTML=up.length?`<div class="rh tsh"><b>Coming up</b></div>${up.map(y=>{const dd=daysTo(y.date);return`<button class="uprow" data-a="tsgo" data-id="${y.id}"><span class="upd"><b>${dd==0?'Today':dd}</b>${dd==0?'':`<small>day${dd==1?'':'s'}</small>`}</span><span class="tx"><b>${esc(y.name)}</b><em class="tag"><i style="background:var(--${y.s})"></i>${SUB[y.s].n} · ${fmtD(y.date)}</em></span><i class="chev"></i></button>`}).join('')}`:'';
+ renderTests(k);renderResults(k)}
+function render(){const k=U.tab,isT=k=='t',isC=k=='c',isX=k=='x',sub=!isT&&!isC&&!isX;document.documentElement.style.setProperty('--ac',`var(--${k})`);
  $('eye').textContent=SUB[k].eye;$('ttl').textContent=SUB[k].n;$('subj').hidden=!sub;$('todo').hidden=!isT;$('cal').hidden=!isC;$('edit').hidden=!sub;$('untick').hidden=!edit||!sub;
  $('edit').textContent=edit?'Done':'Edit';$('edit').classList.toggle('on',edit);$('untick').textContent=armed=='untick'?'Tap again to untick':'Untick all';$('untick').classList.toggle('arm',armed=='untick');
  $('theme').textContent={auto:'Auto',light:'Light',dark:'Dark'}[U.theme];
  if(U.theme=='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.dataset.theme=U.theme;
  $('nav').innerHTML=Object.keys(SUB).map(t=>`<button class="${t==k?'on':''}" style="--c:var(--${t})" data-a="tab" data-t="${t}" aria-current="${t==k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${ICON[t]}</svg>${SUB[t].n}</button>`).join('');
- if(!isT)$('todo').innerHTML='';if(!isC)$('cal').innerHTML='';
- isT?renderTodo():isC?renderCal():renderSubj(k)}
+ if(!isT)$('todo').innerHTML='';if(!isC)$('cal').innerHTML='';$('tsx').hidden=!isX;
+ isT?renderTodo():isC?renderCal():isX?renderTestsTab():renderSubj(k);requestAnimationFrame(()=>{if(document.documentElement.scrollHeight<=innerHeight+80)setNav(false)})}
 /* ---------- actions ---------- */
 const label=(k,n,sub)=>`${SUB[k].n} · ${n.t.match(/^\(\w+\)/)?sub.t.split(' ')[0]+' ':''}${n.t}`;
 function parentOf(k,id){let r=null;tree(k).forEach(s=>s.c.forEach(u=>{if(u.c.some(n=>n.id==id))r=u}));return r}
 const val=id=>{const i=$(id),v=i.value.trim();if(!v)i.focus();return v};
 const A={
- tab:e=>{U.tab=e.dataset.t;edit=false;q='';$('q').value='';saveUI();render();scrollTo(0,0)},
+ tab:e=>{setNav(false);U.tab=e.dataset.t;edit=false;q='';$('q').value='';saveUI();render();scrollTo(0,0)},
  theme:()=>{U.theme={auto:'light',light:'dark',dark:'auto'}[U.theme];saveUI();render()},
  edit:()=>{edit=!edit;render()},
  tog:e=>{const id=e.dataset.id;U.open[id]=!U.open[id];saveUI();render()},
@@ -1434,15 +1451,17 @@ const A={
  gsplit:e=>{const g=S.todo.groups.find(x=>x.id==e.dataset.id);if(!g)return;kidsOf(g.id).forEach(c=>{if(g.p)c.p=g.p;else delete c.p});S.todo.items.forEach(i=>{if(i.g==g.id)i.g=g.p||null});S.todo.groups=S.todo.groups.filter(x=>x!==g);save();toast('Group split up. Everything inside was kept.');render()},
  gout:e=>{const g=S.todo.groups.find(x=>x.id==e.dataset.id),par=g&&S.todo.groups.find(x=>x.id==g.p);if(!g)return;if(par&&par.p)g.p=par.p;else delete g.p;save();toast(`Moved ${g.name} out`);render()},
  gsched:e=>openSched(e.dataset.id,1),
- tnew:()=>openTest(U.tab),tedit:e=>openTest(U.tab,e.dataset.id),tsX:()=>hide('tstS'),
+ tnew:()=>openTest(curK()),tedit:e=>openTest(curK(),e.dataset.id),
+ ts:e=>{U.ts=e.dataset.t;saveUI();render()},
+ tsgo:e=>{const y=S.tests.find(z=>z.id==e.dataset.id);if(!y)return;U.ts=y.s;U.open['t'+y.id]=1;saveUI();render();const el=document.querySelector(`[data-id="t${y.id}"]`);if(el)el.scrollIntoView({block:'center',behavior:'smooth'})},tsX:()=>hide('tstS'),
  tpsub:e=>{const id=e.dataset.id;tsel.has(id)?tsel.delete(id):tsel.add(id);renderPick()},
  tpsec:e=>{const r=find(tsCtx.k,e.dataset.id,1),ids=r.n.c.map(u=>u.id),all=ids.every(i=>tsel.has(i));ids.forEach(i=>all?tsel.delete(i):tsel.add(i));renderPick()},
  tpall:()=>{tree(tsCtx.k).forEach(s=>s.c.forEach(u=>tsel.add(u.id)));renderPick()},tpnone:()=>{tsel.clear();renderPick()},
  tsSave:()=>{const name=$('tsn').value.trim()||`${SUB[tsCtx.k].n} test`,date=$('tsd').value,topics=[...tsel];let x=tsCtx.id&&S.tests.find(t=>t.id==tsCtx.id);
   if(x)Object.assign(x,{name,date,topics});else{x={id:uid(),s:tsCtx.k,name,date,topics,focus:[]};S.tests.push(x)}U.open['t'+x.id]=1;saveUI();hide('tstS');save();toast(`${name} saved with ${topics.length} topic${topics.length==1?'':'s'}`);render()},
- tdel:e=>{const id=e.dataset.id;if(!arm('t'+id))return;S.tests=S.tests.filter(x=>x.id!=id);if(U.tf&&U.tf[U.tab]==id){delete U.tf[U.tab];saveUI()}save();toast('Test deleted');render()},
- tfilt:e=>{U.tf=U.tf||{};const id=e.dataset.id;if(U.tf[U.tab]==id)delete U.tf[U.tab];else U.tf[U.tab]=id;saveUI();render()},
- ttodo:e=>openAdd(U.tab,0,0,e.dataset.id),
+ tdel:e=>{const id=e.dataset.id;if(!arm('t'+id))return;S.tests=S.tests.filter(x=>x.id!=id);const k=curK();if(U.tf&&U.tf[k]==id){delete U.tf[k];saveUI()}save();toast('Test deleted');render()},
+ tfilt:e=>{U.tf=U.tf||{};const id=e.dataset.id,y=S.tests.find(z=>z.id==id),k=y?y.s:U.tab;if(U.tf[k]==id){delete U.tf[k];toast('Showing all topics')}else{U.tf[k]=id;if(U.tab!=k){U.tab=k;edit=false;scrollTo(0,0)}toast(`Showing ${y.name} topics in ${SUB[k].n}`)}saveUI();render()},
+ ttodo:e=>openAdd(curK(),0,0,e.dataset.id),
  fadd:e=>{const x=S.tests.find(t=>t.id==e.dataset.id),v=val('tf-'+x.id);if(!v)return;x.focus.push({id:uid(),t:v,d:0});save();render();$('tf-'+x.id).focus()},
  fsug:e=>{const x=S.tests.find(t=>t.id==e.dataset.id),pid=e.dataset.p,u=parentOf(x.s,pid),n=u.c.find(y=>y.id==pid);x.focus.push({id:uid(),t:'Revise '+ptLab(u,n),pid,d:0});save();toast('Added to focus list');render()},
  ftick:e=>{const[x,f]=findF(e.dataset.f);if(!f)return;f.d=f.d?0:1;S.todo.items.forEach(i=>{if(i.fid==f.id&&i.d!=f.d){i.d=f.d;linkTick(i)}});save();render()},
@@ -1549,6 +1568,13 @@ function push(){if(!doc)return;clearTimeout(pT);pT=setTimeout(async()=>{if(busy)
   if(!sn.exists){if(!sn.metadata.fromCache&&S.ts)push();return}const d=sn.data();
   if(d.ts>S.ts){try{S=norm(JSON.parse(d.s));S.ts=d.ts;localStorage.setItem(LS,JSON.stringify(S))}catch(e){}if(!dr&&(!document.activeElement||!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)))render()}
   else if(d.ts<S.ts&&!sn.metadata.fromCache)push()},err=>{clearTimeout(tm);syncMsg(0,'Cloud sync is off. Saved on this device.')})}catch(e){}})();
+/* ---------- tab bar: hides while scrolling down, shows on scroll up or from the handle ---------- */
+let lastY=scrollY,navHid=false;
+function setNav(h){if(h==navHid)return;navHid=h;$('nav').classList.toggle('hid',h);$('navh').hidden=!h;$('navh').setAttribute('aria-expanded',String(!h))}
+addEventListener('scroll',()=>{const y=scrollY,dy=y-lastY;if(y<60){lastY=y;return setNav(false)}if(Math.abs(dy)<6)return;lastY=y;if(dr||U.navPin)return;
+ if(y<60||innerHeight+y>=document.documentElement.scrollHeight-4)setNav(false);else setNav(dy>0)},{passive:true});
+$('navh').addEventListener('click',()=>setNav(false));
+$('nav').addEventListener('focusin',()=>setNav(false));
 render();
 })();
 </script>
