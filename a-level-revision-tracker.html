@@ -441,6 +441,14 @@ nav{max-width:400px}nav button{font-size:11px;min-height:50px}
 #seN{font:16px/1.45 var(--ff);min-height:84px}
 #seKw{display:flex;flex-direction:column;gap:8px;flex:1 1 auto;min-height:0}#seK{flex:1 1 auto;min-height:140px}
 #seKw .tph b{margin:0}
+/* In the mocks: tick to include */
+.mkt{padding:6px 12px 10px 18px}.mkt.out{padding-bottom:6px}
+.mkth{align-items:center;gap:4px}.mkth .mktn{padding-top:0}
+.mkt .mkc{padding-left:44px;gap:5px}.mkt .rdb{padding:0 10px;font-size:13px}
+.mks.out .tt>span:first-of-type{text-decoration:none;color:var(--fg2)}.mkt.out .mktn{color:var(--fg2);text-decoration:none}
+.mks .sh{gap:2px;padding-left:4px}
+.ck.some i{background:var(--ink);border-color:var(--ink)}
+.mkq{display:flex;gap:4px;margin:-6px 0 0 -10px}
 /* Christmas list: what to cover */
 .hcov{padding:14px 16px 4px;display:grid;gap:12px}
 .hcp{display:grid;gap:8px}.hcov .hsh .lnk{white-space:nowrap;flex:none}.hcp.full .prh span{color:var(--fg)}
@@ -476,7 +484,7 @@ nav{max-width:400px}nav button{font-size:11px;min-height:50px}
 <div class="sheet" id="setS" hidden><div class="card"><h2>Settings</h2><div class="fl">Appearance</div><div class="seg" id="thm"><button data-a="thm" data-v="auto">Auto</button><button data-a="thm" data-v="light">Light</button><button data-a="thm" data-v="dark">Dark</button></div><div class="setl" id="setSub"><button class="srow" data-a="edit"><span>Edit <span id="setN"></span> topics</span><i class="chev"></i></button><button class="srow red" id="untick" data-a="untick">Clear progress</button></div><div class="setl"><button class="srow" data-a="copy"><span>Copy backup</span><i class="chev"></i></button><button class="srow" data-a="restore"><span>Restore backup</span><i class="chev"></i></button></div><div class="sync" id="sync"><i></i>Saved on this device</div><div class="foot"><button class="abtn" data-a="optsX">Done</button></div></div></div>
 <div class="sheet" id="dayS" hidden><div class="card"><h2 id="dyT"></h2><div class="fl">How much can you do?</div><div class="seg" id="dyO"></div><div class="fl">Subjects</div><div class="chips" id="dyS"></div><p id="dyP"></p><div class="foot"><button class="abtn" data-a="dyX">Done</button></div></div></div>
 <div class="sheet" id="sesS" hidden><div class="card"><h2 id="seT"></h2><p id="seP"></p><div class="fl">What will you do?</div><textarea id="seN" placeholder="e.g. Exam questions on these topics, then go over the ones I got wrong" aria-label="What will you do?"></textarea><div id="seKw"><div class="lrow tph"><b class="fl">Topics</b><span class="cnt" id="seC"></span></div><div class="tpk" id="seK"></div></div><div class="foot"><button class="abtn r" id="seD" data-a="seDel">Remove</button><button class="abtn g" data-a="seX">Cancel</button><button class="abtn" data-a="seSave">Save</button></div></div></div>
-<div class="sheet" id="tstS" hidden><div class="card"><h2 id="tsH">New test</h2><div class="two"><input id="tsn" placeholder="Test name, e.g. Mock 1" aria-label="Test name"><input type="date" id="tsd" aria-label="Date"></div><div class="two" id="tsMw" hidden><input type="time" id="tsm" aria-label="Start time"><input type="number" id="tsl" min="0" step="5" inputmode="numeric" placeholder="Length (mins)" aria-label="Length in minutes"></div><div class="lrow tph"><b>Topics in this test</b><span><button class="lnk" data-a="tpall">Select all</button><button class="lnk" data-a="tpnone">Clear</button></span></div><div class="tpk" id="tsT"></div><div class="foot"><button class="abtn g" data-a="tsX">Cancel</button><button class="abtn" id="tsGo" data-a="tsSave">Save test</button></div></div></div>
+<div class="sheet" id="tstS" hidden><div class="card"><h2 id="tsH">New test</h2><div class="two"><input id="tsn" placeholder="Test name, e.g. Mock 1" aria-label="Test name"><input type="date" id="tsd" aria-label="Date"></div><div class="two" id="tsMw" hidden><input type="time" id="tsm" aria-label="Start time"><input type="number" id="tsl" min="0" step="5" inputmode="numeric" placeholder="Length (mins)" aria-label="Length in minutes"></div><div class="lrow tph" id="tsTh"><b>Topics in this test</b><span><button class="lnk" data-a="tpall">Select all</button><button class="lnk" data-a="tpnone">Clear</button></span></div><div class="tpk" id="tsT"></div><p class="hint" id="tsNote" hidden style="margin:0">This paper uses the topics you’ve ticked in In the mocks.</p><div class="foot"><button class="abtn g" data-a="tsX">Cancel</button><button class="abtn" id="tsGo" data-a="tsSave">Save test</button></div></div></div>
 <div class="sheet" id="addS" hidden><div class="card"><h2 id="addH"></h2><p id="addT" class="addt"></p><div class="acts" id="addA"></div><p id="addP"></p><div class="foot"><button class="abtn g" data-a="addX">Cancel</button><button class="abtn" id="addGo" data-a="addSave">Add task</button></div></div></div>
 <div class="sheet" id="sch" hidden><div class="card"><h2 id="schH">Plan task</h2><p id="schT"></p><div class="chips" id="schQ"></div><div class="two"><input type="date" id="schD" aria-label="Date"><input type="time" id="schM" aria-label="Time (optional)"></div><div class="mday" id="schMw"><b>Also do it on</b><div class="chips" id="schL"></div><div class="two"><input type="date" id="schE" aria-label="Another day"><button class="abtn g" data-a="schAdd">Add day</button></div><div class="two"><select id="schR" aria-label="Repeat"><option value="">Don’t repeat</option><option value="1">Every day</option><option value="2">Every other day</option><option value="7">Every week</option></select><input type="date" id="schRU" aria-label="Repeat until"></div><small>Each day gets its own copy of the task, so you tick each day off separately.</small></div><label class="until" id="schUw" hidden>Spread until (optional)<input type="date" id="schU"><small>Leave blank to give every task the same day. Pick an end date to share the tasks out evenly between the two dates.</small></label><div class="foot"><button class="abtn r" data-a="schClr">Remove date</button><button class="abtn g" data-a="schX">Cancel</button><button class="abtn" data-a="schSave">Save</button></div></div></div>
 <div class="sheet" id="newS" hidden><div class="card"><h2>New task</h2><input class="tin" id="ntT" placeholder="What do you need to do?" aria-label="Task" data-enter="ntSave" autocomplete="off"><div class="fl">Subject</div><div class="chips" id="ntS"></div><div class="fl">When</div><div class="chips" id="ntQ"></div><div class="two"><input type="date" id="ntD" aria-label="Date"><input type="time" id="ntM" aria-label="Time (optional)"></div><div class="fl">Notes (optional)</div><textarea id="ntN" placeholder="What do you want to do within this task?" aria-label="Notes"></textarea><div class="foot"><button class="abtn g" data-a="ntX">Cancel</button><button class="abtn" data-a="ntSave">Add task</button></div></div></div>
@@ -1368,7 +1376,7 @@ function parse(k){const t=[];let g=null,s,u,i=0;$('d-'+k).textContent.trim().spl
  if(l[0]=='@')g=l.slice(1);else if(l.startsWith('##')){u={id,t:l.slice(2),c:[]};s.c.push(u)}else if(l[0]=='#'){s={id,t:l.slice(1),c:[]};if(g)s.g=g;t.push(s)}else u.c.push({id,t:l})});return t}
 const DEF={m:parse('m'),p:parse('p'),e:parse('e')};
 function subOf(t,pid){if(pid&&'mpe'.includes(pid[0]))return pid[0];const m=(t||'').match(/^(Maths|Physics|PE) ·/);return m?{Maths:'m',Physics:'p',PE:'e'}[m[1]]:'g'}
-const nmk=m=>{m=m&&typeof m=='object'?m:{};return{rd:m.rd||{},out:m.out||{},pp:Array.isArray(m.pp)?m.pp:[],tg:m.tg||{},cov:m.cov&&typeof m.cov=='object'?m.cov:{}}};
+const nmk=m=>{m=m&&typeof m=='object'?m:{};return{rd:m.rd||{},out:m.out||{},pp:Array.isArray(m.pp)?m.pp:[],tg:m.tg||{},cov:m.cov&&typeof m.cov=='object'?m.cov:{},ch:m.ch&&typeof m.ch=='object'?m.ch:{}}};
 function norm(o){o=o&&typeof o=='object'?o:{};const T=o.todo||{},groups=T.groups||[],items=T.items||[];
  groups.forEach(g=>{g.s=g.s||subOf(g.name);if(g.p&&(g.p==g.id||!groups.some(x=>x.id==g.p)))delete g.p});items.forEach(i=>{if(!i.s){const g=i.g&&groups.find(x=>x.id==i.g);i.s=g?g.s:subOf(i.t,i.pid)}});
  return{v:2,ts:+o.ts||0,p:o.p||{},exam:o.exam||{},tree:o.tree||{},plan:Object.assign({per:3},o.plan),tests:Array.isArray(o.tests)?o.tests.map(x=>{if(x&&x.mock==null&&/mock/i.test(x.name||''))x.mock=1;return x}):[],mk:nmk(o.mk),off:o.off&&typeof o.off=='object'?o.off:{},hol:o.hol&&o.hol.a&&o.hol.b?o.hol:null,mx:Array.isArray(o.mx)?o.mx:[],todo:{items,groups}}}
@@ -1416,7 +1424,8 @@ function renderRag(k){const c=rag(pts({c:tree(k)})),o=U.open['rag'+k],dots=c=>`<
  $('rag').innerHTML=h}
 /* ---------- tests: date, topics, focus list ---------- */
 const testsOf=k=>S.tests.filter(x=>x.s==k).sort((a,b)=>(a.date||'9')<(b.date||'9')?-1:1);
-function testSubs(x){const set=new Set(x.topics),out=[];tree(x.s).forEach(sec=>sec.c.forEach(u=>{if(set.has(u.id))out.push([sec,u])}));return out}
+const tpOf=x=>x.mock?mockIds(x.s):(x.topics||[]);
+function testSubs(x){const set=new Set(tpOf(x)),out=[];tree(x.s).forEach(sec=>sec.c.forEach(u=>{if(set.has(u.id))out.push([sec,u])}));return out}
 const ptLab=(u,n)=>(/^\(/.test(n.t)?u.t.split(' ')[0]+' ':'')+n.t;
 const weakRank=n=>{const s=P(n.id);return[s.l?3:2,0,1,4][s.c||0]};
 function findF(fid){for(const x of S.tests){const f=(x.focus||[]).find(f=>f.id==fid);if(f)return[x,f]}return[]}
@@ -1465,12 +1474,15 @@ function testItem(x,k){const mock=!!x.mock,subs=testSubs(x),ps=subs.flatMap(([s,
  return h+'</div>'}
 function renderTests(k){const L=testsOf(k),M=L.filter(x=>x.mock),C=L.filter(x=>!x.mock);
  let h=`<div class="rh tsh"><b>Mock papers</b><button class="lnk" data-a="tnew">+ Add paper</button></div>`;
- if(!M.length)h+=`<p class="hint in tsp">Add each ${SUB[k].n} mock paper with its date, start time and length, then pick the topics it covers.</p>`;
+ if(!M.length)h+=`<p class="hint in tsp">Add each ${SUB[k].n} mock paper with its date, start time and length, Papers use the topics you’ve ticked in In the mocks.</p>`;
  $('tests').innerHTML=h+M.map(x=>testItem(x,k)).join('');
  const c=$('ctests'),o=U.open['ct'+k];c.hidden=!C.length;c.innerHTML=C.length?`<button class="rgh" data-a="tog" data-id="ct${k}" aria-expanded="${!!o}"><span class="rgt"><b>Class tests</b><span class="cnt">${C.length}</span></span><i class="chev"></i></button>${o?C.map(x=>testItem(x,k)).join(''):''}`:''}
 /* ---------- Mocks: countdown, readiness per topic, past papers, grades ---------- */
 const RL=['Not rated','Not ready','Shaky','Nearly there','Ready'],RS=['','Not ready','Shaky','Nearly','Ready'],GR=['A*','A','B','C','D','E'];
-const isOut=id=>!!S.mk.out[id],rdOf=id=>S.mk.rd[id]||0;
+let idK=null;const kOf=id=>{if(!idK){idK={};KS.forEach(k=>tree(k).forEach(sc=>sc.c.forEach(u=>idK[u.id]=k)))}return idK[id]};
+const chosen=k=>!!S.mk.ch[k]||tree(k).some(sc=>sc.c.some(u=>S.mk.out[u.id]));
+function choose(k){if(S.mk.ch[k])return;const was=chosen(k);S.mk.ch[k]=1;if(!was)tree(k).forEach(sc=>sc.c.forEach(u=>S.mk.out[u.id]=1))}
+const isOut=id=>{const k=kOf(id);if(k&&!chosen(k))return true;return!!S.mk.out[id]},rdOf=id=>S.mk.rd[id]||0;
 function rdSum(ids){const c=[0,0,0,0,0];ids.forEach(id=>c[rdOf(id)]++);const N=ids.length;return{c,N,p:N?Math.round(ids.reduce((a,id)=>a+Math.max(0,rdOf(id)-1),0)/(3*N)*100):0}}
 function rdBar(c,lab){return`<div class="sb" role="img" aria-label="${esc(lab)}: ${[4,3,2,1,0].map(i=>`${c[i]} ${RL[i].toLowerCase()}`).join(', ')}">${[1,2,3,4,0].filter(i=>c[i]).map(i=>`<i class="q${i}" style="flex-grow:${c[i]}" title="${RL[i]}: ${c[i]}"></i>`).join('')||'<i class="q0" style="flex-grow:1"></i>'}</div>`}
 const rdNums=c=>`<span class="nums">${[1,2,3,4].map(i=>`<i class="sw q${i}" title="${RL[i]}"></i><b>${c[i]}</b>`).join(' ')}${c[0]?` · ${c[0]} not rated`:''}</span>`;
@@ -1487,13 +1499,13 @@ function renderMkC(){const t=today(),all=S.tests.filter(y=>y.mock),key=y=>(y.dat
   h=`<div class="mkcd"><span class="mkn${dd==0?' sm':''}">${dd==0?'Today':dd}</span><span><b>${dd==0?`Your ${nx?'next':'first'} mock is today`:`day${dd==1?'':'s'} until your ${nx?'next':'first'} mock`}</b><small>${up.length} paper${up.length==1?'':'s'} to go</small></span></div>`;
   h+=up.slice(0,3).map(y=>{const d=daysTo(y.date);return`<button class="uprow" data-a="tsgo" data-id="${y.id}"><span class="upd"><b>${d==0?'Today':d}</b>${d==0?'':`<small>day${d==1?'':'s'}</small>`}</span><span class="tx"><b>${esc(y.name)}</b><em class="tag"><i style="background:var(--${y.s})"></i>${SUB[y.s].n} · ${fmtD(y.date)}${y.tm?' · '+y.tm:''}${y.len?' · '+fmtLen(y.len):''}</em></span><i class="chev"></i></button>`}).join('')+(up.length>3?`<p class="hint in" style="padding:8px 0 12px">and ${up.length-3} more in Papers</p>`:'')}
  $('mkc').innerHTML=h}
-function mkTopic(u){const o=isOut(u.id),l=rdOf(u.id);return`<div class="mkt${o?' out':''}"><div class="mkth"><span class="mktn">${title(u.t)}</span><button class="lnk mko" data-a="mkOut" data-id="${u.id}" aria-label="${o?'Put back in mocks':'Mark as not in mocks'}">${o?'Put back in':'Not in mocks'}</button></div>${o?'':`<div class="mkc" role="group" aria-label="How ready are you?">${[1,2,3,4].map(i=>`<button class="rdb q${i}${l==i?' on':''}" data-a="mkRd" data-id="${u.id}" data-l="${i}" aria-pressed="${l==i}">${RS[i]}</button>`).join('')}</div>`}</div>`}
+function mkTopic(u){const o=isOut(u.id),l=rdOf(u.id);return`<div class="mkt${o?' out':''}"><div class="mkth"><button class="ck mkck${o?'':' on'}" data-a="mkIn" data-id="${u.id}" aria-pressed="${!o}" aria-label="${esc(u.t)} is in the mocks"><i>${o?'':'✓'}</i></button><span class="mktn">${title(u.t)}</span></div>${o?'':`<div class="mkc" role="group" aria-label="How ready are you?">${[1,2,3,4].map(i=>`<button class="rdb q${i}${l==i?' on':''}" data-a="mkRd" data-id="${u.id}" data-l="${i}" aria-pressed="${l==i}">${RS[i]}</button>`).join('')}</div>`}</div>`}
 function renderMkR(k){const t=tree(k),ids=t.flatMap(s=>s.c.map(u=>u.id)),inn=ids.filter(id=>!isOut(id)),rs=rdSum(inn),nOut=ids.length-inn.length;let g=null;
- let h=`<div class="rh tsh"><b>How ready are you?</b><span class="cnt">${rs.p}% ready</span></div><div class="mkr">${rdBar(rs.c,SUB[k].n+' readiness')}<div class="lg">${[1,2,3,4,0].map(i=>`<span><i class="sw q${i}"></i>${RL[i]} <b>${rs.c[i]}</b></span>`).join('')}</div><button class="abtn g" style="justify-self:start" data-a="inOpen" data-v="${k}">Tick what’s in the mocks</button><p class="hint" style="margin:0">Open a section and rate each topic. ${nOut?`${nOut} topic${nOut==1?' is':'s are'} marked as not in your mocks.`:'Tap Not in mocks for anything your mocks won’t cover.'}</p></div>`;
+ let h=`<div class="rh tsh"><b>What’s in your mocks</b><span class="cnt">${inn.length} of ${ids.length} topics</span></div><div class="mkr">${inn.length?`${rdBar(rs.c,SUB[k].n+' readiness')}<div class="lg">${[1,2,3,4,0].map(i=>`<span><i class="sw q${i}"></i>${RL[i]} <b>${rs.c[i]}</b></span>`).join('')}</div>`:''}<p class="hint" style="margin:0">${inn.length?`Tick every topic that’s in your ${SUB[k].n} mocks, then rate how ready you are. You’re ${rs.p}% ready.`:`Tick every topic that’s in your ${SUB[k].n} mocks. Tick a section to add all of it, or open it to tick single topics.`}</p><div class="mkq"><button class="lnk" data-a="mkAll">Tick all</button>${inn.length?'<button class="lnk" data-a="mkNone">Clear ticks</button>':''}</div></div>`;
  t.forEach(sec=>{if(sec.g&&sec.g!=g){g=sec.g;h+=`<div class="tpg">${esc(g.split('|')[0])}</div>`}
   const sid=sec.c.map(u=>u.id),si=sid.filter(id=>!isOut(id)),ss=rdSum(si),o=U.open['mk'+sec.id],allOut=sid.length&&!si.length,no=sid.length-si.length;
-  h+=`<div class="mks${o?' open':''}${allOut?' out':''}"><div class="sh"><button class="tt" data-a="tog" data-id="mk${sec.id}" aria-expanded="${!!o}"><i class="chev"></i><span>${title(sec.t)}</span></button><span class="cnt">${allOut?'Not in mocks':`${ss.p}% ready${no?` · ${no} out`:''}`}</span></div>`;
-  if(o)h+=`<div class="mkall"><button class="lnk mko" style="margin:0" data-a="mkSecOut" data-id="${sec.id}">${allOut?'Put whole section back in':'Whole section not in mocks'}</button></div>${sec.c.map(mkTopic).join('')}`;
+  h+=`<div class="mks${o?' open':''}${allOut?' out':''}"><div class="sh"><button class="ck mkck${!allOut&&!no?' on':!allOut?' some':''}" data-a="mkSecIn" data-id="${sec.id}" aria-pressed="${!allOut&&!no}" aria-label="Whole section in the mocks"><i>${!allOut&&!no?'✓':!allOut?'–':''}</i></button><button class="tt" data-a="tog" data-id="mk${sec.id}" aria-expanded="${!!o}"><i class="chev"></i><span>${title(sec.t)}</span></button><span class="cnt">${si.length}/${sid.length}${si.length?` · ${ss.p}% ready`:''}</span></div>`;
+  if(o)h+=sec.c.map(mkTopic).join('');
   h+='</div>'});
  $('mkr').innerHTML=h}
 function renderMkP(k){const L=S.mk.pp.filter(x=>x.s==k),dn=L.filter(x=>pctOf(x.g,x.m)!=null),avg=dn.length?Math.round(dn.reduce((a,x)=>a+pctOf(x.g,x.m),0)/dn.length):null;
@@ -1519,8 +1531,8 @@ function saveMk(i){const v=i.value.trim()===''?'':Math.max(0,+i.value);
  else{const k=curK(),g=S.mk.tg[k]=S.mk.tg[k]||{};if(i.dataset.f=='tot')g.tot=v;else{g.b=g.b||{};g.b[i.dataset.f]=v}}
  save();setTimeout(()=>keepFocus(render),0)}
 let tsCtx=null;const tsel=new Set();
-function openTest(k,id,mock){const x=id&&S.tests.find(t=>t.id==id),mk=x?!!x.mock:!!mock;tsCtx={k,id:x?x.id:null,mock:mk};$('tsMw').hidden=!mk;$('tsm').value=x&&x.tm||'';$('tsl').value=x&&x.len||'';$('tsn').placeholder=mk?'Paper name, e.g. Paper 1 – Pure':'Test name';tsel.clear();(x?x.topics:[]).forEach(t=>tsel.add(t));
- $('tsH').textContent=x?(mk?'Edit mock paper':'Edit test'):`New ${SUB[k].n} mock paper`;$('tsn').value=x?x.name:'';$('tsd').value=x?x.date||'':'';renderPick();$('tsT').scrollTop=0;$('tstS').hidden=false;setTimeout(()=>{if(!x)$('tsn').focus()},30)}
+function openTest(k,id,mock){const x=id&&S.tests.find(t=>t.id==id),mk=x?!!x.mock:!!mock;tsCtx={k,id:x?x.id:null,mock:mk};$('tsMw').hidden=!mk;$('tsT').hidden=mk;$('tsTh').hidden=mk;$('tsNote').hidden=!mk;$('tsm').value=x&&x.tm||'';$('tsl').value=x&&x.len||'';$('tsn').placeholder=mk?'Paper name, e.g. Paper 1 – Pure':'Test name';tsel.clear();(x?x.topics:[]).forEach(t=>tsel.add(t));
+ $('tsH').textContent=x?(mk?'Edit mock paper':'Edit test'):`New ${SUB[k].n} mock paper`;$('tsn').value=x?x.name:'';$('tsd').value=x?x.date||'':'';renderPick();if(mk)$('tsGo').textContent='Save paper';$('tsT').scrollTop=0;$('tstS').hidden=false;setTimeout(()=>{if(!x)$('tsn').focus()},30)}
 function renderPick(){const k=tsCtx.k,box=$('tsT'),st=box.scrollTop;let h='',g=null;
  tree(k).forEach(sec=>{if(sec.g&&sec.g!=g){g=sec.g;h+=`<div class="tpg">${esc(g.split('|')[0])}</div>`}const ids=sec.c.map(u=>u.id),n=ids.filter(i=>tsel.has(i)).length,all=n&&n==ids.length;
   h+=`<button class="tpr sec${all?' on':n?' some':''}" data-a="tpsec" data-id="${sec.id}" aria-pressed="${!!all}"><i>${all?'✓':n?'–':''}</i><span>${title(sec.t)}</span><small>${n}/${ids.length}</small></button>`+sec.c.map(u=>`<button class="tpr${tsel.has(u.id)?' on':''}" data-a="tpsub" data-id="${u.id}" aria-pressed="${tsel.has(u.id)}"><i>${tsel.has(u.id)?'✓':''}</i><span>${title(u.t)}</span><small>${tsCtx.mock&&isOut(u.id)?'not in mocks':`${u.c.length} pt${u.c.length==1?'':'s'}`}</small></button>`).join('')});
@@ -1531,8 +1543,8 @@ function renderSubj(k){const t=tree(k),all=pts({c:t}),N=all.length||1,rd=all.fil
  $('days').innerHTML=d==null?'Pick a date':d>0?`<b>${d}</b> day${d==1?'':'s'} to go`:d==0?'<b>Today</b>':'Exam passed';
  renderRag(k);
  $('flt').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.f==U.flt));
- const tf=(U.tf||{})[k],ft=tf&&S.tests.find(x=>x.id==tf);tfSet=ft?new Set(ft.topics):null;
- const searching=q||U.flt!='all'||tfSet;let h=ft?`<div class="card warn tfb"><span>Showing the ${ft.topics.length} topic${ft.topics.length==1?'':'s'} in <b>${esc(ft.name)}</b></span><button class="abtn g" data-a="tfilt" data-id="${ft.id}">Show all</button></div>`:'',g=null;
+ const tf=(U.tf||{})[k],ft=tf&&S.tests.find(x=>x.id==tf);tfSet=ft?new Set(tpOf(ft)):null;
+ const searching=q||U.flt!='all'||tfSet;let h=ft?`<div class="card warn tfb"><span>Showing the ${tfSet.size} topic${tfSet.size==1?'':'s'} in <b>${esc(ft.name)}</b></span><button class="abtn g" data-a="tfilt" data-id="${ft.id}">Show all</button></div>`:'',g=null;
  t.forEach(sec=>{let inner='',any=false;const so=searching||U.open[sec.id]||edit;
   sec.c.forEach(sub=>{const vis=sub.c.filter(n=>match(n,sec,sub));if(searching&&!vis.length&&!edit)return;any=true;const uo=searching&&!edit||U.open[sub.id];
    inner+=`<div>${head(k,sub,1,uo,sub.c)}${uo?`<div class="pts">${(edit?sub.c:vis).map(n=>point(k,n)).join('')}${edit?`<div class="add"><input class="ed" id="np-${sub.id}" placeholder="New spec point" data-enter="addpt" data-id="${sub.id}"><button class="abtn" data-a="addpt" data-id="${sub.id}">Add</button></div>`:''}</div>`:''}</div>`});
@@ -1630,7 +1642,7 @@ function renderCover(){const k=KS.includes(U.hk)?U.hk:'m',ses=holSes(k),ids=mock
  ses.forEach(i=>(i.tp||[]).forEach(id=>(planned[id]=planned[id]||[]).push(i.due)));
  const chips=KS.map(x=>{const a=mockIds(x),sx=holSes(x),c=a.filter(id=>covOf(id,sx)).length;return`<button class="${x==k?'on':''}" data-a="hk" data-v="${x}" aria-pressed="${x==k}"><i style="background:var(--${x})"></i>${SUB[x].n} <span class="n">${c}/${a.length}</span></button>`}).join('');
  let h=`<div class="card hcov"><div class="hsh"><span><b>What to cover</b><small>Everything in your ${SUB[k].n} mocks</small></span><button class="lnk" data-a="inOpen" data-v="${k}">Edit topics</button></div><div class="subs">${chips}</div>`;
- if(!ids.length)return h+`<p class="hint in" style="margin:0 0 10px">No ${SUB[k].n} topics are ticked as in your mocks yet. Tap Edit topics to tick them.</p></div>`;
+ if(!ids.length)return h+`<p class="hint in" style="margin:0 0 10px">No ${SUB[k].n} topics are ticked as in your mocks yet. Tap Edit mock topics to tick them.</p></div>`;
  const unpl=ids.filter(id=>!covOf(id,ses)&&!planned[id]).length;
  h+=`<div class="hcp${n==ids.length?' full':''}"><div class="prh"><b>${n==ids.length?'All covered':`${n} of ${ids.length} covered`}</b><span>${p}%</span></div><div class="prb" role="progressbar" aria-label="${SUB[k].n} topics covered" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${p}"><i style="width:${p}%"></i></div></div>`;
  if(unpl)h+=`<button class="abtn g" data-a="hSpread" data-v="${k}">Spread ${unpl} unplanned topic${unpl==1?'':'s'} over the holidays</button>`;
@@ -1643,7 +1655,7 @@ function renderCover(){const k=KS.includes(U.hk)?U.hk:'m',ses=holSes(k),ids=mock
  return h+'</div>'}
 let inK=null;const insel=new Set();
 function openIn(k){inK=k;insel.clear();mockIds(k).forEach(id=>insel.add(id));$('inH').textContent=`What’s in your ${SUB[k].n} mocks?`;
- const pap=S.tests.filter(x=>x.s==k&&x.mock&&(x.topics||[]).length);$('inQ').innerHTML=pap.length?`<button class="lnk" data-a="inPapers">Use the topics from my ${pap.length} paper${pap.length==1?'':'s'}</button>`:'';$('inQ').hidden=!pap.length;
+ $('inQ').innerHTML='';$('inQ').hidden=true;
  renderIn();$('inT').scrollTop=0;$('inS').hidden=false}
 function renderIn(){const k=inK,box=$('inT'),st=box.scrollTop;let h='',g=null,tot=0;
  tree(k).forEach(sec=>{tot+=sec.c.length;if(sec.g&&sec.g!=g){g=sec.g;h+=`<div class="tpg">${esc(g.split('|')[0])}</div>`}const n=sec.c.filter(u=>insel.has(u.id)).length,all=n&&n==sec.c.length;
@@ -1661,13 +1673,13 @@ function renderHol(){const H=hol(),t=today(),days=[];for(let d=H.a;d<=H.b&&days.
 /* ---------- render ---------- */
 /* ---------- Tests tab: subject picker, coming up, tests and results ---------- */
 const curK=()=>U.tab=='x'?(U.ts||'m'):U.tab;
-function renderTestsTab(){const k=U.ts=U.ts||'m',v=U.mv||'p';renderMkC();
+function renderTestsTab(){if(U.mvv!=2){U.mvv=2;U.mv='r';saveUI()}const k=U.ts=U.ts||'m',v=U.mv||'r';renderMkC();
  $('tseg').innerHTML=KS.map(x=>{const n=S.tests.filter(y=>y.s==x&&y.mock).length;return`<button class="${x==k?'on':''}" data-a="ts" data-t="${x}" aria-pressed="${x==k}"><i style="background:var(--${x})"></i>${SUB[x].n}${n?` <span class="n">${n}</span>`:''}</button>`}).join('');
- $('mkv').innerHTML=[['p','Papers'],['r','Readiness'],['pp','Past papers'],['g','Results']].map(([a,l])=>`<button class="${a==v?'on':''}" data-a="mv" data-v="${a}" aria-pressed="${a==v}">${l}</button>`).join('');
+ $('mkv').innerHTML=[['r','In the mocks'],['p','Papers'],['pp','Past papers'],['g','Results']].map(([a,l])=>`<button class="${a==v?'on':''}" data-a="mv" data-v="${a}" aria-pressed="${a==v}">${l}</button>`).join('');
  const vis=(id,on)=>{$(id).hidden=!on;if(!on)$(id).innerHTML=''};vis('tests',v=='p');vis('mkr',v=='r');vis('mkp',v=='pp');vis('mkg',v=='g');
  if(v=='p')renderTests(k);else vis('ctests',0);if(v=='r')renderMkR(k);if(v=='pp')renderMkP(k);if(v=='g')renderMkG(k);renderResults(k)}
 const NAV=[['s','Subjects'],['x','Mocks'],['t','To do'],['c','Plan']];
-function render(){const k=U.tab,isT=k=='t',isC=k=='c',isX=k=='x',sub=!isT&&!isC&&!isX;if(sub)U.sub=k;document.documentElement.style.setProperty('--ac','var(--ink)');document.documentElement.style.setProperty('--sc',`var(--${k})`);
+function render(){idK=null;const k=U.tab,isT=k=='t',isC=k=='c',isX=k=='x',sub=!isT&&!isC&&!isX;if(sub)U.sub=k;document.documentElement.style.setProperty('--ac','var(--ink)');document.documentElement.style.setProperty('--sc',`var(--${k})`);
  const tt=$('ttl');tt.classList.toggle('tabs',sub);tt.innerHTML=sub?KS.map(x=>`<button class="${x==k?'on':''}" data-a="tab" data-t="${x}" aria-pressed="${x==k}">${SUB[x].n}</button>`).join(''):esc(SUB[k].n);
  $('eye').textContent=sub?SUB[k].eye:'';$('eye').hidden=!sub;$('subj').hidden=!sub;$('todo').hidden=!isT;$('cal').hidden=!isC;$('edit').hidden=!sub||!edit;$('more').hidden=sub&&edit;$('edit').classList.add('on');
  $('setSub').hidden=!sub;if(sub)$('setN').textContent=SUB[k].n;$('untick').textContent=armed=='untick'?'Tap again to clear':`Clear ${sub?SUB[k].n+' ':''}progress`;$('untick').classList.toggle('arm',armed=='untick');
@@ -1786,7 +1798,7 @@ const A={
  inNone:()=>{insel.clear();renderIn()},
  inPapers:()=>{insel.clear();S.tests.filter(x=>x.s==inK&&x.mock).forEach(x=>(x.topics||[]).forEach(id=>insel.add(id)));renderIn()},
  inX:()=>hide('inS'),
- inSave:()=>{const k=inK;tree(k).forEach(sc=>sc.c.forEach(u=>{if(insel.has(u.id))delete S.mk.out[u.id];else S.mk.out[u.id]=1}));hide('inS');save();toast(`${insel.size} ${SUB[k].n} topic${insel.size==1?' is':'s are'} in your mocks`);render()},
+ inSave:()=>{const k=inK;S.mk.ch[k]=1;tree(k).forEach(sc=>sc.c.forEach(u=>{if(insel.has(u.id))delete S.mk.out[u.id];else S.mk.out[u.id]=1}));hide('inS');save();toast(`${insel.size} ${SUB[k].n} topic${insel.size==1?' is':'s are'} in your mocks`);render()},
  hk:e=>{U.hk=e.dataset.v;saveUI();render()},
  hcov:e=>{const id=e.dataset.id,k=e.dataset.k,c=covOf(id,holSes(k));S.mk.cov[id]=c?0:1;save();toast(c?'Marked as not covered':'Covered');render()},
  hSpread:e=>{const k=e.dataset.v,H=hol(),t=today(),ses=holSes(k),planned=new Set(ses.flatMap(i=>i.tp||[])),todo=mockIds(k).filter(id=>!covOf(id,ses)&&!planned.has(id));
@@ -1797,6 +1809,10 @@ const A={
    let it=S.todo.items.find(i=>i.ses&&i.s==k&&i.due==day&&!i.d);if(!it){it={id:uid(),t:`${TL[k]} revision`,s:k,due:day,ses:1,d:0};S.todo.items.push(it)}
    it.tp=it.tp||[];if(!it.tp.includes(id))it.tp.push(id)});
   save();toast(`Spread ${todo.length} topic${todo.length==1?'':'s'} over ${used.size} day${used.size==1?'':'s'}`);render()},
+ mkIn:e=>{const id=e.dataset.id,k=kOf(id);if(!k)return;choose(k);if(isOut(id))delete S.mk.out[id];else S.mk.out[id]=1;save();render()},
+ mkSecIn:e=>{const k=curK(),r=find(k,e.dataset.id,1);if(!r)return;choose(k);const ids=r.n.c.map(u=>u.id),all=ids.every(id=>!isOut(id));ids.forEach(id=>{if(all)S.mk.out[id]=1;else delete S.mk.out[id]});save();toast(all?'Section taken out of your mocks':'Whole section ticked as in your mocks');render()},
+ mkAll:()=>{const k=curK();S.mk.ch[k]=1;tree(k).forEach(sc=>sc.c.forEach(u=>delete S.mk.out[u.id]));save();toast(`Every ${SUB[k].n} topic ticked`);render()},
+ mkNone:()=>{const k=curK();S.mk.ch[k]=1;tree(k).forEach(sc=>sc.c.forEach(u=>S.mk.out[u.id]=1));save();toast('Ticks cleared');render()},
  mkOut:e=>{const id=e.dataset.id;if(isOut(id))delete S.mk.out[id];else S.mk.out[id]=1;save();toast(isOut(id)?'Marked as not in your mocks':'Back in your mocks');render()},
  mkSecOut:e=>{const r=find(curK(),e.dataset.id,1);if(!r)return;const ids=r.n.c.map(u=>u.id),anyIn=ids.some(id=>!isOut(id));ids.forEach(id=>{if(anyIn)S.mk.out[id]=1;else delete S.mk.out[id]});save();toast(anyIn?'Whole section marked as not in your mocks':'Section back in your mocks');render()},
  mkTg:e=>{const k=curK(),g=S.mk.tg[k]=S.mk.tg[k]||{};g.t=g.t==e.dataset.g?'':e.dataset.g;save();render()},
