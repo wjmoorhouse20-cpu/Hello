@@ -391,7 +391,7 @@ nav button.on{background:var(--ink);color:var(--on-ink)}
 #ttl{flex:1;min-width:0;margin:0;font-size:30px;font-weight:650;letter-spacing:-.03em;line-height:1.2}
 #ttl.tabs{display:flex;gap:18px;overflow-x:auto;scrollbar-width:none}#ttl.tabs::-webkit-scrollbar{display:none}
 #ttl.tabs button{font:inherit;letter-spacing:inherit;color:var(--fg);opacity:.24;white-space:nowrap;transition:opacity .2s}
-#ttl.tabs button.on{opacity:1}
+#ttl.tabs button.on{opacity:1}#ttl.tabs.x3{font-size:26px;gap:16px}
 .eye{margin:0 0 14px;font-size:13px}
 .top:has(+.eye[hidden]){margin-bottom:12px}
 .tb{align-items:center}
@@ -441,6 +441,18 @@ nav{max-width:400px}nav button{font-size:11px;min-height:50px}
 #seN{font:16px/1.45 var(--ff);min-height:84px}
 #seKw{display:flex;flex-direction:column;gap:8px;flex:1 1 auto;min-height:0}#seK{flex:1 1 auto;min-height:140px}
 #seKw .tph b{margin:0}
+/* parts: drop-downs on spec points and the New task picker */
+.bpt{display:flex;align-items:center;gap:8px;margin:6px 0 0 54px;min-height:34px;font-size:13px;font-weight:600;color:var(--fg2)}
+.bpt span:first-of-type{flex:1;text-align:left}.bpt.open .chev{transform:rotate(45deg)}
+.bpl{display:grid;margin:2px 0 4px 50px}
+.bpr{display:flex;align-items:flex-start;gap:10px;min-height:40px;padding:6px 6px;text-align:left;font-size:14px;border-radius:10px}
+.bpr i{flex:none;width:20px;height:20px;border-radius:6px;border:1.5px solid rgba(127,127,127,.45);display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:800;color:var(--on-ink);margin-top:1px}
+.bpr.on i{background:var(--ink);border-color:var(--ink)}.bpr.on span{color:var(--fg2);text-decoration:line-through}
+.ntpk{max-height:46vh;overflow-y:auto;min-height:0}
+.pkr{display:flex;align-items:center}.pkr .tpr{flex:1;min-width:0}
+.pkr.d0 .tpr{padding-left:8px;font-weight:600}.pkr.d1 .tpr{padding-left:30px}.pkr.d2 .tpr{padding-left:52px;font-size:13.5px}
+.pkx{flex:none;width:40px;height:40px;display:grid;place-items:center}.pkx .chev{margin:0}.pkx.open .chev{transform:rotate(45deg)}
+#ntVw .tph{padding:0}#ntVc{font-weight:600;color:var(--fg)}
 /* In the mocks: tick to include */
 .mkt{padding:6px 12px 10px 18px}.mkt.out{padding-bottom:6px}
 .mkth{align-items:center;gap:4px}.mkth .mktn{padding-top:0}
@@ -459,6 +471,32 @@ nav{max-width:400px}nav button{font-size:11px;min-height:50px}
 .hct{padding:2px 12px 2px 18px}.hct .tx{display:grid;gap:1px}.hct.d .tx{text-decoration:none;color:var(--fg)}.hct.d .hcn{text-decoration:line-through;color:var(--fg2)}
 .hcm{font-size:12.5px;color:var(--fg2)}
 #inS .card{max-height:calc(100dvh - 40px);display:flex;flex-direction:column;overflow:hidden}#inS .tpk{flex:1 1 auto;min-height:120px}
+/* Calendar in Mocks, add a task by topic, revision history */
+#mkv{overflow-x:auto;scrollbar-width:none}#mkv::-webkit-scrollbar{display:none}
+#mkv button{flex:1 0 auto;padding:0 6px;white-space:nowrap;font-size:12.5px}
+.addrow{display:flex;align-items:center;gap:10px;width:100%;min-height:50px;padding:0 16px;border-top:.5px solid var(--sep);font-size:15px;font-weight:600;color:var(--fg);text-align:left}
+.addrow b{flex:none;width:26px;height:26px;border-radius:999px;background:var(--ink);color:var(--on-ink);display:grid;place-items:center;font-size:19px;font-weight:400;line-height:1}
+.ntf{display:grid;gap:8px}
+#newS select.tin{-webkit-appearance:none;appearance:none;color:var(--fg);padding-right:38px;text-overflow:ellipsis;background:var(--fill) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5l5-5' fill='none' stroke='%23888' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 15px center/12px 8px}
+.tinfo{display:grid;gap:7px;background:var(--fill);border-radius:16px;padding:12px 14px}.tinfo:empty{display:none}
+.tih{font-size:14.5px;font-weight:600}.tih small{font-size:12.5px;font-weight:400;color:var(--fg2)}
+.tir{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:14px}.tir>span{color:var(--fg2);flex:none}.tir>b{font-weight:600;text-align:right;min-width:0}.tir small{font-size:12.5px;font-weight:400;color:var(--fg2)}
+.tinfo .sb{height:6px}
+.tis{font-size:12.5px;color:var(--fg2);border-top:.5px solid var(--sep);padding-top:8px}
+#noteS .card,#dayS .card{max-height:calc(100dvh - 40px);overflow-y:auto;grid-template-columns:minmax(0,1fr)}
+#noteS textarea{min-height:120px}
+#dyL{display:grid;gap:8px}#dyL:empty{display:none}
+.dyl{display:grid;border-radius:16px;background:var(--fill);padding:0 2px 0 14px}
+.dyr{display:flex;align-items:center;gap:10px;min-height:48px;border-top:.5px solid var(--sep)}.dyr:first-child{border-top:0}
+.dyr>i{flex:none;width:8px;height:8px;border-radius:4px}
+.dyr .tx{flex:1;min-width:0;display:grid;text-align:left;font-size:15px;padding:6px 0}.dyr .tx small{font-size:12.5px;color:var(--fg2)}
+.dyr.d .tx{text-decoration:line-through;color:var(--fg2)}
+.dyr .x{flex:none;width:44px;height:44px;color:var(--fg2);font-size:20px}
+.sp small{max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hmain button.hx{min-height:34px;padding:0 4px}
+.day.sel.tod .dn{color:var(--on-ink)}
+.toast.act{pointer-events:auto;display:flex;align-items:center;gap:12px;padding:6px 6px 6px 16px}
+.tu{min-height:32px;padding:0 14px;border-radius:999px;background:var(--on-ink);color:var(--ink);font-size:13.5px;font-weight:600}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 
@@ -475,20 +513,20 @@ nav{max-width:400px}nav button{font-size:11px;min-height:50px}
   </div>
   <div class="stack" id="todo" hidden></div>
   <div class="stack" id="cal" hidden></div>
-  <div class="stack" id="tsx" hidden><div class="card" id="mkc"></div><div class="subs" id="tseg"></div><div class="seg vseg" id="mkv"></div><div class="card tests" id="tests"></div><div class="card" id="ctests" hidden></div><div class="card" id="mkr" hidden></div><div class="card" id="mkp" hidden></div><div class="card" id="mkg" hidden></div><div class="card results" id="results" hidden></div></div>
+  <div class="stack" id="tsx" hidden><div class="card" id="mkc"></div><div class="subs" id="tseg"></div><div class="seg vseg" id="mkv"></div><div class="stack" id="mcal" hidden></div><div class="card tests" id="tests"></div><div class="card" id="ctests" hidden></div><div class="card" id="mkr" hidden></div><div class="card" id="mkp" hidden></div><div class="card" id="mkg" hidden></div><div class="card results" id="results" hidden></div></div>
 </div>
 <nav id="nav"></nav>
 <button class="navh" id="navh" hidden aria-label="Show tab bar" aria-controls="nav" aria-expanded="false"><i></i></button>
 <div class="toast" id="toast"></div>
 <div class="sheet" id="inS" hidden><div class="card"><h2 id="inH"></h2><p id="inP"></p><div id="inQ" hidden></div><div class="lrow tph"><b>Topics</b><span><button class="lnk" data-a="inAll">Select all</button><button class="lnk" data-a="inNone">Clear</button></span></div><div class="tpk" id="inT"></div><div class="foot"><button class="abtn g" data-a="inX">Cancel</button><button class="abtn" id="inGo" data-a="inSave">Save</button></div></div></div>
 <div class="sheet" id="setS" hidden><div class="card"><h2>Settings</h2><div class="fl">Appearance</div><div class="seg" id="thm"><button data-a="thm" data-v="auto">Auto</button><button data-a="thm" data-v="light">Light</button><button data-a="thm" data-v="dark">Dark</button></div><div class="setl" id="setSub"><button class="srow" data-a="edit"><span>Edit <span id="setN"></span> topics</span><i class="chev"></i></button><button class="srow red" id="untick" data-a="untick">Clear progress</button></div><div class="setl"><button class="srow" data-a="copy"><span>Copy backup</span><i class="chev"></i></button><button class="srow" data-a="restore"><span>Restore backup</span><i class="chev"></i></button></div><div class="sync" id="sync"><i></i>Saved on this device</div><div class="foot"><button class="abtn" data-a="optsX">Done</button></div></div></div>
-<div class="sheet" id="dayS" hidden><div class="card"><h2 id="dyT"></h2><div class="fl">How much can you do?</div><div class="seg" id="dyO"></div><div class="fl">Subjects</div><div class="chips" id="dyS"></div><p id="dyP"></p><div class="foot"><button class="abtn" data-a="dyX">Done</button></div></div></div>
+<div class="sheet" id="dayS" hidden><div class="card"><h2 id="dyT"></h2><div class="fl">How much can you do?</div><div class="seg" id="dyO"></div><div class="fl">Subjects</div><div class="chips" id="dyS"></div><div id="dyL"></div><button class="abtn g" data-a="newT" data-from="d">+ Add task</button><p id="dyP"></p><div class="foot"><button class="abtn" data-a="dyX">Done</button></div></div></div>
 <div class="sheet" id="sesS" hidden><div class="card"><h2 id="seT"></h2><p id="seP"></p><div class="fl">What will you do?</div><textarea id="seN" placeholder="e.g. Exam questions on these topics, then go over the ones I got wrong" aria-label="What will you do?"></textarea><div id="seKw"><div class="lrow tph"><b class="fl">Topics</b><span class="cnt" id="seC"></span></div><div class="tpk" id="seK"></div></div><div class="foot"><button class="abtn r" id="seD" data-a="seDel">Remove</button><button class="abtn g" data-a="seX">Cancel</button><button class="abtn" data-a="seSave">Save</button></div></div></div>
 <div class="sheet" id="tstS" hidden><div class="card"><h2 id="tsH">New test</h2><div class="two"><input id="tsn" placeholder="Test name, e.g. Mock 1" aria-label="Test name"><input type="date" id="tsd" aria-label="Date"></div><div class="two" id="tsMw" hidden><input type="time" id="tsm" aria-label="Start time"><input type="number" id="tsl" min="0" step="5" inputmode="numeric" placeholder="Length (mins)" aria-label="Length in minutes"></div><div class="lrow tph" id="tsTh"><b>Topics in this test</b><span><button class="lnk" data-a="tpall">Select all</button><button class="lnk" data-a="tpnone">Clear</button></span></div><div class="tpk" id="tsT"></div><p class="hint" id="tsNote" hidden style="margin:0">This paper uses the topics you’ve ticked in In the mocks.</p><div class="foot"><button class="abtn g" data-a="tsX">Cancel</button><button class="abtn" id="tsGo" data-a="tsSave">Save test</button></div></div></div>
 <div class="sheet" id="addS" hidden><div class="card"><h2 id="addH"></h2><p id="addT" class="addt"></p><div class="acts" id="addA"></div><p id="addP"></p><div class="foot"><button class="abtn g" data-a="addX">Cancel</button><button class="abtn" id="addGo" data-a="addSave">Add task</button></div></div></div>
 <div class="sheet" id="sch" hidden><div class="card"><h2 id="schH">Plan task</h2><p id="schT"></p><div class="chips" id="schQ"></div><div class="two"><input type="date" id="schD" aria-label="Date"><input type="time" id="schM" aria-label="Time (optional)"></div><div class="mday" id="schMw"><b>Also do it on</b><div class="chips" id="schL"></div><div class="two"><input type="date" id="schE" aria-label="Another day"><button class="abtn g" data-a="schAdd">Add day</button></div><div class="two"><select id="schR" aria-label="Repeat"><option value="">Don’t repeat</option><option value="1">Every day</option><option value="2">Every other day</option><option value="7">Every week</option></select><input type="date" id="schRU" aria-label="Repeat until"></div><small>Each day gets its own copy of the task, so you tick each day off separately.</small></div><label class="until" id="schUw" hidden>Spread until (optional)<input type="date" id="schU"><small>Leave blank to give every task the same day. Pick an end date to share the tasks out evenly between the two dates.</small></label><div class="foot"><button class="abtn r" data-a="schClr">Remove date</button><button class="abtn g" data-a="schX">Cancel</button><button class="abtn" data-a="schSave">Save</button></div></div></div>
-<div class="sheet" id="newS" hidden><div class="card"><h2>New task</h2><input class="tin" id="ntT" placeholder="What do you need to do?" aria-label="Task" data-enter="ntSave" autocomplete="off"><div class="fl">Subject</div><div class="chips" id="ntS"></div><div class="fl">When</div><div class="chips" id="ntQ"></div><div class="two"><input type="date" id="ntD" aria-label="Date"><input type="time" id="ntM" aria-label="Time (optional)"></div><div class="fl">Notes (optional)</div><textarea id="ntN" placeholder="What do you want to do within this task?" aria-label="Notes"></textarea><div class="foot"><button class="abtn g" data-a="ntX">Cancel</button><button class="abtn" data-a="ntSave">Add task</button></div></div></div>
-<div class="sheet" id="noteS" hidden><div class="card"><h2>Task notes</h2><p id="noteT"></p><textarea id="noteX" placeholder="What do you want to do in this task? e.g. Do Q3–7 from the past paper, redo the ones I got wrong" aria-label="Notes"></textarea><div class="foot"><button class="abtn r" id="noteC" data-a="noteClr">Clear</button><button class="abtn g" data-a="noteX">Cancel</button><button class="abtn" data-a="noteSave">Save notes</button></div></div></div>
+<div class="sheet" id="newS" hidden><div class="card"><h2>New task</h2><div class="fl">Subject</div><div class="chips" id="ntS"></div><div class="ntf" id="ntUw"><div class="fl">Topic</div><select class="tin" id="ntU" aria-label="Topic"></select></div><div class="ntf" id="ntAw" hidden><div class="fl">What are you doing?</div><div class="chips" id="ntA"></div></div><div class="ntf" id="ntVw" hidden><div class="lrow tph"><span class="fl">Which parts? <b id="ntVc"></b></span><span><button class="lnk" data-a="ntAll">All</button><button class="lnk" data-a="ntNone">None</button></span></div><div class="tpk ntpk" id="ntV"></div><p class="hint" style="margin:0">Tick the subtopics or parts you’ll do in this stint. Tap the arrow to see what’s inside each one.</p></div><div class="tinfo" id="ntI" aria-live="polite"></div><div class="fl" id="ntTl">Task</div><input class="tin" id="ntT" placeholder="What do you need to do?" aria-label="Task" data-enter="ntSave" autocomplete="off"><div class="fl">When</div><div class="chips" id="ntQ"></div><div class="two"><input type="date" id="ntD" aria-label="Date"><input type="time" id="ntM" aria-label="Time (optional)"></div><div class="fl">Notes (optional)</div><textarea id="ntN" placeholder="What do you want to do within this task?" aria-label="Notes"></textarea><div class="foot"><button class="abtn g" data-a="ntX">Cancel</button><button class="abtn" data-a="ntSave">Add task</button></div></div></div>
+<div class="sheet" id="noteS" hidden><div class="card"><h2>Task</h2><p id="noteT"></p><div class="tinfo" id="noteI"></div><div class="fl">Notes</div><textarea id="noteX" placeholder="What do you want to do in this task? e.g. Do Q3–7 from the past paper, redo the ones I got wrong" aria-label="Notes"></textarea><div class="foot"><button class="abtn r" id="noteC" data-a="noteDel">Delete task</button><button class="abtn g" data-a="noteX">Cancel</button><button class="abtn" data-a="noteSave">Save notes</button></div></div></div>
 <div class="sheet" id="sheet" hidden><div class="card"><h2 id="shT"></h2><p id="shP"></p><textarea id="shX" spellcheck="false"></textarea><div class="foot"><button class="abtn g" data-a="shClose">Cancel</button><button class="abtn" id="shGo" data-a="shGo"></button></div></div></div>
 
 <script type="text/plain" id="d-m">
@@ -496,154 +534,508 @@ nav{max-width:400px}nav button{font-size:11px;min-height:50px}
 #Pure
 ##1 Proof
 1.1 Proof by deduction, proof by exhaustion and disproof by counter-example
+- Proof by deduction (e.g. completing the square to show n² − 6n + 10 is always positive)
+- Proof by exhaustion (check every case)
+- Disproof by counter-example
+- Structure of a proof: from given assumptions, through logical steps, to a conclusion
 ##2 Algebra and functions
 2.1 Laws of indices for all rational exponents
+- Laws of indices: aᵐ × aⁿ, aᵐ ÷ aⁿ, (aᵐ)ⁿ
+- Negative and zero indices
+- Fractional indices: a^(m/n) as the nth root of aᵐ
 2.2 Surds, including rationalising the denominator
+- Simplify surds using √(xy) = √x√y and (√x)² = x
+- Expand brackets with surds, e.g. (√x + √y)(√x − √y) = x − y
+- Rationalise the denominator
 2.3 Quadratics: graphs, discriminant, completing the square and solving (including in a function of the unknown)
+- Quadratic graphs: shape, roots, y-intercept and turning point
+- The discriminant b² − 4ac: two real roots, a repeated root, or no real roots
+- Completing the square, ax² + bx + c = a(x + b/2a)² + (c − b²/4a)
+- Solve by factorising
+- Solve with the quadratic formula
+- Solve by completing the square (and check with a calculator)
+- Quadratics in a function of the unknown, e.g. in x², sin x, eˣ or log x
 2.4 Simultaneous equations by elimination and substitution, including one linear and one quadratic
+- Solve two linear simultaneous equations by elimination
+- Solve by substitution
+- One linear and one quadratic equation
+- Interpret solutions as intersection points of graphs
 2.5 Linear and quadratic inequalities, set notation, and representing inequalities graphically
+- Solve linear inequalities
+- Solve quadratic inequalities (sketch the graph to find the region)
+- Inequalities with brackets and fractions
+- Write solutions with ‘and’ / ‘or’ and in set notation
+- Represent inequalities on a graph: shading, dotted and solid lines
 2.6 Polynomials: expanding, factorising, simple algebraic division and the factor theorem
+- Expand brackets and collect like terms
+- Factorise expressions, including cubics such as x³ + 3x² − 4
+- Algebraic division by (ax + b) or (ax − b)
+- The factor theorem: f(b/a) = 0 means (ax − b) is a factor
 2.7 Graphs of functions: polynomials, y = a/x and y = a/x² with asymptotes; solving equations graphically; proportional relationships
+- Sketch polynomials, including simple cubics and quartics
+- Sketch y = a/x and y = a/x² with their asymptotes
+- Asymptotes parallel to the axes, e.g. y = 2/(x + a) + b
+- Solve equations and inequalities using intersection points of graphs
+- Direct and inverse proportion (∝) and their graphs
 2.9 Transformations y = af(x), y = f(x) + a, y = f(x + a), y = f(ax)
+- y = f(x) + a: translation up or down
+- y = f(x + a): translation left or right
+- y = af(x): stretch parallel to the y-axis
+- y = f(ax): stretch parallel to the x-axis
+- Sketch the transformed graph and find new points and asymptotes
 ##3 Coordinate geometry in the (x, y) plane
 3.1 Straight lines: y − y₁ = m(x − x₁) and ax + by + c = 0; parallel and perpendicular gradients; straight-line models
+- Gradient between two points
+- y − y₁ = m(x − x₁) and y = mx + c
+- ax + by + c = 0 form
+- Line through two given points
+- Parallel lines (equal gradients) and perpendicular lines (m₁m₂ = −1)
+- Straight-line models in context
 3.2 Circles: (x − a)² + (y − b)² = r², completing the square for centre and radius; angle in a semicircle, perpendicular to a chord, tangent ⟂ radius
+- Equation of a circle (x − a)² + (y − b)² = r²
+- Complete the square to find the centre and radius (x² + y² + 2fx + 2gy + c = 0)
+- Angle in a semicircle is a right angle
+- The perpendicular from the centre to a chord bisects the chord
+- Tangent is perpendicular to the radius: find the equation of a tangent
+- Circumcircle of a triangle with given vertices
 ##4 Sequences and series
 4.1 Binomial expansion of (a + bx)ⁿ for positive integer n; n! and ⁿCᵣ; link to binomial probabilities
+- Pascal’s triangle
+- n! and ⁿCᵣ notation and calculating binomial coefficients
+- Expand (a + bx)ⁿ for positive integer n
+- Find a given term or coefficient in an expansion
+- Link to binomial probabilities
 ##5 Trigonometry
 5.1 Sine, cosine and tangent for all arguments; sine and cosine rules; area = ½ab sin C
+- Sine, cosine and tangent for all angles (unit circle)
+- The sine rule, including the ambiguous case
+- The cosine rule
+- Area of a triangle = ½ab sin C
 5.3 Graphs of sin, cos and tan: symmetries and periodicity
+- Graphs of y = sin x, cos x and tan x
+- Symmetries and periodicity of the trig graphs
+- Transformed trig graphs, e.g. y = cos(x + 30°), y = tan 2x
 5.5 tan θ = sin θ / cos θ and sin²θ + cos²θ = 1
+- tan θ = sin θ / cos θ
+- sin²θ + cos²θ = 1
+- Use these identities to solve equations and prove other identities
 5.7 Solve trig equations in a given interval, including quadratics and multiples of the angle
+- Solve sin x = k, cos x = k, tan x = k in a given interval
+- Equations with multiple angles, e.g. 3 + 5 cos 2x = 1
+- Equations with a shifted angle, e.g. sin(x + 70°) = 0.5
+- Quadratic trig equations, e.g. 6 cos²x + sin x − 5 = 0
 ##6 Exponentials and logarithms
 6.1 The functions aˣ and eˣ and their graphs
+- The graph of y = aˣ for a > 1 and 0 < a < 1
+- The function eˣ and its graph
+- Graphs such as y = e^(ax + b) + c
 6.2 Gradient of e^kx is ke^kx; why exponential models suit many applications
+- Gradient of e^kx is ke^kx
+- Why rate of change ∝ value leads to an exponential model
 6.3 logₐx as the inverse of aˣ; ln x as the inverse of eˣ
+- logₐx as the inverse of aˣ
+- ln x as the inverse of eˣ, and the graph of ln x
+- Solve e^(ax + b) = p and ln(ax + b) = q
 6.4 Laws of logarithms
+- logₐx + logₐy = logₐ(xy)
+- logₐx − logₐy = logₐ(x/y)
+- k logₐx = logₐ(xᵏ), including k = −1 and k = −½
+- logₐa = 1 and logₐ1 = 0
 6.5 Solve equations of the form aˣ = b
+- Solve aˣ = b using logs
+- Equations like 2^(3x − 1) = 3
+- Change of base formula
 6.6 Log graphs to estimate parameters in y = axⁿ and y = kbˣ
+- y = axⁿ: plot log y against log x (gradient n, intercept log a)
+- y = kbˣ: plot log y against x (gradient log b, intercept log k)
+- Estimate the constants from a straight-line graph
 6.7 Exponential growth and decay in modelling; limitations and refinements
+- Exponential growth and decay models, e.g. population, radioactive decay, compound interest
+- Find the constants in a model; initial value means t = 0
+- Behaviour for large t and whether predictions are sensible
+- Limitations and improvements to the model
 ##7 Differentiation
 7.1 Derivative as gradient of the tangent and as a limit; rate of change; sketching gradient functions; second derivatives; first principles for small positive integer powers
+- Derivative as the gradient of the tangent; dy/dx as a rate of change
+- The gradient of the tangent as a limit
+- Sketch the gradient function f′(x) from a graph of f(x)
+- Second derivatives, f″(x)
+- Differentiation from first principles for xⁿ (small positive n)
 7.2 Differentiate xⁿ for rational n, with constant multiples, sums and differences
+- Differentiate xⁿ for rational n
+- Constant multiples, sums and differences
+- Rewrite expressions before differentiating, e.g. (2x + 5)(x − 1), √x, 1/(4x²)
 7.3 Gradients, tangents, normals, maxima, minima and stationary points; increasing and decreasing functions
+- Gradient at a point
+- Equations of tangents
+- Equations of normals
+- Stationary points: maxima and minima
+- Increasing and decreasing functions
+- Maximum and minimum problems in context
 ##8 Integration
 8.1 The Fundamental Theorem of Calculus
+- Integration as the reverse of differentiation
+- The Fundamental Theorem of Calculus
+- + c for indefinite integrals
 8.2 Integrate xⁿ (n ≠ −1) with sums, differences and constant multiples
+- Integrate xⁿ (n ≠ −1), including sums, differences and constant multiples
+- Rewrite expressions before integrating
+- Find the equation of a curve from f′(x) and a point on it
 8.3 Definite integrals; area under a curve
+- Evaluate definite integrals
+- Area under a curve
+- Areas below the x-axis and regions bounded by a curve and straight lines
 ##10 Vectors
 10.1 Vectors in two dimensions
+- Vectors in 2-D: column vectors and i, j notation
 10.2 Magnitude and direction; component and magnitude–direction forms
+- Magnitude of a vector
+- Direction of a vector (angle)
+- Convert between component and magnitude–direction form
+- Unit vectors
 10.3 Adding vectors, multiplying by scalars and their geometric meaning
+- Add vectors: triangle and parallelogram laws
+- Multiply vectors by scalars
+- Parallel vectors
+- Geometric meaning of vector operations
 10.4 Position vectors; distance between two points
+- Position vectors
+- AB = b − a
+- Distance between two points
 10.5 Vectors in pure maths and in context, including forces
+- Vector geometry problems, e.g. the fourth corner of a parallelogram
+- Vectors in context, including forces
 #Statistics
 ##1 Statistical sampling
 1.1 Population and sample; informal inference; simple random and opportunity sampling; select or critique sampling techniques
+- Population, sample and census (advantages and disadvantages)
+- Informal inferences about a population from samples
+- Simple random sampling
+- Systematic, stratified, quota and opportunity sampling
+- Select or critique a sampling method; different samples give different conclusions
 ##2 Data presentation and interpretation
 2.1 Single-variable diagrams; histogram area represents frequency
+- Histograms: area represents frequency (frequency density)
+- Frequency polygons
+- Box and whisker plots, including outliers
+- Cumulative frequency diagrams
+- Link to probability distributions
 2.2 Scatter diagrams and regression lines; informal correlation; correlation is not causation
+- Scatter diagrams and regression lines
+- Explanatory and response variables
+- Correlation: positive, negative, zero, strong and weak
+- Correlation does not imply causation
+- Distinct sections of the population on a scatter diagram
 2.3 Measures of central tendency and variation, including standard deviation from summary statistics
+- Mean, median and mode
+- Range, interquartile range and interpercentile ranges
+- Variance and standard deviation, including from summary statistics (Sxx)
+- Linear interpolation for percentiles from grouped data
+- Coding
 2.4 Outliers; select or critique presentation techniques; cleaning data
+- Identify outliers using a given rule, e.g. Q₁ − 1.5 × IQR, Q₃ + 1.5 × IQR
+- Select or critique data presentation techniques
+- Clean data: missing data, errors and outliers
 ##3 Probability
 3.1 Mutually exclusive and independent events; link to discrete and continuous distributions
+- Mutually exclusive events
+- Independent events: P(A ∩ B) = P(A) P(B)
+- Venn diagrams and tree diagrams
+- Link to discrete and continuous distributions
 ##4 Statistical distributions
 4.1 Simple discrete distributions including the binomial; calculate binomial probabilities
+- Discrete probability distributions, including the discrete uniform distribution
+- The binomial distribution B(n, p) as a model
+- Individual binomial probabilities on a calculator
+- Cumulative binomial probabilities
+- Comment on whether a model is appropriate
 ##5 Statistical hypothesis testing
 5.1 Language of hypothesis testing: H₀, H₁, significance level, test statistic, 1- and 2-tail tests, critical value and region, acceptance region, p-value
+- Null and alternative hypotheses
+- Significance level and test statistic
+- One-tail and two-tail tests
+- Critical value, critical region and acceptance region
+- p-values
 5.2 Binomial hypothesis test for a proportion; interpret in context; significance level as P(wrongly rejecting H₀)
+- Binomial hypothesis test for a proportion
+- Find a critical region
+- Interpret the result in context
+- Significance level = probability of wrongly rejecting H₀
 #Mechanics
 ##6 Quantities and units in mechanics
 6.1 S.I. units for length, time and mass; derived quantities: velocity, acceleration, force, weight
+- S.I. base quantities: length, time and mass
+- Derived quantities: velocity, acceleration, force, weight
+- Convert units, e.g. km h⁻¹ into m s⁻¹
 ##7 Kinematics
 7.1 Language of kinematics: position, displacement, distance, velocity, speed, acceleration
+- Position, displacement and distance travelled
+- Velocity and speed (distance and speed are never negative)
+- Acceleration
 7.2 Displacement–time and velocity–time graphs: gradients and area under the graph
+- Displacement–time graphs: gradient is velocity
+- Velocity–time graphs: gradient is acceleration
+- Area under a velocity–time graph is displacement
 7.3 Derive and use the constant acceleration (suvat) formulae in a straight line
+- Derive the suvat formulae
+- Use suvat for motion in a straight line
 7.4 Calculus in kinematics for motion in a straight line
+- v = dr/dt and a = dv/dt
+- r = ∫v dt and v = ∫a dt
 ##8 Forces and Newton’s laws
 8.1 The concept of force; Newton’s first law
+- What a force is: normal reaction, tension, thrust, resistance
+- Newton’s first law
+- Force diagrams
 8.2 Newton’s second law in a straight line (perpendicular forces or simple 2-D vectors)
+- F = ma in a straight line
+- Forces parallel or perpendicular to the motion
+- Forces given as 2-D vectors
 8.3 Weight and motion under gravity; g and its value in S.I. units
+- Weight = mg
+- Motion under gravity in a straight line
+- g and its value (default 9.8 m s⁻²)
 8.4 Newton’s third law; equilibrium of forces on a particle; smooth pulleys and connected particles
+- Newton’s third law
+- Equilibrium of a particle
+- Connected particles: smooth pulleys
+- Connected particles: lifts and particles in contact
 @Year 2|A-level only
 #Pure
 ##1 Proof
 1.1 Proof by contradiction, including irrationality of √2 and infinity of primes
+- Proof by contradiction
+- √2 is irrational
+- There are infinitely many primes
+- Contradiction proofs in unfamiliar settings
 ##2 Algebra and functions
 2.6 Simplify rational expressions; algebraic division by linear expressions
+- Simplify rational expressions by factorising and cancelling
+- Algebraic division of polynomials by linear expressions
 2.7 The modulus of a linear function
+- Graph of y = |ax + b|
+- Solve equations and inequalities with the modulus
 2.8 Composite functions; inverse functions and their graphs
+- Functions: domain, range, one-one and many-one mappings
+- Composite functions fg(x)
+- Inverse functions f⁻¹(x)
+- Graph of y = f⁻¹(x) as a reflection in y = x
 2.9 Combinations of transformations
+- y = f(−x) and y = −f(x)
+- Combinations of transformations, e.g. y = 2f(3x) or y = 3 + sin 2x
+- Transformations of any function in the course
 2.10 Partial fractions (up to squared linear denominators, three terms)
+- Partial fractions with distinct linear factors
+- Partial fractions with a repeated (squared) linear factor
+- Using partial fractions in integration and series expansions
 2.11 Functions in modelling; limitations and refinements
+- Functions in modelling, e.g. trig for tides, exponentials for growth
+- Limitations and refinements of models
 ##3 Coordinate geometry in the (x, y) plane
 3.3 Parametric equations; converting between Cartesian and parametric forms
+- Parametric equations of curves
+- Convert from parametric to Cartesian form
+- Domain of the parameter and which part of a curve it describes
 3.4 Parametric equations in modelling
+- Parametric equations in modelling, e.g. motion
 ##4 Sequences and series
 4.1 Binomial expansion for any rational n; approximations; valid for |bx/a| < 1
+- Expand (1 + x)ⁿ for any rational n
+- Expand (a + bx)ⁿ by taking out a factor
+- Range of validity |bx/a| < 1
+- Use the expansion for approximations
+- Expand rational functions using partial fractions
 4.2 Sequences from an nth-term formula or xₙ₊₁ = f(xₙ); increasing, decreasing and periodic sequences
+- Sequences from an nth-term formula
+- Sequences from a recurrence relation xₙ₊₁ = f(xₙ)
+- Increasing, decreasing and periodic sequences
 4.3 Sigma notation
+- Sigma notation for sums of series
 4.4 Arithmetic sequences and series: nth term and sum to n terms
+- nth term of an arithmetic sequence
+- Sum to n terms of an arithmetic series
+- Proof of the arithmetic sum formula
+- Sum of the first n natural numbers
 4.5 Geometric sequences and series; sum to infinity when |r| < 1
+- nth term of a geometric sequence
+- Sum of a finite geometric series (and its proof)
+- Sum to infinity when |r| < 1
+- Use logs to find n
 4.6 Sequences and series in modelling
+- Sequences and series in modelling, e.g. savings schemes
 ##5 Trigonometry
 5.1 Radian measure; arc length and sector area
+- Radian measure
+- Arc length s = rθ
+- Sector area A = ½r²θ
 5.2 Small angle approximations for sin, cos and tan
+- Small angle approximations: sin θ ≈ θ, cos θ ≈ 1 − θ²/2, tan θ ≈ θ
+- Use them to approximate expressions
 5.3 Exact values of sin, cos and tan for 0, π/6, π/4, π/3, π/2, π and multiples
+- Exact values of sin, cos and tan for 0, π/6, π/4, π/3, π/2, π
+- Exact values for multiples of these angles
 5.4 sec, cosec, cot and arcsin, arccos, arctan: graphs, domains and ranges
+- sec, cosec and cot: definitions and graphs
+- arcsin, arccos and arctan: definitions and graphs
+- Domains and ranges of the inverse trig functions
 5.5 sec²θ = 1 + tan²θ and cosec²θ = 1 + cot²θ
+- sec²θ = 1 + tan²θ
+- cosec²θ = 1 + cot²θ
+- Use them to solve equations and prove identities
 5.6 Double angle and compound angle formulae; a cos θ + b sin θ as R cos(θ ± α) or R sin(θ ± α)
+- Compound angle formulae: sin(A ± B), cos(A ± B), tan(A ± B)
+- Geometric proofs of the compound angle formulae
+- Double angle formulae (including half angles)
+- a cos θ + b sin θ as R cos(θ ± α) or R sin(θ ± α)
+- Solve a cos θ + b sin θ = c
 5.8 Proofs involving trig functions and identities
+- Prove trig identities
 5.9 Trig in context: vectors, kinematics and forces
+- Trig in context: waves, wheels, hours of sunlight
+- Trig with vectors, kinematics and forces
 ##7 Differentiation
 7.1 Derivatives of sin x and cos x from first principles; second derivative, convex and concave curves, points of inflection
+- Differentiate sin x and cos x from first principles
+- Second derivative: f″(x) > 0 minimum, f″(x) < 0 maximum
+- Convex and concave sections of curves
+- Points of inflection (f″(x) changes sign)
 7.2 Differentiate e^kx, a^kx, sin kx, cos kx, tan kx and ln x
+- Differentiate e^kx and a^kx
+- Differentiate sin kx, cos kx and tan kx
+- Differentiate ln x
 7.3 Points of inflection
+- Find points of inflection
 7.4 Product, quotient and chain rules; connected rates of change; inverse functions
+- The chain rule
+- The product rule
+- The quotient rule
+- Connected rates of change, e.g. dV/dt = dV/dr × dr/dt
+- Inverse functions: dy/dx = 1 / (dx/dy)
+- Differentiate cosec x, cot x and sec x
 7.5 Implicit and parametric differentiation (first derivative)
+- Implicit differentiation
+- Parametric differentiation
+- Tangents and normals to curves given implicitly or parametrically
 7.6 Construct simple differential equations, in pure maths and in context
+- Set up differential equations from given information
+- Differential equations in context, e.g. population, price and demand
 ##8 Integration
 8.2 Integrate e^kx, 1/x, sin kx and cos kx
+- Integrate e^kx
+- Integrate 1/x
+- Integrate sin kx and cos kx
+- Integrate sec²kx and other standard results
+- Use trig identities to integrate, e.g. sin²x, tan²x
 8.3 Area between two curves
+- Area between two curves
+- Areas with curves defined parametrically
 8.4 Integration as the limit of a sum
+- Integration as the limit of a sum
 8.5 Integration by substitution and by parts
+- Recognise ∫ f′(x)/f(x) dx = ln|f(x)| + c
+- Integration by substitution
+- Integration by parts (including more than once)
+- ∫ ln x dx
 8.6 Integration using partial fractions
+- Integrate using partial fractions
 8.7 First-order separable differential equations; particular solutions
+- Separate the variables in first-order differential equations
+- General solutions
+- Particular solutions from given conditions
+- Sketch families of solution curves
 8.8 Interpret differential equation solutions in context; limitations
+- Interpret solutions of differential equations in context
+- Limitations and validity for large values
 ##9 Numerical methods
 9.1 Locate roots by change of sign; how sign-change methods fail
+- Locate roots by a change of sign
+- How sign-change methods can fail
 9.2 Iteration; cobweb and staircase diagrams
+- Iteration xₙ₊₁ = g(xₙ)
+- Cobweb and staircase diagrams
+- Convergence of an iteration
 9.3 Newton–Raphson and xₙ₊₁ = g(xₙ); how these methods fail
+- The Newton–Raphson method
+- How Newton–Raphson can fail
 9.4 Trapezium rule; bounds on the area
+- The trapezium rule
+- Over-estimate or under-estimate?
+- Bounds on the area
 9.5 Numerical methods in context
+- Use numerical methods to solve problems in context
 ##10 Vectors
 10.1 Vectors in three dimensions
+- Vectors in 3-D, including i, j, k notation
+- Magnitude and distance in 3-D
 #Statistics
 ##{y2s2}2 Data presentation and interpretation
 {y2s22}2.2 Change of variable: use logs to turn y = axⁿ or y = kbˣ into a straight line and estimate the constants; interpolation and the dangers of extrapolation
+- Change of variable: y = axⁿ to a straight line using logs
+- Change of variable: y = kbˣ to a straight line using logs
+- Interpolation and the dangers of extrapolation
 ##3 Probability
 3.2 Conditional probability: tree and Venn diagrams, two-way tables, P(A|B) = P(A∩B)/P(B)
+- Conditional probability with tree diagrams
+- Conditional probability with Venn diagrams
+- Two-way tables
+- P(A|B) = P(A ∩ B) / P(B)
+- P(A′), P(A ∪ B) and P(A ∩ B) = P(A) P(B|A)
 3.3 Modelling with probability; critique assumptions
+- Modelling with probability
+- Critique assumptions, e.g. a fair coin or die
 ##4 Statistical distributions
 4.2 The Normal distribution as a model; links to histograms, mean, s.d., points of inflection and the binomial
+- The Normal distribution N(µ, σ²): shape and symmetry
+- Find probabilities with a calculator
+- Find µ or σ (may need simultaneous equations)
+- Points of inflection at µ ± σ
+- Link to histograms, mean and standard deviation
+- The Normal approximation to the binomial
 4.3 Select an appropriate distribution; when binomial or Normal may not fit
+- Choose a suitable distribution with reasons
+- When a binomial or Normal model is not suitable
 ##5 Statistical hypothesis testing
 5.1 Correlation coefficients; test using a given p-value or critical value
+- Product moment correlation coefficient (r) on a calculator
+- Hypothesis test for correlation (hypotheses in terms of ρ)
+- Use a given p-value or critical value
 5.3 Hypothesis test for the mean of a Normal distribution with known variance
+- The sample mean: X̄ ~ N(µ, σ²/n)
+- Hypothesis test for the mean of a Normal distribution
 #Mechanics
 ##6 Quantities and units in mechanics
 6.1 Moments as a derived quantity
+- Moments as a derived quantity (N m)
 ##7 Kinematics
 7.3 Constant acceleration in 2 dimensions using vectors
+- suvat in 2-D using vectors
 7.4 Calculus in kinematics in 2 dimensions using vectors
+- Differentiate and integrate vectors with respect to time
+- Calculus in kinematics in 2-D
 7.5 Motion under gravity in a vertical plane; projectiles
+- Projectile motion: horizontal and vertical components
+- Time of flight, range and greatest height
+- Equation of the path of a projectile
 ##8 Forces and Newton’s laws
 8.2 Newton’s second law where forces need resolving (2-D)
+- Resolve forces, e.g. a particle on an inclined plane
+- F = ma with resolved forces
 8.4 Resolving forces in 2-D; equilibrium of a particle under coplanar forces
+- Resolve forces in 2-D
+- Equilibrium of a particle under coplanar forces
+- Connected particles on inclined planes
 8.5 Addition of forces; resultants; dynamics in a plane
+- Resultant forces
+- Dynamics in a plane
 8.6 Friction: F ≤ μR, coefficient of friction, rough surfaces, limiting friction and statics
+- Friction: F ≤ µR in equilibrium
+- F = µR when moving (limiting friction)
+- Motion on rough surfaces and rough inclined planes
 ##9 Moments
 9.1 Moments in simple static contexts
+- Moments about a point
+- Equilibrium of rigid bodies
+- Ladder and beam problems with non-parallel forces
 </script>
 
 <script type="text/plain" id="d-p">
@@ -661,11 +1053,17 @@ nav{max-width:400px}nav button{font-size:11px;min-height:50px}
 (b) Mathematical skills for analysing quantitative data
 (c) Appropriate use of significant figures
 (d) Plotting and interpreting graphs: scales, quantities, units, gradients and intercepts
+- Choosing scales and labelling axes with quantities and units
+- Measuring gradients
+- Finding intercepts
 ##1.1.4 Evaluation
 (a) Evaluating results and drawing conclusions
 (b) Identifying anomalies in measurements
 (c) Limitations in experimental procedures
 (d) Precision and accuracy; margins of error, percentage errors and uncertainties
+- Precision and accuracy
+- Margins of error and percentage errors
+- Uncertainties in apparatus
 (e) Refining experimental design by suggesting improvements
 ##1.2.1 Practical skills (endorsement)
 (a) Apply investigative approaches and methods to practical work
@@ -680,16 +1078,30 @@ nav{max-width:400px}nav button{font-size:11px;min-height:50px}
 (j) Use a wide range of experimental instruments, equipment and techniques
 ##1.2.2 Use of apparatus and techniques
 (a) Analogue apparatus for length, temperature, pressure, force, angles and volume; interpolating scales
+- Length/distance, temperature, pressure, force, angles and volume
+- Interpolating between scale markings
 (b) Digital instruments including multimeters for time, current, voltage, resistance and mass
+- Multimeters: current, voltage, resistance
+- Time and mass with digital instruments
 (c) Increasing accuracy: timing many oscillations, fiducial marker, set square, plumb line
+- Timing over multiple oscillations
+- Fiducial marker
+- Set square and plumb line
 (d) Stopwatch or light gates for timing
 (e) Calipers and micrometers (digital or vernier)
 (f) Building circuits from diagrams, including polarity-sensitive components
 (g) Designing, constructing and checking circuits
 (h) Signal generator and oscilloscope: volts/division and time-base
 (i) Generating and measuring waves: microphone and loudspeaker, ripple tank, vibration transducer or microwaves
+- Microphone and loudspeaker
+- Ripple tank
+- Vibration transducer
+- Microwave or radio wave source
 (j) Laser or light source to investigate interference and diffraction
 (k) ICT: modelling, data-loggers with sensors, data-processing software
+- Computer modelling
+- Data-loggers with sensors
+- Software to process data
 (l) Ionising radiation, including detectors
 #Module 2|Foundations of physics
 ##2.1.1 Physical quantities
@@ -697,6 +1109,9 @@ nav{max-width:400px}nav button{font-size:11px;min-height:50px}
 (b) Making estimates of physical quantities
 ##2.1.2 S.I. units
 (a) S.I. base quantities and units: kg, m, s, A, K, mol
+- Mass (kg) and length (m)
+- Time (s) and current (A)
+- Temperature (K) and amount of substance (mol)
 (b) Derived units of S.I. base units
 (c) Units listed in the specification
 (d) Checking homogeneity of equations using S.I. base units
@@ -707,6 +1122,10 @@ nav{max-width:400px}nav button{font-size:11px;min-height:50px}
 (b) Precision and accuracy
 (c) Absolute and percentage uncertainties when combining data
 (d) Error bars, line of best fit, worst line, percentage difference
+- Error bars
+- Line of best fit and worst line
+- Absolute and percentage uncertainty from a graph
+- Percentage difference
 ##2.3.1 Scalars and vectors
 (a) Scalar and vector quantities
 (b) Vector addition and subtraction
@@ -715,13 +1134,29 @@ nav{max-width:400px}nav button{font-size:11px;min-height:50px}
 #Module 3|Forces and motion
 ##3.1.1 Kinematics
 (a) Displacement, instantaneous speed, average speed, velocity and acceleration
+- Displacement
+- Instantaneous speed and average speed
+- Velocity
+- Acceleration
 (b) Graphical representations of displacement, speed, velocity and acceleration
+- Graphs of displacement
+- Graphs of speed and velocity
+- Graphs of acceleration
 (c) Displacement–time graphs: velocity is the gradient
 (d) Velocity–time graphs: acceleration is the gradient, displacement is the area
 ##3.1.2 Linear motion
 (a) Equations of motion for constant acceleration (suvat); PAG1 motion and collisions
+- The suvat equations and when to use them
+- Falling objects with no air resistance
+- PAG1: investigating motion and collisions (trolleys, light gates, data-loggers, video)
 (b) Acceleration of free fall g; determining g (trapdoor, electromagnet, light gates)
+- Acceleration of free fall g
+- Determining g: trapdoor and electromagnet
+- Determining g: light gates and timer
 (c) Reaction time, thinking distance, braking distance and stopping distance
+- Reaction time and thinking distance
+- Braking distance
+- Stopping distance
 ##3.1.3 Projectile motion
 (a) Independence of vertical and horizontal motion
 (b) Two-dimensional projectile motion
@@ -730,6 +1165,10 @@ nav{max-width:400px}nav button{font-size:11px;min-height:50px}
 (b) The newton as the unit of force
 (c) Weight; W = mg
 (d) Tension, normal contact force, upthrust and friction
+- Tension
+- Normal contact force
+- Upthrust
+- Friction
 (e) Free-body diagrams
 (f) One- and two-dimensional motion under constant force
 ##3.2.2 Motion with non-uniform acceleration
@@ -737,16 +1176,25 @@ nav{max-width:400px}nav button{font-size:11px;min-height:50px}
 (b) Factors affecting drag in air
 (c) Falling in a uniform field with drag
 (d) Terminal velocity; determining it in fluids
+- Terminal velocity
+- Determining terminal velocity in fluids
 ##3.2.3 Equilibrium
 (a) Moment of a force; moment = Fx
 (b) Couple; torque of a couple = Fd
 (c) The principle of moments
 (d) Centre of mass and centre of gravity; finding centre of gravity experimentally
+- Centre of mass
+- Centre of gravity
+- Finding the centre of gravity experimentally
 (e) Equilibrium under forces and torques
 (f) Three coplanar forces in equilibrium; triangle of forces
+- Three coplanar forces in equilibrium
+- Triangle of forces
 ##3.2.4 Density and pressure
 (a) Density ρ = m/V
 (b) Pressure p = F/A; p = hρg for fluids
+- Pressure p = F/A
+- p = hρg for fluids
 (c) Upthrust; Archimedes’ principle
 ##3.3.1 Work and conservation of energy
 (a) Work done by a force; the joule
@@ -767,11 +1215,16 @@ nav{max-width:400px}nav button{font-size:11px;min-height:50px}
 (b) Hooke’s law
 (c) Force constant k; F = kx
 (d) Force–extension graphs for springs and wires; PAG investigation
+- Force–extension graphs for springs
+- Force–extension graphs for wires
+- PAG investigation: springs, rubber bands, polythene strips
 ##3.4.2 Mechanical properties of matter
 (a) Force–extension graph: work done is the area under it
 (b) Elastic potential energy E = ½Fx = ½kx²
 (c) Stress, strain and ultimate tensile strength
 (d) Young modulus E = stress/strain; determining it for a metal
+- Young modulus = tensile stress / tensile strain
+- Determining the Young modulus for a metal
 (e) Stress–strain graphs for ductile, brittle and polymeric materials
 (f) Elastic and plastic deformation
 ##3.5.1 Newton’s laws of motion
@@ -793,6 +1246,8 @@ nav{max-width:400px}nav button{font-size:11px;min-height:50px}
 (e) Electrons in metals and ions in electrolytes
 (f) Conventional current and electron flow
 (g) Kirchhoff’s first law; conservation of charge
+- Kirchhoff’s first law
+- Conservation of charge
 ##4.1.2 Mean drift velocity
 (a) Mean drift velocity of charge carriers
 (b) I = Anev
@@ -805,20 +1260,34 @@ nav{max-width:400px}nav button{font-size:11px;min-height:50px}
 (b) Electromotive force of a cell or power supply
 (c) e.m.f. versus p.d. in terms of energy transfer
 (d) W = VQ; W = εQ
+- W = VQ
+- W = εQ
 (e) eV = ½mv² for electrons and other charged particles
 ##4.2.3 Resistance
 (a) Resistance R = V/I; the ohm
 (b) Ohm’s law
 (c) I–V characteristics: resistor, filament lamp, thermistor, diode, LED; PAG investigation
+- I–V characteristic of a resistor
+- I–V characteristic of a filament lamp
+- I–V characteristic of a thermistor
+- I–V characteristic of a diode and an LED
+- PAG investigation of ohmic and non-ohmic components
 (d) LDR: resistance varies with light intensity
 ##4.2.4 Resistivity
 (a) Resistivity R = ρL/A; determining it for a metal
+- Resistivity R = ρL/A
+- Determining the resistivity of a metal
 (b) Resistivity of metals and semiconductors with temperature
 (c) NTC thermistor: resistance with temperature
 ##4.2.5 Power
 (a) P = VI, P = I²R, P = V²/R
+- P = VI
+- P = I²R
+- P = V²/R
 (b) W = VIt
 (c) Kilowatt-hour; cost of energy
+- The kilowatt-hour as a unit of energy
+- Calculating the cost of energy
 ##4.3.1 Series and parallel circuits
 (a) Kirchhoff’s second law; conservation of energy
 (b) Kirchhoff’s laws applied to circuits
@@ -830,38 +1299,79 @@ nav{max-width:400px}nav button{font-size:11px;min-height:50px}
 (a) Source of e.m.f.; internal resistance
 (b) Terminal p.d.; lost volts
 (c) ε = I(R + r) and ε = V + Ir; determining internal resistance
+- ε = I(R + r)
+- ε = V + Ir
+- Determining internal resistance of a cell
 ##4.3.3 Potential dividers
 (a) Potential divider circuits
 (b) Variable components, e.g. LDR and thermistor
 (c) Potential divider equations; PAG investigation with sensors
+- Vout = R₂/(R₁ + R₂) × Vin
+- V₁/V₂ = R₁/R₂
+- PAG investigation with a thermistor or LDR
 ##4.4.1 Wave motion
 (a) Progressive waves; longitudinal and transverse
+- Progressive waves
+- Longitudinal waves
+- Transverse waves
 (b) Displacement, amplitude, wavelength, period, phase difference, frequency, speed; oscilloscope frequency
+- Displacement and amplitude
+- Wavelength
+- Period and frequency
+- Phase difference
+- Wave speed
+- Using an oscilloscope to find frequency
 (c) f = 1/T
 (d) Wave equation v = fλ
 (e) Graphs of transverse and longitudinal waves
 (f) Reflection, refraction, polarisation and diffraction; ripple tank and polarisation practicals
+- Reflection
+- Refraction
+- Polarisation
+- Diffraction
+- Ripple tank practical
+- Polarising effects with microwaves and light
 (g) Intensity I = P/A; intensity ∝ amplitude²
+- Intensity I = P/A
+- Intensity ∝ amplitude²
 ##4.4.2 Electromagnetic waves
 (a) EM spectrum and properties of EM waves
 (b) Orders of magnitude of wavelengths, radio to gamma
 (c) Plane polarised waves; polarisation of EM waves
 (d) Refraction; n = c/v; n sin θ = constant; ray box practicals
+- Refractive index n = c/v
+- n sin θ = constant
+- Ray box practical: rectangular and semi-circular blocks
 (e) Critical angle sin C = 1/n; total internal reflection
+- Critical angle sin C = 1/n
+- Total internal reflection
 ##4.4.3 Superposition
 (a) Principle of superposition; experiments with sound, light and microwaves
+- Principle of superposition
+- Superposition experiments with sound, light and microwaves
 (b) Graphical methods for superposition
 (c) Interference, coherence, path difference and phase difference
+- Interference
+- Coherence
+- Path difference
+- Phase difference
 (d) Constructive and destructive interference
 (e) Two-source interference with sound and microwaves
 (f) Young double-slit experiment
 (g) λ = ax/D; finding λ with a double slit and a diffraction grating
+- λ = ax/D
+- Finding λ with a double slit
+- Finding λ with a diffraction grating
 ##4.4.4 Stationary waves
 (a) Stationary waves with microwaves, strings and air columns
 (b) Graphs of a stationary wave
 (c) Stationary versus progressive waves
 (d) Nodes and antinodes
 (e) Strings and open/closed tubes; speed of sound with a resonance tube
+- Stationary waves on a stretched string
+- Air columns in closed tubes
+- Air columns in open tubes
+- Speed of sound with a resonance tube
 (f) Node separation = λ/2
 (g) Fundamental mode and harmonics
 ##4.5.1 Photons
@@ -872,9 +1382,13 @@ nav{max-width:400px}nav button{font-size:11px;min-height:50px}
 (e) Planck constant from LEDs: eV = hc/λ
 ##4.5.2 The photoelectric effect
 (a) Photoelectric effect; gold-leaf electroscope and zinc plate
+- The photoelectric effect
+- Gold-leaf electroscope and zinc plate demonstration
 (b) One-to-one photon–electron interaction
 (c) Einstein’s equation hf = φ + KEmax
 (d) Work function; threshold frequency
+- Work function
+- Threshold frequency
 (e) KEmax independent of intensity
 (f) Emission rate ∝ intensity above threshold
 ##4.5.3 Wave–particle duality
@@ -905,8 +1419,14 @@ nav{max-width:400px}nav button{font-size:11px;min-height:50px}
 (b) Kinetic theory model and its assumptions
 (c) Pressure explained by the model
 (d) pV = nRT; Boyle’s law and pressure practicals; estimating absolute zero
+- pV = nRT
+- Boyle’s law practical (pV = constant)
+- Pressure law practical (p/T = constant)
+- Estimating absolute zero
 (e) pV = ⅓Nm c̄²
 (f) Root mean square speed; mean square speed
+- Mean square speed
+- Root mean square speed
 (g) Boltzmann constant k = R/Nₐ
 (h) pV = NkT; ½m c̄² = 3/2 kT
 (i) Internal energy of an ideal gas
@@ -919,12 +1439,23 @@ nav{max-width:400px}nav button{font-size:11px;min-height:50px}
 (b) v = ωr
 (c) a = v²/r = ω²r
 (d) F = mv²/r = mω²r; whirling bung practical
+- F = mv²/r
+- F = mω²r
+- Whirling bung practical
 ##5.3.1 Simple harmonic oscillations
 (a) Displacement, amplitude, period, frequency, angular frequency, phase difference
+- Displacement and amplitude
+- Period and frequency
+- Angular frequency
+- Phase difference
 (b) ω = 2π/T = 2πf
 (c) SHM: a = −ω²x; measuring period and frequency
+- Defining equation a = −ω²x
+- Measuring period and frequency of SHM
 (d) x = A cos ωt or x = A sin ωt
 (e) v = ±ω√(A² − x²); vmax = ωA
+- v = ±ω√(A² − x²)
+- vmax = ωA
 (f) Period independent of amplitude
 (g) Graphs of displacement, velocity and acceleration in SHM
 ##5.3.2 Energy of a simple harmonic oscillator
@@ -933,7 +1464,11 @@ nav{max-width:400px}nav button{font-size:11px;min-height:50px}
 ##5.3.3 Damping
 (a) Free and forced oscillations
 (b) Effects of damping; observing forced and damped oscillations
+- Effects of damping on an oscillatory system
+- Observing forced and damped oscillations
 (c) Resonance; natural frequency
+- Natural frequency
+- Resonance
 (d) Amplitude–driving frequency graphs
 (e) Practical examples of forced oscillations and resonance
 ##5.4.1 Point and spherical masses
@@ -960,10 +1495,24 @@ nav{max-width:400px}nav button{font-size:11px;min-height:50px}
 (e) Escape velocity
 ##5.5.1 Stars
 (a) Planets, satellites, comets, solar systems, galaxies, the universe
+- Planets and planetary satellites
+- Comets
+- Solar systems
+- Galaxies and the universe
 (b) Star formation: gravitational collapse, fusion, radiation and gas pressure
+- Gravitational collapse of dust and gas
+- Fusion of hydrogen into helium
+- Balance of radiation and gas pressure
 (c) Low-mass stars: red giant, white dwarf, planetary nebula
+- Red giant
+- White dwarf
+- Planetary nebula
 (d) White dwarfs: electron degeneracy pressure, Chandrasekhar limit
 (e) Massive stars: red supergiant, supernova, neutron star or black hole
+- Red supergiant
+- Supernova
+- Neutron star
+- Black hole
 (f) Characteristics of neutron stars and black holes
 (g) Hertzsprung–Russell diagram
 ##5.5.2 Electromagnetic radiation from stars
@@ -977,6 +1526,8 @@ nav{max-width:400px}nav button{font-size:11px;min-height:50px}
 (h) d sin θ = nλ
 (i) Wien’s law λmax ∝ 1/T
 (j) Luminosity; Stefan’s law L = 4πr²σT⁴
+- Luminosity
+- Stefan’s law L = 4πr²σT⁴
 (k) Estimating a star’s radius with Wien’s and Stefan’s laws
 ##5.5.3 Cosmology
 (a) Astronomical unit, light-year and parsec
@@ -1001,16 +1552,23 @@ nav{max-width:400px}nav button{font-size:11px;min-height:50px}
 (c) Capacitors in series
 (d) Capacitors in parallel
 (e) Circuits with capacitors and resistors; series and parallel investigation
+- Circuits with capacitors and resistors
+- Investigating capacitors in series and parallel
 ##6.1.2 Energy
 (a) p.d.–charge graph: energy stored is the area
 (b) W = ½QV = ½Q²/C = ½V²C
 (c) Capacitors as energy stores
 ##6.1.3 Charging and discharging capacitors
 (a) Charging and discharging through a resistor; investigation with meters and data-loggers
+- Charging through a resistor
+- Discharging through a resistor
+- Investigating with meters and data-loggers
 (b) Time constant τ = CR
 (c) x = x₀e^(−t/CR) and x = x₀(1 − e^(−t/CR))
 (d) Modelling ΔQ/Δt = −Q/CR graphically and in spreadsheets
 (e) Exponential decay; constant-ratio property
+- Exponential decay graphs
+- Constant-ratio property
 ##6.2.1 Point and spherical charges
 (a) Electric fields are due to charges
 (b) Charged sphere modelled as a point charge
@@ -1024,6 +1582,8 @@ nav{max-width:400px}nav button{font-size:11px;min-height:50px}
 ##6.2.3 Uniform electric field
 (a) E = V/d
 (b) Parallel plate capacitor C = ε₀A/d; permittivity
+- C = ε₀A/d
+- Permittivity and relative permittivity
 (c) Charged particles in a uniform electric field
 ##6.2.4 Electric potential and energy
 (a) Electric potential; zero at infinity
@@ -1035,25 +1595,40 @@ nav{max-width:400px}nav button{font-size:11px;min-height:50px}
 (a) Magnetic fields from moving charges or magnets
 (b) Magnetic field lines
 (c) Field patterns: straight wire, flat coil, solenoid
+- Field around a long straight wire
+- Field around a flat coil
+- Field around a long solenoid
 (d) Fleming’s left-hand rule
 (e) F = BIL sin θ; measuring B with a balance
+- F = BIL sin θ
+- Measuring B with a current-carrying wire and a digital balance
 (f) Magnetic flux density; the tesla
 ##6.3.2 Motion of charged particles
 (a) F = BQv
 (b) Circular orbits in a uniform magnetic field
 (c) Combined electric and magnetic fields; velocity selector
+- Charged particles in combined electric and magnetic fields
+- Velocity selector
 ##6.3.3 Electromagnetism
 (a) Magnetic flux φ = BA cos θ; the weber
 (b) Magnetic flux linkage
 (c) Faraday’s and Lenz’s laws
 (d) ε = −Δ(Nφ)/Δt; search coil investigation
+- Faraday’s law: ε = −Δ(Nφ)/Δt
+- Investigating magnetic flux with search coils
 (e) Simple a.c. generator
 (f) Transformers: ns/np = Vs/Vp = Ip/Is; investigation
+- Ideal transformer equations
+- Investigating transformers
 ##6.4.1 The nuclear atom
 (a) Alpha-particle scattering: small charged nucleus
 (b) Nuclear model: protons, neutrons, electrons
 (c) Relative sizes of atom and nucleus
 (d) Proton number, nucleon number, isotopes, ᴬ_Z X notation
+- Proton number
+- Nucleon number
+- Isotopes
+- ᴬ_Z X notation
 (e) Strong nuclear force: range and nature
 (f) R = r₀A^⅓
 (g) Mean densities of atoms and nuclei
@@ -1063,6 +1638,9 @@ nav{max-width:400px}nav button{font-size:11px;min-height:50px}
 (c) Hadrons: strong and weak interaction
 (d) Leptons: weak interaction only
 (e) Quark model: up, down, strange and antiquarks
+- Up and down quarks
+- Strange quarks
+- Antiquarks
 (f) Proton uud and neutron udd
 (g) Quark charges as fractions of e
 (h) Beta-minus and beta-plus decay
@@ -1073,10 +1651,18 @@ nav{max-width:400px}nav button{font-size:11px;min-height:50px}
 ##6.4.3 Radioactivity
 (a) Spontaneous and random decay
 (b) α, β and γ: nature, penetration and range; absorption practical
+- Nature of α, β and γ radiation
+- Penetration and range
+- Absorption practical
 (c) Nuclear decay equations
 (d) Activity and decay constant; A = λN
 (e) Half-life λt½ = ln 2; protactinium practical
+- Half-life λt½ = ln 2
+- Determining half-life (protactinium)
 (f) A = A₀e^(−λt) and N = N₀e^(−λt); dice simulation
+- A = A₀e^(−λt)
+- N = N₀e^(−λt)
+- Dice simulation of decay
 (g) Modelling ΔN/Δt = −λN graphically and in spreadsheets
 (h) Radioactive dating, e.g. carbon dating
 ##6.4.4 Nuclear fission and fusion
@@ -1084,10 +1670,18 @@ nav{max-width:400px}nav button{font-size:11px;min-height:50px}
 (b) Energy released or absorbed in nuclear reactions
 (c) Pair creation and annihilation
 (d) Mass defect, binding energy, binding energy per nucleon
+- Mass defect
+- Binding energy
+- Binding energy per nucleon
 (e) Binding energy per nucleon curve; energy changes
 (f) Binding energy and nuclear masses
 (g) Induced fission; chain reaction
+- Induced fission
+- Chain reaction
 (h) Fission reactor: fuel rods, control rods, moderator
+- Fuel rods
+- Control rods
+- Moderator
 (i) Environmental impact of nuclear waste
 (j) Nuclear fusion and temperature
 (k) Balancing nuclear transformation equations
@@ -1095,6 +1689,10 @@ nav{max-width:400px}nav button{font-size:11px;min-height:50px}
 (a) X-ray tube structure
 (b) Production of X-ray photons
 (c) Attenuation: simple scatter, photoelectric effect, Compton effect, pair production
+- Simple scatter
+- Photoelectric effect
+- Compton effect
+- Pair production
 (d) I = I₀e^(−μx); attenuation coefficient
 (e) Contrast media: barium and iodine
 (f) CAT scanning components
@@ -1122,51 +1720,158 @@ How the cardiovascular and respiratory systems work together before, during and 
 Positive effects of physical activity on these systems as part of a healthy lifestyle
 ##3.1.1.2 Cardiovascular system
 Impact of physical activity on health (heart disease, blood pressure, cholesterol, stroke) and fitness (cardiac output)
+- Health: heart disease
+- Health: high blood pressure
+- Health: cholesterol
+- Health: stroke
+- Fitness: cardiac output in trained and untrained people
+- Fitness: maximal and sub-maximal exercise
 Hormonal, neural and chemical regulation: anticipatory rise, vascular shunting, cardiac conduction system
+- Anticipatory rise
+- Redistribution of blood: vascular shunting, vasoconstriction, vasodilation
+- Cardiac conduction system
+- Sympathetic and parasympathetic control
+- Carbon dioxide
 Receptors: chemoreceptors, proprioceptors, baroreceptors
+- Chemoreceptors
+- Proprioceptors
+- Baroreceptors
 Transport of oxygen: haemoglobin, myoglobin, oxyhaemoglobin dissociation curve, Bohr shift
+- Haemoglobin
+- Myoglobin
+- Oxyhaemoglobin dissociation curve
+- Bohr shift
 Venous return mechanisms and blood pressure
+- Venous return mechanisms
+- Link with blood pressure (systolic and diastolic)
 Starling’s law of the heart
 Cardiovascular drift
 Arterio-venous oxygen difference (A-VO₂ diff) and training adaptations
+- A-VO₂ diff at rest and during exercise
+- Differences between trained and untrained people
+- Adaptations to body systems from training
 ##3.1.1.3 Respiratory system
 Lung volumes: residual, expiratory and inspiratory reserve, tidal volume, minute ventilation
+- Residual volume
+- Expiratory reserve volume
+- Inspiratory reserve volume
+- Tidal volume
+- Minute ventilation
 Gas exchange at the alveoli and muscles; diffusion and partial pressure
+- Gas exchange at the alveoli
+- Gas exchange at the muscles
+- Diffusion and partial pressure (oxygen and carbon dioxide)
 Neural and chemical regulation of pulmonary ventilation
+- Sympathetic and parasympathetic control
+- Carbon dioxide
 Receptors regulating ventilation
+- Chemoreceptors
+- Proprioceptors
+- Baroreceptors
 Impact of poor lifestyle choices (smoking) on the respiratory system
+- Smoking
+- Effect on oxygen transport
 ##3.1.1.4 Neuromuscular system
 Muscle fibre types: slow twitch (I), fast oxidative glycolytic (IIa), fast glycolytic (IIx)
+- Slow twitch (type I)
+- Fast oxidative glycolytic (type IIa)
+- Fast glycolytic (type IIx)
+- Which fibre types suit which activities
 Nervous system: sympathetic and parasympathetic
+- Sympathetic nervous system
+- Parasympathetic nervous system
 Proprioceptors in PNF: muscle spindles, Golgi tendon organ
+- Muscle spindles
+- Golgi tendon organ
 Recruitment of muscle fibres: motor units, spatial and wave summation, all-or-none law, tetanic contraction
+- Motor units
+- Spatial summation
+- Wave summation
+- All-or-none law
+- Tetanic contraction
 ##3.1.1.5 Musculo-skeletal system and analysis of movement
 Joint actions in the sagittal plane / transverse axis
+- Shoulder and hip: flexion, extension and hyperextension
+- Elbow and knee: flexion and extension
+- Ankle: plantar flexion and dorsi flexion
 Joint actions in the frontal plane / sagittal axis
+- Shoulder and hip: adduction and abduction
 Joint actions in the transverse plane / longitudinal axis
+- Shoulder and hip: horizontal abduction and adduction
 Joint types, articulating bones, agonists and antagonists, isotonic and isometric contractions
+- Joint types
+- Articulating bones
+- Main agonists and antagonists
+- Isotonic contractions: concentric and eccentric
+- Isometric contractions
 ##3.1.1.6 Energy systems
 Energy transfer: aerobic system (glycolysis, Krebs cycle, beta oxidation, electron transport chain) and anaerobic systems
+- Aerobic system: glycolysis
+- Aerobic system: Krebs cycle
+- Aerobic system: beta oxidation
+- Aerobic system: electron transport chain
+- Anaerobic systems: ATP-PC and anaerobic glycolytic
 Energy continuum of physical activity; ATP generation in fast and slow twitch fibres
+- Energy continuum for activities of different intensity and duration
+- ATP generation in fast and slow twitch fibres
 Short duration, high intensity: ATP-PC and anaerobic glycolytic systems, lactate threshold, OBLA
+- ATP-PC system
+- Anaerobic glycolytic system
+- Lactate accumulation
+- Lactate threshold and OBLA
+- Buffering, lactate producing capacity and sprint performance
 Long duration, lower intensity: oxygen deficit and EPOC
+- Aerobic energy system
+- Oxygen consumption during exercise: maximal and sub-maximal oxygen deficit
+- Oxygen consumption during recovery: EPOC
 Factors affecting VO₂ max / aerobic power
 Measuring energy expenditure: indirect calorimetry, lactate sampling, VO₂ max test, RER
+- Indirect calorimetry
+- Lactate sampling
+- VO₂ max test
+- Respiratory exchange ratio (RER)
 Specialist training: altitude, HIIT, plyometrics, speed agility quickness
+- Altitude training
+- High intensity interval training (HIIT)
+- Plyometrics
+- Speed agility quickness (SAQ)
 #3.1.2|Skill acquisition
 ##3.1.2.1 Skill, skill continuums and transfer of skills
 Characteristics of skill
 Skill continua: open–closed, discrete–serial–continuous, gross–fine, self-paced–externally paced, high–low organisation, simple–complex
+- Open – closed
+- Discrete – serial – continuous
+- Gross – fine
+- Self-paced – externally paced
+- High – low organisation
+- Simple – complex
 Justifying skill placement on each continuum
 Transfer of learning: positive, negative, zero, bilateral
+- Positive transfer
+- Negative transfer
+- Zero transfer
+- Bilateral transfer
 How transfer impacts skill development
 ##3.1.2.2 Impact of skill classification on structure of practice
 Methods of presenting practice: whole, progressive part, whole–part–whole
+- Whole practice
+- Progressive part practice
+- Whole–part–whole practice
 Types of practice: massed, distributed, variable, mental
+- Massed practice
+- Distributed practice
+- Variable practice
+- Mental practice
 How skill classification informs practice structure
 ##3.1.2.3 Principles and theories of learning and performance
 Stages of learning (cognitive, associative, autonomous) and feedback at each stage
+- Cognitive stage
+- Associative stage
+- Autonomous stage
+- How feedback differs at each stage
 Learning plateau: causes and solutions
+- Causes of a learning plateau
+- Solutions to a learning plateau
 Cognitive theories: insight learning (Gestalt)
 Behaviourism: operant conditioning (Skinner)
 Social learning: observational learning (Bandura)
@@ -1174,123 +1879,331 @@ Constructivism: social development theory (Vygotsky)
 How learning theories impact skill development
 ##3.1.2.4 Use of guidance and feedback
 Methods of guidance: verbal, visual, manual, mechanical
+- Verbal guidance
+- Visual guidance
+- Manual guidance
+- Mechanical guidance
 Purposes and types of feedback: KP, KR, positive, negative, intrinsic, extrinsic
+- Knowledge of performance (KP)
+- Knowledge of results (KR)
+- Positive and negative feedback
+- Intrinsic and extrinsic feedback
 How feedback and guidance impact skill development
 ##3.1.2.5.1 General information processing model
 Input: senses, receptors, proprioception, perception, DCR process, selective attention
+- Senses and receptors
+- Proprioception
+- Perception and the DCR process
+- Selective attention
 Decision making: short- and long-term memory
+- Short-term memory
+- Long-term memory
 Baddeley and Hitch working memory model
+- Components of the working memory model
+- Functions and characteristics of each component
 Output and feedback
 ##3.1.2.5.2 Efficiency of information processing
 Whiting’s information processing model in sporting contexts
 Information processing terms: display, sensory organs, perceptual, translatory and effector mechanisms, feedback data
+- Display
+- Sensory organs
+- Perceptual mechanism
+- Translatory mechanism
+- Effector mechanism
+- Muscular system output data and feedback data
 Reaction time, response time and movement time; simple and choice reaction time
+- Reaction time
+- Movement time
+- Response time
+- Simple and choice reaction time
 Factors affecting response time: Hick’s law, psychological refractory period, single channel hypothesis
+- Hick’s law
+- Psychological refractory period
+- Single channel hypothesis
 Anticipation: temporal and spatial
+- Temporal anticipation
+- Spatial anticipation
 Strategies to improve response time
 Schmidt’s schema theory: recall and recognition schema
+- Recall schema: initial conditions, response specifications
+- Recognition schema: sensory consequences, response outcomes
 Applying schema theory in sport
 Strategies to improve information processing
+- Input: selective attention
+- Decision making: chunking and chaining
+- Response time
+- Schema
 #3.1.3|Sport and society
 ##3.1.3.1.1 Pre-industrial (pre-1780)
 Characteristics of society and impact on sporting recreation
+- Two-tier class system
+- Rural society
+- Limited communication, technology and transport
+- Widespread illiteracy
+- Harsh lifestyle
 Mob football and real tennis
 ##3.1.3.1.2 Industrial and post-industrial (1780–1900)
 Impact on association football, lawn tennis, track and field and the Wenlock Olympian Games
+- Association football
+- Lawn tennis
+- Rationalisation of track and field
+- The Wenlock Olympian Games
 Industrial Revolution, urbanisation, transport, Empire, factories, churches, public schools
+- Industrial Revolution
+- Urbanisation
+- Transport and communication
+- The British Empire
+- Provision through factories, churches and local authorities
+- Public schools and universities
 Class system, national governing bodies, women in sport, amateurs and professionals
+- Three-tier class system (middle and working class)
+- Development of national governing bodies
+- The changing role of women in sport
+- Status of amateur and professional performers
 ##3.1.3.1.3 Post World War II (1950 to present)
 The golden triangle: commercialisation, media and sport
+- Commercialisation, including sponsorship
+- Media: radio, TV, satellite, internet and social media
+- Sport and governing bodies
 Changing status of amateur and professional performers
 Emergence of elite female performers in football, tennis and athletics
+- Football (players and officials)
+- Tennis
+- Athletics
 ##3.1.3.2.1 Sociological theory applied to equal opportunities
 Key terms: society, socialisation, social processes, social issues, stratification
+- Society
+- Socialisation (primary and secondary)
+- Social processes (social control and social change)
+- Social issues (causes and consequences of inequality)
+- Social structures and stratification
 Social action theory and social issues in sport
 Underrepresented groups: disability, ethnicity, gender, disadvantaged
+- Disability
+- Ethnic group
+- Gender
+- Disadvantaged
 Equal opportunity terms: discrimination, stereotyping, prejudice
+- Discrimination
+- Stereotyping
+- Prejudice
 Barriers to participation and solutions
 Benefits of raising participation: health, fitness, social
+- Health benefits
+- Fitness benefits
+- Social benefits
 Sport England and partners increasing grassroots participation
 #3.2.1|Exercise physiology
 ##3.2.1.1 Diet and nutrition
 Exercise-related function of food classes, vitamins, minerals and hydration
+- Carbohydrate
+- Fibre
+- Fat (saturated, trans fat, cholesterol)
+- Protein
+- Vitamins (C, D, B12, B-complex)
+- Minerals (sodium, iron, calcium)
+- Water and hydration before, during and after exercise
 Effects of supplements and manipulation: creatine, sodium bicarbonate, caffeine, glycogen loading
+- Creatine
+- Sodium bicarbonate
+- Caffeine
+- Glycogen loading
 ##3.2.1.2 Preparation and training methods
 Lab conditions and field tests: quantitative/qualitative, objective/subjective, validity and reliability
+- Quantitative and qualitative data
+- Objective and subjective data
+- Validity and reliability
 Physiological effects and benefits of warm-up and cool-down
+- Warm-up: physiological effects and benefits
+- Cool-down: physiological effects and benefits
+- Stretching for different activities (static and ballistic)
 Principles of training: specificity, progressive overload, reversibility, recovery, FITT
+- Specificity
+- Progressive overload
+- Reversibility
+- Recovery
+- FITT (frequency, intensity, time, type)
 Periodisation: macro, meso and micro cycles; tapering and peaking
+- Macro, meso and micro cycles
+- Preparation, competition and transition phases
+- Tapering and peaking
 Training methods: HIIT, continuous, fartlek, circuit, weight, PNF
+- HIIT / interval training (anaerobic power)
+- Continuous training (aerobic power)
+- Fartlek (aerobic power)
+- Circuit training (muscular endurance)
+- Weight training (strength)
+- PNF (flexibility)
 ##3.2.1.3 Injury prevention and rehabilitation
 Types of injury: acute and chronic
+- Acute: fractures, dislocations, strains, sprains
+- Chronic: Achilles tendonitis, stress fracture, tennis elbow
 Methods for injury prevention, rehabilitation and recovery
+- Prevention: screening
+- Prevention: protective equipment
+- Prevention: warm-up, flexibility training, taping and bracing
+- Rehabilitation: proprioceptive training, strength training, hyperbaric chambers, cryotherapy, hydrotherapy
+- Recovery: compression garments, massage and foam rollers, cold therapy, ice baths
 Physiological reasons for rehabilitation methods: hyperbaric chambers, cryotherapy
+- Hyperbaric chambers
+- Cryotherapy
 Importance of sleep and nutrition for recovery
 #3.2.2|Biomechanical movement
 ##3.2.2.1 Biomechanical principles
 Newton’s three laws of linear motion in sport
+- First law (inertia)
+- Second law (acceleration)
+- Third law (action/reaction)
+- Force
 Definitions, equations and units of scalars
+- Speed
+- Distance
+- Mass
 Centre of mass
 Factors affecting stability
+- Height of the centre of mass
+- Area of the base of support
+- Position of the line of gravity
+- Body mass
 ##3.2.2.2 Levers
 Three classes of lever in the body
+- First class lever
+- Second class lever
+- Third class lever
 Mechanical advantage and disadvantage
+- Mechanical advantage
+- Mechanical disadvantage
 ##3.2.2.3 Linear motion
 Forces acting on a performer during linear motion
+- Gravity and weight
+- Friction
+- Air resistance
+- Internal muscular force
 Definitions, equations and units of vectors
+- Weight
+- Velocity
+- Displacement
+- Acceleration
+- Momentum
 Definitions, equations and units of scalars
+- Speed
+- Distance
+- Mass
 Impulse and momentum in sprinting: force–time graphs
+- Impulse
+- Increasing and decreasing momentum
+- Interpreting force–time graphs
 ##3.2.2.4 Angular motion
 Newton’s laws applied to angular motion
 Definitions and units for angular motion
+- Angular displacement
+- Angular velocity
+- Angular acceleration
 Conservation of angular momentum; moment of inertia and angular velocity
+- Conservation of angular momentum in flight
+- Moment of inertia
+- Link between moment of inertia and angular velocity
 ##3.2.2.5 Projectile motion
 Factors affecting horizontal displacement
+- Speed of release
+- Angle of release
+- Height of release
 Factors affecting flight paths
+- Shot put
+- Badminton shuttle
 Vector components of parabolic flight
 ##3.2.2.6 Fluid mechanics
 Dynamic fluid force
+- Drag
+- Lift
 Factors that reduce and increase drag
 The Bernoulli principle in sport
+- Upward lift force (discus)
+- Downward lift force (speed skiers, cyclists, racing cars)
 #3.2.3|Sport psychology
 ##3.2.3.1.1 Aspects of personality
 Nature vs nurture
+- Trait theory
+- Social learning theory
 Interactionist perspective
+- Hollander
+- Lewin
 Using the interactionist perspective to improve performance
 ##3.2.3.1.2 Attitudes
 Triadic model; formation and changing attitudes (cognitive dissonance, persuasive communication)
+- Components of an attitude (cognitive, affective, behavioural)
+- Formation of attitudes
+- Changing attitudes: cognitive dissonance
+- Changing attitudes: persuasive communication
 ##3.2.3.1.3 Arousal
 Theories of arousal: drive, inverted U, catastrophe, zone of optimal functioning
+- Drive theory
+- Inverted U theory
+- Catastrophe theory
+- Zone of optimal functioning
 Practical applications of arousal theories
 Peak flow experience
 ##3.2.3.1.4 Anxiety
 Types of anxiety
+- Somatic anxiety
+- Cognitive anxiety
+- Competitive trait anxiety
+- Competitive state anxiety
 Measuring anxiety: observations, questionnaires, physiological measures
+- Observations
+- Questionnaires
+- Physiological measures
 ##3.2.3.1.5 Aggression
 Aggression vs assertion
 Theories of aggression
+- Instinct theory
+- Frustration-aggression hypothesis
+- Social learning theory
+- Aggressive cue theory
 Strategies to control aggression
 ##3.2.3.1.6 Motivation
 Motivation: intrinsic and extrinsic
+- Intrinsic motivation
+- Extrinsic motivation: tangible and intangible
 ##3.2.3.1.7 Achievement motivation theory
 Atkinson’s model of achievement motivation
 Personality components of achievement motivation
+- Need to achieve (Nach)
+- Need to avoid failure (Naf)
 Situational component of achievement motivation
+- Incentive value
+- Probability of success
 Achievement goal theory
+- Outcome-orientated goals
+- Task-orientated goals
 Strategies to develop approach behaviours
 ##3.2.3.1.8 Social facilitation
 Social facilitation and inhibition
+- Social facilitation
+- Social inhibition
+- Zajonc’s model
 Evaluation apprehension
 Strategies to reduce adverse effects
 ##3.2.3.1.9 Group dynamics
 Group formation
+- Tuckman’s model
 Cohesion
+- Task cohesion
+- Social cohesion
 Steiner’s model; faulty group processes
+- Potential and actual productivity
+- Faulty group processes: cooperation and coordination
 Ringelmann effect and social loafing
+- Ringelmann effect
+- Social loafing
 Strategies to improve cohesion and productivity
 ##3.2.3.1.10 Importance of goal setting
 Benefits of types of goal setting
+- Outcome goals
+- Performance goals
+- Process goals
 Principles of effective goal setting
+- SMARTER: specific, measurable, achievable, realistic, time-bound, evaluate, re-do
 ##3.2.3.1.11 Attribution theory
 Attribution process
 Weiner’s model in sport
@@ -1298,55 +2211,136 @@ Attribution, task persistence and motivation
 Self-serving bias
 Attribution retraining
 Learned helplessness
+- General learned helplessness
+- Specific learned helplessness
 Strategies to avoid learned helplessness
 ##3.2.3.1.12 Self-efficacy and confidence
 Self-efficacy, self-confidence and self-esteem
+- Self-efficacy
+- Self-confidence
+- Self-esteem
 Bandura’s model of self-efficacy
+- Performance accomplishments
+- Vicarious experiences
+- Verbal persuasion
+- Emotional arousal
 Vealey’s model of self-confidence
+- Trait sport confidence
+- Competitive orientation
+- The sport situation
+- State sport confidence
 Home field advantage
 Strategies to build self-efficacy
 ##3.2.3.1.13 Leadership
 Characteristics of effective leaders
 Styles of leadership
+- Autocratic
+- Democratic
+- Laissez-faire
 Leadership styles for different situations
 Prescribed and emergent leaders
 Theories of leadership
+- Fiedler’s contingency theory
+- Chelladurai’s multi-dimensional model
 ##3.2.3.1.14 Stress management
 Stress and stressors
+- Stress
+- Stressors
 Warm-up for stress management
 Effects of cognitive and somatic techniques
 Cognitive techniques
+- Mental rehearsal
+- Visualisation
+- Imagery
+- Attentional control and cue utilisation
+- Thought stopping
+- Positive self-talk
 Somatic techniques
+- Biofeedback
+- Centering
+- Breathing control
+- Progressive muscle relaxation
 #3.2.4|Sport and society and technology
 ##3.2.4.1 Concepts of physical activity and sport
 Physical recreation, sport, physical education, school sport and the development continuum
+- Physical recreation
+- Sport
+- Physical education
+- School sport
+- The sporting development continuum
 Similarities and differences between these concepts
 ##3.2.4.2 Development of elite performers
 Factors supporting progression from talent ID to elite performance
 Roles of organisations supporting progression
+- National governing bodies
+- National Institutes of Sport
+- UK Sport
 National Institutes of Sport support services
 UK Sport: World Class Performance Programme, Gold Event Series, talent ID
+- World Class Performance Programme
+- Gold Event Series
+- Talent identification and development
 ##3.2.4.3 Ethics in sport
 Key terms: amateurism, Olympic oath, sportsmanship, gamesmanship, win ethic
+- Amateurism
+- The Olympic Oath
+- Sportsmanship
+- Gamesmanship
+- Win ethic
 Positive and negative deviance
 ##3.2.4.4 Violence in sport
 Causes and implications of violence
+- For the performer
+- For the spectator
+- For the sport
 Strategies to prevent violence
 ##3.2.4.5 Drugs in sport
 Social and psychological reasons for doping
 Physiological effects of drugs
+- Erythropoietin (EPO)
+- Anabolic steroids
+- Beta blockers
 Implications of drug taking for sport and performer
+- Physiological adaptations
+- Social and psychological rewards
+- Negative impact on current and future health
+- Social and psychological repercussions
 Strategies to eliminate PEDs
 Arguments for and against drug taking and testing
 ##3.2.4.6 Sport and the law
 Uses of sports legislation: performers, officials, coaches, spectators
+- Performers: contracts, injury, loss of earnings
+- Officials: negligence
+- Coaches: duty of care
+- Spectators: safety and hooliganism
 ##3.2.4.7 Commercialisation and the media
 Positive and negative impact of commercialisation, sponsorship and the media
+- On the performer
+- On the coach
+- On the official
+- On the audience
+- On the sport
 ##3.2.4.8 Role of technology
 Technology for sports analytics
+- Data collection: quantitative/qualitative, objective/subjective, validity and reliability
+- Video and analysis programmes
+- Testing and recording equipment (metabolic cart)
+- GPS and motion tracking
+- Maintaining data integrity
 Functions of sports analytics
+- Monitor fitness for performance
+- Skill and technique development
+- Injury prevention
+- Game analysis
+- Talent ID and scouting
 Development of equipment and facilities
+- Material technology and equipment (adapted for disability and age)
+- Facilities: Olympic legacy, surfaces, multi-use
 Positive and negative impacts of technology
+- On the sport
+- On the performer
+- On the coach
+- On the audience
 #NEA|Practical performance in physical activity and sport
 ##Performance assessment (45 marks)
 Area 1: technical quality – aspect 1 (15 marks)
@@ -1372,14 +2366,15 @@ const pd=s=>new Date(s+'T00:00'),today=()=>ymd(new Date()),addD=(s,n)=>{const d=
 const fmtD=(s,long)=>{const t=today();if(!long){if(s==t)return'Today';if(s==addD(t,1))return'Tomorrow';if(s==addD(t,-1))return'Yesterday'}return pd(s).toLocaleDateString('en-GB',long?{weekday:'long',day:'numeric',month:'long'}:{weekday:'short',day:'numeric',month:'short'})};
 const daysTo=s=>Math.round((pd(s)-pd(today()))/864e5);
 /* data */
-function parse(k){const t=[];let g=null,s,u,i=0;$('d-'+k).textContent.trim().split('\n').forEach(l=>{l=l.trim();if(!l)return;const x=l.match(/^(@|##?|)\{(\w+)\}/);if(x)l=x[1]+l.slice(x[0].length);const id=x?k+'_'+x[2]:k+(i++).toString(36);
+const BITS={},BITP={},BITT={};
+function parse(k){const t=[];let g=null,s,u,i=0;$('d-'+k).textContent.trim().split('\n').forEach(l=>{l=l.trim();if(!l)return;if(l.startsWith('- ')){const pt=u&&u.c[u.c.length-1];if(pt){const L=BITS[pt.id]=BITS[pt.id]||[],id=pt.id+'.b'+L.length;L.push({id,t:l.slice(2)});BITP[id]=pt.id;BITT[id]=l.slice(2)}return}const x=l.match(/^(@|##?|)\{(\w+)\}/);if(x)l=x[1]+l.slice(x[0].length);const id=x?k+'_'+x[2]:k+(i++).toString(36);
  if(l[0]=='@')g=l.slice(1);else if(l.startsWith('##')){u={id,t:l.slice(2),c:[]};s.c.push(u)}else if(l[0]=='#'){s={id,t:l.slice(1),c:[]};if(g)s.g=g;t.push(s)}else u.c.push({id,t:l})});return t}
 const DEF={m:parse('m'),p:parse('p'),e:parse('e')};
 function subOf(t,pid){if(pid&&'mpe'.includes(pid[0]))return pid[0];const m=(t||'').match(/^(Maths|Physics|PE) ·/);return m?{Maths:'m',Physics:'p',PE:'e'}[m[1]]:'g'}
 const nmk=m=>{m=m&&typeof m=='object'?m:{};return{rd:m.rd||{},out:m.out||{},pp:Array.isArray(m.pp)?m.pp:[],tg:m.tg||{},cov:m.cov&&typeof m.cov=='object'?m.cov:{},ch:m.ch&&typeof m.ch=='object'?m.ch:{}}};
 function norm(o){o=o&&typeof o=='object'?o:{};const T=o.todo||{},groups=T.groups||[],items=T.items||[];
  groups.forEach(g=>{g.s=g.s||subOf(g.name);if(g.p&&(g.p==g.id||!groups.some(x=>x.id==g.p)))delete g.p});items.forEach(i=>{if(!i.s){const g=i.g&&groups.find(x=>x.id==i.g);i.s=g?g.s:subOf(i.t,i.pid)}});
- return{v:2,ts:+o.ts||0,p:o.p||{},exam:o.exam||{},tree:o.tree||{},plan:Object.assign({per:3},o.plan),tests:Array.isArray(o.tests)?o.tests.map(x=>{if(x&&x.mock==null&&/mock/i.test(x.name||''))x.mock=1;return x}):[],mk:nmk(o.mk),off:o.off&&typeof o.off=='object'?o.off:{},hol:o.hol&&o.hol.a&&o.hol.b?o.hol:null,mx:Array.isArray(o.mx)?o.mx:[],todo:{items,groups}}}
+ return{v:2,ts:+o.ts||0,p:o.p||{},exam:o.exam||{},tree:o.tree||{},plan:Object.assign({per:3},o.plan),tests:Array.isArray(o.tests)?o.tests.map(x=>{if(x&&x.mock==null&&/mock/i.test(x.name||''))x.mock=1;return x}):[],mk:nmk(o.mk),off:o.off&&typeof o.off=='object'?o.off:{},hol:o.hol&&o.hol.a&&o.hol.b?o.hol:null,mx:Array.isArray(o.mx)?o.mx:[],bt:o.bt&&typeof o.bt=='object'?o.bt:{},todo:{items,groups}}}
 let S=norm(),U={tab:'m',open:{},flt:'all',theme:'auto',tt:'g'};
 try{S=norm(JSON.parse(localStorage.getItem(LS)))}catch(e){}
 try{Object.assign(U,JSON.parse(localStorage.getItem(LU))||{})}catch(e){}
@@ -1395,7 +2390,8 @@ const offOf=d=>+((S.off||{})[d]||0),offTag=d=>offOf(d)==2?' · Day off':offOf(d)
 function hol(){if(S.hol)return S.hol;const n=new Date(),y=n.getMonth()>=6?n.getFullYear():n.getFullYear()-1;return{a:y+'-12-17',b:(y+1)+'-01-06'}}
 const saveUI=()=>{try{localStorage.setItem(LU,JSON.stringify(U))}catch(e){}};
 function save(){S.ts=Date.now();try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}push()}
-function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('show'),1800)}
+let undoFn=null;
+function toast(m,un){const t=$('toast');clearTimeout(t._t);clearTimeout(t._u);t.innerHTML=esc(m)+(un?'<button class="tu" data-a="undo">Undo</button>':'');undoFn=un||null;t.classList.toggle('act',!!un);t.classList.add('show');t._t=setTimeout(()=>{t.classList.remove('show');undoFn=null;t._u=setTimeout(()=>t.classList.remove('act'),300)},un?4500:1800)}
 function arm(key){if(armed===key){armed=null;clearTimeout(armT);return true}armed=key;clearTimeout(armT);armT=setTimeout(()=>{armed=null;render()},3000);render();return false}
 const pc=(n,N)=>n?Math.min(100,Math.max(1,Math.floor(n/N*100))):0;
 /* ---------- subject views ---------- */
@@ -1409,7 +2405,9 @@ function head(k,n,lvl,open,a){const ttl=edit?(lvl?`<button class="ib" data-a="to
 function point(k,n){const s=P(n.id),m=n.t.match(/^(\(\w+\)|\d+(?:\.\d+)+)\s+(.*)$/),added=S.todo.items.some(i=>i.pid==n.id&&!i.d);
  if(edit)return`<div class="pt"><div class="pr"><input class="ed" data-e="ren" data-id="${n.id}" value="${esc(n.t)}" aria-label="Spec point"><button class="ib del${armed=='d'+n.id?' arm':''}" data-a="del" data-id="${n.id}">${armed=='d'+n.id?'Delete?':'Delete'}</button></div></div>`;
  const b=(f,l)=>`<button class="pill${s[f]?' on':''}${f=='r'?' rd':''}" data-a="set" data-f="${f}" data-id="${n.id}" aria-pressed="${!!s[f]}">${l}</button>`;
- return`<div class="pt${s.r?' done':''}"><div class="pr"><button class="dot c${s.c||0}" data-a="dot" data-id="${n.id}" aria-label="Confidence: ${['not rated','red','amber','green'][s.c||0]}"><i></i></button><div class="ptx">${m?`<span class="ref">${esc(m[1])}</span>${esc(m[2])}`:esc(n.t)}</div><button class="ib${added?' added':''}" data-a="todo" data-id="${n.id}" aria-label="${added?'Remove from':'Add to'} to-do">${added?'✓':'+'}</button></div><div class="pb">${b('l','Learnt')}${SUB[k].notes?b('n','Notes'):''}${b('q','Qs')}${b('r','Ready')}</div></div>`}
+ return`<div class="pt${s.r?' done':''}"><div class="pr"><button class="dot c${s.c||0}" data-a="dot" data-id="${n.id}" aria-label="Confidence: ${['not rated','red','amber','green'][s.c||0]}"><i></i></button><div class="ptx">${m?`<span class="ref">${esc(m[1])}</span>${esc(m[2])}`:esc(n.t)}</div><button class="ib${added?' added':''}" data-a="todo" data-id="${n.id}" aria-label="${added?'Remove from':'Add to'} to-do">${added?'✓':'+'}</button></div><div class="pb">${b('l','Learnt')}${SUB[k].notes?b('n','Notes'):''}${b('q','Qs')}${b('r','Ready')}</div>${partsDrop(n)}</div>`}
+function partsDrop(n){const B=BITS[n.id];if(!B)return'';const dn=B.filter(x=>S.bt[x.id]).length,o=U.open['bp'+n.id];
+ return`<button class="bpt${o?' open':''}" data-a="tog" data-id="bp${n.id}" aria-expanded="${!!o}"><i class="chev"></i><span>${B.length} parts</span><span class="cnt${dn==B.length?' full':''}">${dn}/${B.length} done</span></button>${o?`<div class="bpl">${B.map(x=>`<button class="bpr${S.bt[x.id]?' on':''}" data-a="btk" data-id="${x.id}" aria-pressed="${!!S.bt[x.id]}"><i>${S.bt[x.id]?'✓':''}</i><span>${esc(x.t)}</span></button>`).join('')}</div>`:''}`}
 /* confidence chart: red / amber / green / not rated per subject and per section */
 const CN=['Not rated','Red','Amber','Green'];
 function rag(a){const c=[0,0,0,0];a.forEach(n=>c[P(n.id).c||0]++);return c}
@@ -1442,7 +2440,7 @@ function resRows(x,subs){const r=x.res||{},sc=testScore(x),tp=sc&&sc.src=='topic
  return`<div class="lbl2">Results</div><div class="resw"><div class="res tot"><span class="rl">Overall score${tp?'<small>Added up from your topic marks</small>':''}</span><input class="num" type="number" min="0" step="any" inputmode="decimal" aria-label="Overall marks you got" data-e="rs" data-id="${x.id}" data-f="g" value="${fmtN(num(r.g))}" placeholder="${tp?fmtN(sc.g):'Got'}"><span class="of">/</span><input class="num" type="number" min="0" step="any" inputmode="decimal" aria-label="Overall marks available" data-e="rs" data-id="${x.id}" data-f="m" value="${fmtN(num(r.m))}" placeholder="${tp?fmtN(sc.m):'Out of'}">${pcB(sc?sc.p:null)}</div>
  ${subs.map(([s,u])=>{const v=(x.ts||{})[u.id]||{};return`<div class="res"><span class="rl">${title(u.t)}</span><input class="num" type="number" min="0" step="any" inputmode="decimal" aria-label="Marks you got in ${esc(u.t)}" data-e="rt" data-id="${x.id}" data-u="${u.id}" data-f="g" value="${fmtN(num(v.g))}" placeholder="Got"><span class="of">/</span><input class="num" type="number" min="0" step="any" inputmode="decimal" aria-label="Marks available in ${esc(u.t)}" data-e="rt" data-id="${x.id}" data-u="${u.id}" data-f="m" value="${fmtN(num(v.m))}" placeholder="Out of">${pcB(pctOf(v.g,v.m))}</div>`}).join('')}</div>`}
 function subName(k,id){for(const sec of tree(k))for(const u of sec.c)if(u.id==id)return[sec,u];return null}
-function renderResults(k){const L=testsOf(k).map(x=>[x,testScore(x)]).filter(a=>a[1]),el=$('results');if(!L.length||U.tab!='x'||(U.mv||'p')!='g'){el.hidden=true;el.innerHTML='';return}el.hidden=false;
+function renderResults(k){const L=testsOf(k).map(x=>[x,testScore(x)]).filter(a=>a[1]),el=$('results');if(!L.length||U.tab!='x'||U.xv!='m'||(U.mv||'p')!='g'){el.hidden=true;el.innerHTML='';return}el.hidden=false;
  const ps=L.map(a=>a[1].p),avg=Math.round(ps.reduce((a,b)=>a+b,0)/ps.length),last=ps.at(-1),best=Math.max(...ps),ch=ps.length>1?last-ps.at(-2):null;
  const W=320,H=150,l=30,r=14,t=16,b=28,xs=i=>L.length==1?(l+W-r)/2:l+i*(W-l-r)/(L.length-1),ys=p=>t+(100-Math.max(0,Math.min(100,p)))*(H-t-b)/100;
  const pts=ps.map((p,i)=>[xs(i),ys(p)]),line=pts.map((q,i)=>(i?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1)).join(' ');
@@ -1557,16 +2555,59 @@ function renderSubj(k){const t=tree(k),all=pts({c:t}),N=all.length||1,rd=all.fil
 const ACT={l:['Learn it','Learn'],n:['Make notes','Notes'],q:['Do questions','Questions'],r:['Get it Ready','Ready']};
 const actsFor=k=>['l',...(SUB[k].notes?['n']:[]),'q','r'];
 /* ticking a linked task sets the matching flag on its spec point; unticking undoes it if the task set it */
-function linkTick(t){if(!t.pid||!t.act)return;const s=S.p[t.pid]=Object.assign({},S.p[t.pid]);
+function linkTick(t){if(t.sel)return linkSel(t);if(!t.pid||!t.act)return;const s=S.p[t.pid]=Object.assign({},S.p[t.pid]);
  if(t.d){t.prev=s[t.act]?1:0;s[t.act]=1;if(t.act=='r'){s.l=1;s.rt=s.rt||Date.now()}}else if(!t.prev){s[t.act]=0;if(t.act=='r')delete s.rt}}
+function linkSel(t){const pv=t.pv=t.pv||{};
+ if(t.d){t.sel.forEach(id=>{if(BITP[id]&&!S.bt[id]){S.bt[id]=1;(pv.b=pv.b||[]).push(id)}});
+  if(t.act){const pids=new Set(t.sel.map(id=>BITP[id]||id).filter(id=>!kOf(id)));pids.forEach(pid=>{const B=BITS[pid];if(B&&!B.every(x=>S.bt[x.id]))return;const s=S.p[pid]=Object.assign({},S.p[pid]);if(s[t.act])return;s[t.act]=1;if(t.act=='r'){s.l=1;s.rt=s.rt||Date.now()}(pv.p=pv.p||[]).push(pid)})}}
+ else{(pv.b||[]).forEach(id=>delete S.bt[id]);(pv.p||[]).forEach(pid=>{const s=S.p[pid]=Object.assign({},S.p[pid]);s[t.act]=0;if(t.act=='r')delete s.rt});t.pv={}}}
+/* names of the parts picked for a task */
+function partName(k,id){if(BITT[id])return BITT[id];const u=parentOf(k,id);if(u){const n=u.c.find(x=>x.id==id);if(n)return ptShort(n.t)}const r=subName(k,id);return r?shortT(r[1].t):''}
+const selNames=i=>{if(!i.sel||!i.sel.length||!KS.includes(i.s))return'';const n=i.sel.map(id=>partName(i.s,id)).filter(Boolean);return`${n.length} part${n.length==1?'':'s'}: ${n.slice(0,3).join(', ')}${n.length>3?` +${n.length-3} more`:''}`};
 const tag=s=>`<em class="tag"><i style="background:var(--${s})"></i>${TL[s]}</em>`;
 /* finished tasks sink into a collapsible Done section at the bottom of each list */
 function withDone(L,key,fn,noNote){const o=L.filter(i=>!i.d),dn=L.filter(i=>i.d),op=U.open['dn:'+key];
  return o.map(fn).join('')+(dn.length?`${o.length||noNote?'':'<div class="empty sm">All done here.</div>'}<button class="donet${op?' open':''}" data-a="tog" data-id="dn:${key}" aria-expanded="${!!op}"><i class="chev"></i><span>Done</span><span class="cnt full">${dn.length}</span></button>${op?`<div class="doneL">${dn.map(fn).join('')}</div>`:''}`:'')}
 function serBadge(i){if(!i.ser)return'';const L=S.todo.items.filter(x=>x.ser==i.ser).sort((a,b)=>(a.due||'9').localeCompare(b.due||'9'));return L.length>1?`<em class="actb rep" title="Repeated task">Day ${L.indexOf(i)+1}/${L.length}</em>`:''}
 function task(i,showTag,inDay){const ov=i.due&&!i.d&&i.due<today();
- return`<div class="tk${i.d?' d':''}" data-tid="${i.id}"><button class="hd" aria-label="Drag to move">${GRIP}</button><button class="ck" data-a="tick" data-id="${i.id}" aria-pressed="${!!i.d}" aria-label="Done"><i>${i.d?'✓':''}</i></button><span class="tx" data-a="${i.ses?'ses':'tnote'}" data-enter="${i.ses?'ses':'tnote'}" data-id="${i.id}" role="button" tabindex="0" aria-label="${esc(i.t)}${i.note?', has notes':''}. ${i.ses?'Open session':'Open notes'}">${i.ses?`<i class="sesd" style="background:var(--${i.s})"></i>`:''}${i.act?`<em class="actb">${ACT[i.act][1]}</em>`:''}${serBadge(i)}${esc(showTag?i.t:i.t.replace(TL[i.s]+' · ',''))}${showTag&&!i.ses?tag(i.s):''}${i.note?`<small class="tnp">${esc(i.note)}</small>`:''}${i.ses&&tpNames(i)?`<small class="tnp tps">${esc(tpNames(i))}</small>`:''}</span><button class="due${i.due?' set':''}${ov?' ov':''}" data-a="sched" data-id="${i.id}">${inDay&&i.due?(i.tm||'Move'):i.due?fmtD(i.due)+(i.tm?' · '+i.tm:''):'Plan'}</button><button class="x" data-a="rmtask" data-id="${i.id}" aria-label="Delete task">×</button></div>`}
-const tpNames=i=>KS.includes(i.s)?(i.tp||[]).map(id=>{const r=subName(i.s,id);return r?r[1].t.replace(/^\d+(\.\d+)*\s+/,''):''}).filter(Boolean).join(', '):'';
+ return`<div class="tk${i.d?' d':''}" data-tid="${i.id}"><button class="hd" aria-label="Drag to move">${GRIP}</button><button class="ck" data-a="tick" data-id="${i.id}" aria-pressed="${!!i.d}" aria-label="Done"><i>${i.d?'✓':''}</i></button><span class="tx" data-a="${i.ses?'ses':'tnote'}" data-enter="${i.ses?'ses':'tnote'}" data-id="${i.id}" role="button" tabindex="0" aria-label="${esc(i.t)}${i.note?', has notes':''}. ${i.ses?'Open session':'Open notes'}">${i.ses?`<i class="sesd" style="background:var(--${i.s})"></i>`:''}${i.act?`<em class="actb">${ACT[i.act][1]}</em>`:''}${serBadge(i)}${esc(showTag?i.t:i.t.replace(TL[i.s]+' · ',''))}${showTag&&!i.ses?tag(i.s):''}${i.note?`<small class="tnp">${esc(i.note)}</small>`:''}${tpNames(i)?`<small class="tnp tps">${esc(tpNames(i))}</small>`:''}${selNames(i)?`<small class="tnp tps">${esc(selNames(i))}</small>`:''}</span><button class="due${i.due?' set':''}${ov?' ov':''}" data-a="sched" data-id="${i.id}">${inDay&&i.due?(i.tm||'Move'):i.due?fmtD(i.due)+(i.tm?' · '+i.tm:''):'Plan'}</button><button class="x" data-a="rmtask" data-id="${i.id}" aria-label="Delete task">×</button></div>`}
+const shortT=t=>t.replace(/^\d+(\.\d+)*\s+/,'');
+/* bigger topics: Physics chapters such as Electricity, PE sections such as Sport and society, Maths topics such as Algebra and functions */
+const PBN={'1':'Practical skills','2':'Foundations of physics','3.1':'Motion','3.2':'Forces in action','3.3':'Work, energy and power','3.4':'Materials','3.5':'Momentum','4e':'Electricity','4.4':'Waves','4.5':'Quantum physics','5.1':'Thermal physics','5.2':'Circular motion','5.3':'Oscillations','5.4':'Gravitational fields','5.5':'Astrophysics and cosmology','6.1':'Capacitors','6.2':'Electric fields','6.3':'Electromagnetism','6.4':'Nuclear and particle physics','6.5':'Medical imaging'};
+const pBig=t=>{const m=t.match(/^(\d+)\.(\d+)\.\d/);if(!m)return null;const a=m[1],b=+m[2];if(a=='1'||a=='2')return a;if(a=='4'&&b<=3)return'4e';return PBN[a+'.'+b]?a+'.'+b:null};
+const ptShort=t=>{const x=t.replace(/^(\d+(\.\d+)*|\(\w+\))\s+/,''),c=x.split(/[:;(]/)[0].trim();return c||x};
+function bigs(k){const out=[],one=(u,g)=>({key:u.id,name:shortT(u.t),grp:g,us:[u.id],subs:u.c.map(p=>({id:p.id,t:p.t,u:u.id,p:1}))});
+ tree(k).forEach(sec=>{if(!sec.c.length)return;const[a,b]=sec.t.split('|');
+  if(k=='m'){const g=(sec.g?sec.g.split('|')[0]+' · ':'')+a;sec.c.forEach(u=>out.push(one(u,g)));return}
+  if(k=='e'){out.push({key:sec.id,name:b||a,grp:/^3\.1\./.test(a)?'Paper 1':/^3\.2\./.test(a)?'Paper 2':a=='NEA'?'Coursework (NEA)':'Other',us:sec.c.map(u=>u.id),subs:sec.c.map(u=>({id:u.id,t:u.t,u:u.id}))});return}
+  const g=b?a+' · '+b:a,m={};sec.c.forEach(u=>{const bk=pBig(u.t);if(!bk)return out.push(one(u,g));let B=m[bk];if(!B){B=m[bk]={key:'p:'+bk,name:PBN[bk],grp:g,us:[],subs:[]};out.push(B)}B.us.push(u.id);B.subs.push({id:u.id,t:u.t,u:u.id})})});
+ return out}
+const bigOf=(k,key)=>key?bigs(k).find(b=>b.key==key):null;
+/* topic pickers group subtopics under these bigger topics (Maths keeps Pure, Statistics and Mechanics) */
+function blocks(k){return k=='m'?tree(k).map(sec=>({g:sec.g?sec.g.split('|')[0]:'',id:sec.id,h:title(sec.t),us:sec.c})):bigs(k).map(B=>({g:B.grp,id:B.key,h:esc(B.name),us:B.us.map(u=>subName(k,u)[1])}))}
+const tpNames=i=>{if(!KS.includes(i.s))return'';const n=[];if(i.bt){const B=bigOf(i.s,i.bt);if(B)n.push(B.name)}[...(i.sub?[i.sub]:[]),...(i.tp||[]).filter(x=>x!=i.sub)].forEach(id=>{const r=subName(i.s,id);if(r)n.push(shortT(r[1].t))});return n.filter(x=>x&&!i.t.includes(x)).join(', ')};
+/* what a task is about: a whole bigger topic, one subtopic, or (Maths) one spec point */
+function tgtOf(k,o){if(!o||!KS.includes(k))return null;if(o.bt){const B=bigOf(k,o.bt);return B?{name:B.name,us:B.us}:null}
+ if(o.sub){const r=subName(k,o.sub);if(!r)return null;const p=o.pid&&r[1].c.find(n=>n.id==o.pid);return p?{name:ptShort(p.t),us:[o.sub],pt:p.id,par:shortT(r[1].t)}:{name:shortT(r[1].t),us:[o.sub]}}
+ if(o.pid){const u=parentOf(k,o.pid);return u?{name:shortT(u.t),us:[u.id]}:null}
+ return o.tp&&o.tp.length==1?tgtOf(k,{sub:o.tp[0]}):null}
+const tnm=i=>{const T=tgtOf(i.s,i);return T?T.name:i.t};
+/* revision history: when a subject or topic was last done, how many times, and how confident you are */
+const markD=(i,v)=>{i.d=v;if(v)i.dn=today();else delete i.dn};
+const whenOf=i=>i.d?(i.dn||i.due||''):(i.due||'');
+function linkedTo(k,T){const L=S.todo.items.filter(i=>i.s==k);if(!T)return L;const us=new Set(T.us),nodes=T.us.map(u=>subName(k,u)).filter(Boolean).map(r=>r[1]),all=new Set(nodes.flatMap(u=>pts(u).map(n=>n.id))),rv=new Set(nodes.map(u=>'Revise '+u.t)),bt={};bigs(k).forEach(B=>bt[B.key]=B.us.some(u=>us.has(u)));
+ return L.filter(i=>i.bt&&bt[i.bt]||i.sub&&us.has(i.sub)&&(!T.pt||!i.pid||i.pid==T.pt)||(i.tp||[]).some(u=>us.has(u))||i.pid&&!i.sub&&(T.pt?i.pid==T.pt:all.has(i.pid))||rv.has(i.t))}
+const fl=s=>{const f=fmtD(s);return/^(Today|Tomorrow|Yesterday)$/.test(f)?f.toLowerCase():f};
+function revRows(L,d0,skip){L=L.filter(i=>i.id!=skip);const t=today(),dn=L.filter(i=>i.d).length,pl=L.filter(i=>!i.d&&i.due).length,n=dn+pl,ds=L.map(i=>[whenOf(i),i]).filter(a=>a[0]).sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0),last=ds.filter(a=>a[0]<=d0).at(-1),next=ds.find(a=>a[0]>d0);
+ const ago=x=>{const g=daysTo(d0)-daysTo(x);return g?`${g} day${g==1?'':'s'} ${d0==t?'ago':'before'}`:''},lab=x=>x==d0&&d0!=t?'Same day':fmtD(x),meta=a=>[ago(a[0]),a[1].d?'':a[0]<t?'not done':'planned'].filter(Boolean).join(' · ');
+ return{n,last,html:`<div class="tir"><span>Last time</span><b>${last?`${lab(last[0])}${meta(last)?`<small> · ${meta(last)}</small>`:''}`:'Not yet'}</b></div><div class="tir"><span>Times</span><b>${n?(dn&&pl?`${n}<small> · ${dn} done, ${pl} planned</small>`:`${n} <small>${dn?'done':'planned'}</small>`):'None yet'}</b></div>${next?`<div class="tir"><span>Next</span><b>${fmtD(next[0])}${next[1].d?'':'<small> · planned</small>'}</b></div>`:''}`}}
+function confRow(ns,lab){if(!ns.length)return'';const c=rag(ns),r=c[1]+c[2]+c[3],avg=r?(c[1]+2*c[2]+3*c[3])/r:0,w=!r?'Not rated yet':avg<1.67?'Low':avg<2.34?'Medium':'High';
+ return`<div class="tir"><span>Confidence</span><b>${w}<small> · ${r?`${r} of ${ns.length} point${ns.length==1?'':'s'} rated`:'rate points in Subjects'}</small></b></div>${r?sbar(c,lab+' confidence'):''}`}
+function revInfo(k,T,d0,skip){if(!T){const R=revRows(linkedTo(k,null),d0,skip);return`<div class="tih">${SUB[k].n}</div>${R.html}${confRow(pts({c:tree(k)}),SUB[k].n)}`}
+ const R=revRows(linkedTo(k,T),d0,skip),W=revRows(linkedTo(k,null),d0,skip),nodes=T.us.map(u=>subName(k,u)).filter(Boolean).map(r=>r[1]),ns=T.pt?nodes.flatMap(u=>u.c.filter(n=>n.id==T.pt)):nodes.flatMap(u=>pts(u)),ch=chosen(k),inn=T.us.filter(u=>!(ch&&isOut(u)));
+ let rd='';if(!inn.length)rd='Not in mocks';else if(T.us.length==1)rd=rdOf(T.us[0])?RL[rdOf(T.us[0])]:ch?'Not rated':'';else{const q=rdSum(inn);if(ch||q.c[0]<q.N)rd=`${q.p}% ready${inn.length<T.us.length?`<small> · ${T.us.length-inn.length} not in mocks</small>`:''}`}
+ return`<div class="tih">${esc(T.name)}${T.par?`<small> · ${esc(T.par)}</small>`:T.us.length>1?`<small> · ${T.us.length} subtopics</small>`:''}</div>${R.html}${confRow(ns,T.name)}${rd?`<div class="tir"><span>Mock readiness</span><b>${rd}</b></div>`:''}<div class="tis">${SUB[k].n} overall: ${W.last?'last '+(W.last[0]==d0&&d0!=today()?'the same day':fl(W.last[0])):'not done yet'} · ${W.n} time${W.n==1?'':'s'}</div>`}
+function delTask(id){const L=S.todo.items,j=L.findIndex(i=>i.id==id);if(j<0)return;const it=L.splice(j,1)[0];save();render();toast('Task deleted',()=>{S.todo.items.splice(Math.min(j,S.todo.items.length),0,it);save();render();toast('Task restored')})}
 const kidsOf=id=>S.todo.groups.filter(g=>g.p==id);
 function gItems(id,seen=new Set()){if(seen.has(id))return[];seen.add(id);return[...kidsOf(id).flatMap(g=>gItems(g.id,seen)),...S.todo.items.filter(i=>i.g==id)]}
 function descIds(id,seen=new Set()){if(seen.has(id))return[];seen.add(id);return[id,...kidsOf(id).flatMap(g=>descIds(g.id,seen))]}
@@ -1614,26 +2655,27 @@ function dayGrp(g,its,d,day=U.day,sfx=''){const kids=d<8?kidsOf(g.id).map(c=>{co
  return`<div class="sh gh dg${o?' open':''}" data-gid="${g.id}"><button class="hd" aria-label="Drag group to another day">${GRIP}</button><button class="ck${all?' on':''}" data-a="dgtick" data-id="${g.id}" data-day="${day}" aria-pressed="${all}" aria-label="Mark all of ${esc(g.name)} done for this day"><i>${all?'✓':''}</i></button><button class="tt" data-a="tog" data-id="d${g.id}${sfx}" aria-expanded="${!!o}"><i class="chev"></i><span>${esc(g.name)}<em class="tag">${d?'':`<i style="background:var(--${g.s})"></i>${TL[g.s]} · `}${its.length} task${its.length==1?'':'s'}${kids.length?` in ${kids.length} group${kids.length==1?'':'s'}`:''}${tm?' · from '+tm:''}</em></span></button><span class="cnt${all?' full':''}">${dn}/${its.length}</span></div>${o?`<div class="pts">${kids.map(([c,ci])=>`<div class="ng${U.open['d'+c.id+sfx]?' open':''}">${dayGrp(c,ci,d+1,day,sfx)}</div>`).join('')}${withDone(own,'g'+g.id+day,i=>task(i,0,1))}</div>`:''}`}
 function dayList(dl,day=U.day,sfx=''){const out=[],seen={},dn=dl.filter(i=>!(i.g&&rootOf(i.g))&&i.d);dl.forEach(i=>{const r=i.g&&rootOf(i.g);if(!r){if(!i.d)out.push({i});return}if(!seen[r.id])out.push(seen[r.id]={g:r,its:[]});seen[r.id].its.push(i)});
  return out.map(e=>e.i?task(e.i,1,1):`<div class="dgw">${dayGrp(e.g,e.its,0,day,sfx)}</div>`).join('')+(dn.length?withDone(dn,'c'+day+sfx,i=>task(i,1,1),out.length):'')}
+function calData(){const by={},ex={},tx={};S.todo.items.forEach(i=>{if(i.due)(by[i.due]=by[i.due]||[]).push(i)});KS.forEach(k=>{if(S.exam[k])(ex[S.exam[k]]=ex[S.exam[k]]||[]).push(k)});S.tests.forEach(x=>{if(x.date)(tx[x.date]=tx[x.date]||[]).push(x)});return{by,ex,tx}}
+function calGrid(D,from){const t=today();if(!U.mon)U.mon=t.slice(0,7);const [y,m]=U.mon.split('-').map(Number),first=new Date(y,m-1,1),start=new Date(y,m-1,1-((first.getDay()+6)%7));
+ let cells=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<span class="wd">${d}</span>`).join('');
+ for(let n=0;n<42;n++){const d=new Date(start);d.setDate(start.getDate()+n);const s=ymd(d);if(n==35&&s.slice(0,7)!=U.mon)break;const all=D.by[s]||[],sub=KS.filter(k=>all.some(i=>i.s==k)),L=all.filter(i=>!i.d&&!KS.includes(i.s)),un=all.filter(i=>!i.d).length,E=D.ex[s],X=D.tx[s],o=offOf(s);
+  cells+=`<button class="day${s.slice(0,7)!=U.mon?' out':''}${s==t?' tod':''}${s==U.day?' sel':''}${E||X?' ex':''}${o==2?' off':o==1?' half':''}" data-a="day" data-d="${s}"${from?` data-from="${from}"`:''} data-drop="day:${s}" aria-label="${fmtD(s,1)}${o==2?', day off':o==1?', half day':''}${sub.length?', '+sub.map(k=>TL[k]).join(', '):''}: ${un} task${un==1?'':'s'} to do${E?', '+E.map(k=>TL[k]).join(' and ')+' exam':''}${X?', '+esc(X.map(x=>x.name).join(', ')):''}"><span class="dn">${d.getDate()}</span>${o?`<em class="ofl">${o==2?'Off':'½ day'}</em>`:''}${sub.map(k=>`<em class="sl${all.filter(i=>i.s==k).every(i=>i.d)?' sdn':''}" style="color:var(--${k})">${TL[k]}</em>`).join('')}${L.length?`<span class="dts">${L.slice(0,6).map(i=>`<i style="background:var(--${i.s})"></i>`).join('')}</span>`:''}${E?`<em>${E.map(k=>TL[k]).join('·')}</em>`:''}${X?`<em>${esc(X.map(x=>x.name).join('·'))}</em>`:''}</button>`}
+ return`<div class="card"><div class="calh"><b>${first.toLocaleDateString('en-GB',{month:'long',year:'numeric'})}</b><span><button class="ib" data-a="mon" data-v="-1" aria-label="Previous month">‹</button><button class="ib" data-a="mon" data-v="1" aria-label="Next month">›</button></span></div><div class="cal">${cells}</div></div>`}
+function dayPanel(D,from){const t=today();if(!U.day)U.day=t;const d=U.day,dl=(D.by[d]||[]).slice().sort((a,b)=>(b.ses?1:0)-(a.ses?1:0)||(a.tm||'99').localeCompare(b.tm||'99')),E=D.ex[d],X=D.tx[d],od=offOf(d);
+ return`<div class="lbl lrow"><span>${fmtD(d,1)}${d==t?' · Today':''}${offTag(d)}</span><button class="lnk" data-a="dayS" data-d="${d}">Plan day</button></div><div class="card" data-drop="day:${d}">${E?`<div class="exn">${E.map(k=>TL[k]).join(' and ')} exam</div>`:''}${X?X.map(x=>`<div class="exn">${TL[x.s]} ${x.mock?'mock':'test'}: ${esc(x.name)}${x.tm?' · '+x.tm:''}</div>`).join(''):''}${dl.length?dayList(dl):`<div class="empty sm">${od==2?'Day off.':'Nothing planned for this day yet.'}</div>`}<button class="addrow" data-a="newT" data-from="${from}"><b aria-hidden="true">+</b>Add task</button></div>${dl.length?'<p class="hint">Tap × to delete a task (you can undo it), or Move to give it another day.</p>':''}`}
 function renderCal(){const t=today(),H=hol(),hOn=t<=H.b&&daysTo(H.a)<=60;let pv=hOn?U.pv||'h':'c';if(!U.mon)U.mon=t.slice(0,7);if(!U.day)U.day=t;
  let h=hOn?`<div class="seg vseg">${[['c','Calendar'],['h','Christmas holidays']].map(([v,l])=>`<button class="${pv==v?'on':''}" data-a="pv" data-v="${v}" aria-pressed="${pv==v}">${l}</button>`).join('')}</div>`:'';
  if(pv=='h'){$('cal').innerHTML=h+renderHol();return}
- const [y,m]=U.mon.split('-').map(Number),first=new Date(y,m-1,1),start=new Date(y,m-1,1-((first.getDay()+6)%7)),T=S.todo.items,by={},ex={};
- T.forEach(i=>{if(i.due)(by[i.due]=by[i.due]||[]).push(i)});KS.forEach(k=>{if(S.exam[k])(ex[S.exam[k]]=ex[S.exam[k]]||[]).push(k)});const tx={};S.tests.forEach(x=>{if(x.date)(tx[x.date]=tx[x.date]||[]).push(x)});
- const over=T.filter(i=>i.due&&!i.d&&i.due<t),un=T.filter(i=>!i.due&&!i.d);
+ const T=S.todo.items,D=calData(),over=T.filter(i=>i.due&&!i.d&&i.due<t),un=T.filter(i=>!i.due&&!i.d);
  if(over.length)h+=`<div class="card warn"><span><b>${over.length} overdue task${over.length==1?'':'s'}</b> from earlier days</span><button class="abtn" data-a="ovtoday">Move to today</button></div>`;
- let cells=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<span class="wd">${d}</span>`).join('');
- for(let n=0;n<42;n++){const d=new Date(start);d.setDate(start.getDate()+n);const s=ymd(d);if(n==35&&s.slice(0,7)!=U.mon)break;const all=by[s]||[],ses=all.filter(i=>i.ses),L=all.filter(i=>!i.d&&!i.ses),E=ex[s],X=tx[s],o=offOf(s);
-  cells+=`<button class="day${s.slice(0,7)!=U.mon?' out':''}${s==t?' tod':''}${s==U.day?' sel':''}${E||X?' ex':''}${o==2?' off':o==1?' half':''}" data-a="day" data-d="${s}" data-drop="day:${s}" aria-label="${fmtD(s,1)}${o==2?', day off':o==1?', half day':''}${ses.length?', '+ses.map(i=>TL[i.s]).join(', '):''}: ${L.length} task${L.length==1?'':'s'}${E?', '+E.map(k=>TL[k]).join(' and ')+' exam':''}"><span class="dn">${d.getDate()}</span>${o?`<em class="ofl">${o==2?'Off':'½ day'}</em>`:''}${ses.slice(0,3).map(i=>`<em class="sl${i.d?' sdn':''}" style="color:var(--${i.s})">${TL[i.s]}</em>`).join('')}${ses.length>3?`<em class="ofl">+${ses.length-3}</em>`:''}<span class="dts">${L.slice(0,6).map(i=>`<i style="background:var(--${i.s})"></i>`).join('')}</span>${E?`<em>${E.map(k=>TL[k]).join('·')}</em>`:''}${X?`<em>${esc(X.map(x=>x.name).join('·'))}</em>`:''}</button>`}
- h+=`<div class="card"><div class="calh"><b>${first.toLocaleDateString('en-GB',{month:'long',year:'numeric'})}</b><span><button class="ib" data-a="mon" data-v="-1" aria-label="Previous month">‹</button><button class="ib" data-a="mon" data-v="1" aria-label="Next month">›</button></span></div><div class="cal">${cells}</div></div>`;
- const dl=(by[U.day]||[]).slice().sort((a,b)=>(b.ses?1:0)-(a.ses?1:0)||(a.tm||'99').localeCompare(b.tm||'99')),E=ex[U.day],X=tx[U.day],od=offOf(U.day);
- h+=`<div class="lbl lrow"><span>${fmtD(U.day,1)}${U.day==t?' · Today':''}${offTag(U.day)}</span><button class="lnk" data-a="dayS" data-d="${U.day}">Plan day</button></div><div class="card" data-drop="day:${U.day}">${E?`<div class="exn">${E.map(k=>TL[k]).join(' and ')} exam</div>`:''}${X?X.map(x=>`<div class="exn">${TL[x.s]} ${x.mock?'mock':'test'}: ${esc(x.name)}${x.tm?' · '+x.tm:''}</div>`).join(''):''}${dl.length?dayList(dl):`<div class="empty sm">${od==2?'Day off.':'Nothing planned. Tap Plan day to add subjects, or add a task below.'}</div>`}
-  <div class="add"><select id="cs" class="ed sel" aria-label="Subject">${TK.map(x=>`<option value="${x}"${x==U.cs?' selected':''}>${TL[x]}</option>`).join('')}</select><input class="ed" id="ct" placeholder="Add a task" data-enter="addday"><button class="abtn" data-a="addday">Add</button></div></div>`;
+ h+=calGrid(D,'c')+dayPanel(D,'c');
  const ap=T.some(i=>i.ap&&!i.d&&i.due&&i.due>=t);
  h+=`<div class="lbl">Auto-plan</div><div class="card"><div class="row" style="border:0"><label>Tasks a day</label><span class="step"><button class="ib" data-a="per" data-v="-1" aria-label="Fewer">−</button><b>${S.plan.per}</b><button class="ib" data-a="per" data-v="1" aria-label="More">+</button></span></div>
   <p class="hint in">Spreads unplanned tasks over the coming days. Weakest topics and nearest exams go first, and days off are skipped.</p>
   <div class="foot"><button class="abtn" data-a="autoplan"${un.length?'':' disabled'}>Plan ${un.length} task${un.length==1?'':'s'}</button>${ap?`<button class="abtn r${armed=='clrplan'?' arm':''}" data-a="clrplan">${armed=='clrplan'?'Tap again to clear':'Clear auto-plan'}</button>`:''}</div></div>`;
  h+=`<div class="lbl">Unplanned</div><div class="card" data-drop="unsched">${un.length?un.map(i=>task(i,1)).join(''):'<div class="empty sm">Every task has a day.</div>'}</div>`;
  $('cal').innerHTML=h}
+function renderMkCal(){const t=today();if(!U.mon)U.mon=t.slice(0,7);if(!U.day)U.day=t;const D=calData();$('mcal').innerHTML=calGrid(D,'x')+dayPanel(D,'x')}
 /* ---------- Christmas: what's in the mocks, and a list per subject to cover ---------- */
 const mockIds=k=>tree(k).flatMap(s=>s.c.map(u=>u.id)).filter(id=>!isOut(id));
 function holSes(k){const H=hol();return S.todo.items.filter(i=>i.ses&&i.s==k&&i.due&&i.due>=H.a&&i.due<=H.b)}
@@ -1667,38 +2709,39 @@ function renderHol(){const H=hol(),t=today(),days=[];for(let d=H.a;d<=H.b&&days.
  const nO=days.filter(d=>offOf(d)==2).length,nH=days.filter(d=>offOf(d)==1).length,c={};days.forEach(d=>(by[d]||[]).forEach(i=>{if(i.ses)c[i.s]=(c[i.s]||0)+1}));
  let h=`<div class="card hsum"><div class="hsh"><span><b>Christmas holidays</b><small>${sh(H.a)} – ${sh(H.b)} · ${days.length} days</small></span><button class="lnk" data-a="holEdit">${holEd?'Done':'Edit dates'}</button></div>${holEd?`<div class="two"><input type="date" id="holA" value="${H.a}" aria-label="First day of the holidays"><input type="date" id="holB" value="${H.b}" aria-label="Last day of the holidays"></div>`:''}<div class="hst"><span><b>${days.length-nO-nH}</b> full day${days.length-nO-nH==1?'':'s'}</span><span><b>${nH}</b> half day${nH==1?'':'s'}</span><span><b>${nO}</b> day${nO==1?'':'s'} off</span></div><div class="hst">${KS.map(k=>`<span><i class="sw" style="background:var(--${k})"></i>${SUB[k].n} <b>${c[k]||0}</b></span>`).join('')}</div></div>`;
  h+=renderCover();
- h+=`<div class="lbl">Day by day</div><div class="card">`+days.map((d,n)=>{const o=offOf(d),L=by[d]||[],ses=L.filter(i=>i.ses),oth=L.filter(i=>!i.ses),dt=pd(d),dn=oth.filter(i=>i.d).length;
-  return(n==0||dt.getDate()==1?`<div class="hmon">${dt.toLocaleDateString('en-GB',{month:'long'})}</div>`:'')+`<div class="hrow${d==t?' tod':''}${o==2?' off':''}"><button class="hdate" data-a="dayS" data-d="${d}" aria-label="Plan ${fmtD(d,1)}"><small>${dt.toLocaleDateString('en-GB',{weekday:'short'})}</small><b>${dt.getDate()}</b></button><div class="hmain">${o?`<span class="ofb">${o==2?'Day off':'Half day'}</span>`:''}${ses.map(i=>`<button class="sp${i.d?' sdn':''}" data-a="ses" data-id="${i.id}"><i style="background:var(--${i.s})"></i>${TL[i.s]}${(i.tp||[]).length?`<small>${i.tp.length} topic${i.tp.length==1?'':'s'}</small>`:i.note?'<small>notes</small>':''}</button>`).join('')}${oth.length?`<span class="hx">${oth.length} task${oth.length==1?'':'s'}${dn?` · ${dn} done`:''}</span>`:''}${!o&&!L.length?'<span class="hx">Free</span>':''}</div><button class="ib hgo" data-a="dayS" data-d="${d}" aria-label="Plan ${fmtD(d,1)}">+</button></div>`}).join('')+`</div>`;
- return h+`<p class="hint">Tap a date or + to block out a day or add subjects. Tap a subject to pick topics and add notes. It all shows in To do and on the calendar.</p>`}
+ h+=`<div class="lbl">Day by day</div><div class="card">`+days.map((d,n)=>{const o=offOf(d),L=by[d]||[],ses=L.filter(i=>i.ses),tq=L.filter(i=>!i.ses&&(i.sub||i.bt)&&KS.includes(i.s)),oth=L.filter(i=>!i.ses&&!tq.includes(i)),dt=pd(d),dn=oth.filter(i=>i.d).length;
+  return(n==0||dt.getDate()==1?`<div class="hmon">${dt.toLocaleDateString('en-GB',{month:'long'})}</div>`:'')+`<div class="hrow${d==t?' tod':''}${o==2?' off':''}"><button class="hdate" data-a="dayS" data-d="${d}" aria-label="Plan ${fmtD(d,1)}"><small>${dt.toLocaleDateString('en-GB',{weekday:'short'})}</small><b>${dt.getDate()}</b></button><div class="hmain">${o?`<span class="ofb">${o==2?'Day off':'Half day'}</span>`:''}${ses.map(i=>`<button class="sp${i.d?' sdn':''}" data-a="ses" data-id="${i.id}"><i style="background:var(--${i.s})"></i>${TL[i.s]}${(i.tp||[]).length?`<small>${i.tp.length} topic${i.tp.length==1?'':'s'}</small>`:i.note?'<small>notes</small>':''}</button>`).join('')}${tq.map(i=>`<button class="sp${i.d?' sdn':''}" data-a="tnote" data-id="${i.id}"><i style="background:var(--${i.s})"></i>${TL[i.s]}<small>${esc(tnm(i))}</small></button>`).join('')}${oth.length?`<button class="hx" data-a="dayS" data-d="${d}">${oth.length} task${oth.length==1?'':'s'}${dn?` · ${dn} done`:''}</button>`:''}${!o&&!L.length?'<span class="hx">Free</span>':''}</div><button class="ib hgo" data-a="dayS" data-d="${d}" aria-label="Plan ${fmtD(d,1)}">+</button></div>`}).join('')+`</div>`;
+ return h+`<p class="hint">Tap a date or + to block out a day, add a task or delete one. Tap a subject to see its topics and notes. It all shows in To do and on both calendars.</p>`}
 /* ---------- render ---------- */
 /* ---------- Tests tab: subject picker, coming up, tests and results ---------- */
 const curK=()=>U.tab=='x'?(U.ts||'m'):U.tab;
-function renderTestsTab(){if(U.mvv!=2){U.mvv=2;U.mv='r';saveUI()}const k=U.ts=U.ts||'m',v=U.mv||'r';renderMkC();
+function renderTestsTab(){if(U.mvv!=4){U.mvv=4;if(!U.mv||U.mv=='cal')U.mv='r';saveUI()}const k=U.ts=U.ts||'m',cal=U.xv=='cal',v=cal?'cal':U.mv||'r';$('mkc').hidden=cal;$('tseg').hidden=cal;$('mkv').hidden=cal;if(cal)$('mkc').innerHTML='';else renderMkC();
  $('tseg').innerHTML=KS.map(x=>{const n=S.tests.filter(y=>y.s==x&&y.mock).length;return`<button class="${x==k?'on':''}" data-a="ts" data-t="${x}" aria-pressed="${x==k}"><i style="background:var(--${x})"></i>${SUB[x].n}${n?` <span class="n">${n}</span>`:''}</button>`}).join('');
- $('mkv').innerHTML=[['r','In the mocks'],['p','Papers'],['pp','Past papers'],['g','Results']].map(([a,l])=>`<button class="${a==v?'on':''}" data-a="mv" data-v="${a}" aria-pressed="${a==v}">${l}</button>`).join('');
- const vis=(id,on)=>{$(id).hidden=!on;if(!on)$(id).innerHTML=''};vis('tests',v=='p');vis('mkr',v=='r');vis('mkp',v=='pp');vis('mkg',v=='g');
- if(v=='p')renderTests(k);else vis('ctests',0);if(v=='r')renderMkR(k);if(v=='pp')renderMkP(k);if(v=='g')renderMkG(k);renderResults(k)}
-const NAV=[['s','Subjects'],['x','Mocks'],['t','To do'],['c','Plan']];
-function render(){idK=null;const k=U.tab,isT=k=='t',isC=k=='c',isX=k=='x',sub=!isT&&!isC&&!isX;if(sub)U.sub=k;document.documentElement.style.setProperty('--ac','var(--ink)');document.documentElement.style.setProperty('--sc',`var(--${k})`);
- const tt=$('ttl');tt.classList.toggle('tabs',sub);tt.innerHTML=sub?KS.map(x=>`<button class="${x==k?'on':''}" data-a="tab" data-t="${x}" aria-pressed="${x==k}">${SUB[x].n}</button>`).join(''):esc(SUB[k].n);
+ $('mkv').innerHTML=cal?'':[['r','In the mocks'],['p','Papers'],['pp','Past papers'],['g','Results']].map(([a,l])=>`<button class="${a==v?'on':''}" data-a="mv" data-v="${a}" aria-pressed="${a==v}">${l}</button>`).join('');
+ const vis=(id,on)=>{$(id).hidden=!on;if(!on)$(id).innerHTML=''};vis('mcal',v=='cal');vis('tests',v=='p');vis('mkr',v=='r');vis('mkp',v=='pp');vis('mkg',v=='g');
+ if(v=='cal')renderMkCal();if(v=='p')renderTests(k);else vis('ctests',0);if(v=='r')renderMkR(k);if(v=='pp')renderMkP(k);if(v=='g')renderMkG(k);renderResults(k)}
+const NAV=[['s','Subjects'],['x','To do & mocks'],['c','Plan']],XV=[['t','To do'],['cal','Calendar'],['m','Mocks']];
+function render(){idK=null;if(U.tab=='t'){U.tab='x';U.xv='t'}if(!XV.some(a=>a[0]==U.xv))U.xv='cal';const k=U.tab,isC=k=='c',isX=k=='x',isT=isX&&U.xv=='t',isM=isX&&!isT,sub=!isC&&!isX;if(sub)U.sub=k;document.documentElement.style.setProperty('--ac','var(--ink)');document.documentElement.style.setProperty('--sc',`var(--${k})`);
+ const tt=$('ttl');tt.classList.toggle('tabs',sub||isX);tt.classList.toggle('x3',isX);tt.innerHTML=sub?KS.map(x=>`<button class="${x==k?'on':''}" data-a="tab" data-t="${x}" aria-pressed="${x==k}">${SUB[x].n}</button>`).join(''):isX?XV.map(([v,l])=>`<button class="${v==U.xv?'on':''}" data-a="xv" data-v="${v}" aria-pressed="${v==U.xv}">${l}</button>`).join(''):esc(SUB[k].n);
  $('eye').textContent=sub?SUB[k].eye:'';$('eye').hidden=!sub;$('subj').hidden=!sub;$('todo').hidden=!isT;$('cal').hidden=!isC;$('edit').hidden=!sub||!edit;$('more').hidden=sub&&edit;$('edit').classList.add('on');
  $('setSub').hidden=!sub;if(sub)$('setN').textContent=SUB[k].n;$('untick').textContent=armed=='untick'?'Tap again to clear':`Clear ${sub?SUB[k].n+' ':''}progress`;$('untick').classList.toggle('arm',armed=='untick');
  $('thm').querySelectorAll('button').forEach(b=>{const on=b.dataset.v==U.theme;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
  if(U.theme=='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.dataset.theme=U.theme;
- $('nav').innerHTML=NAV.map(([t,l])=>{const on=t=='s'?sub:t==k;return`<button class="${on?'on':''}" data-a="tab" data-t="${t=='s'?(sub?k:U.sub||'m'):t}" aria-current="${on?'page':'false'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${ICON[t]}</svg>${l}</button>`}).join('');
- if(!isT)$('todo').innerHTML='';if(!isC)$('cal').innerHTML='';$('tsx').hidden=!isX;
- isT?renderTodo():isC?renderCal():isX?renderTestsTab():renderSubj(k);requestAnimationFrame(()=>{if(document.documentElement.scrollHeight<=innerHeight+80)setNav(false)})}
+ $('nav').innerHTML=NAV.map(([t,l])=>{const on=t=='s'?sub:t==k;return`<button class="${on?'on':''}" data-a="tab" data-t="${t=='s'?(sub?k:U.sub||'m'):t}" aria-current="${on?'page':'false'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${ICON[t=='x'?'t':t]}</svg>${l}</button>`}).join('');
+ if(!isT)$('todo').innerHTML='';if(!isC)$('cal').innerHTML='';$('tsx').hidden=!isM;
+ isT?renderTodo():isC?renderCal():isM?renderTestsTab():renderSubj(k);if(dyD&&!$('dayS').hidden)renderDay();requestAnimationFrame(()=>{if(document.documentElement.scrollHeight<=innerHeight+80)setNav(false)})}
 /* ---------- actions ---------- */
 const label=(k,n,sub)=>`${SUB[k].n} · ${n.t.match(/^\(\w+\)/)?sub.t.split(' ')[0]+' ':''}${n.t}`;
 function parentOf(k,id){let r=null;tree(k).forEach(s=>s.c.forEach(u=>{if(u.c.some(n=>n.id==id))r=u}));return r}
 const val=id=>{const i=$(id),v=i.value.trim();if(!v)i.focus();return v};
 const A={
+ xv:e=>{U.xv=e.dataset.v;saveUI();render();scrollTo(0,0)},
  tab:e=>{setNav(false);U.tab=e.dataset.t;edit=false;q='';$('q').value='';saveUI();render();scrollTo(0,0)},
  theme:()=>{U.theme={auto:'light',light:'dark',dark:'auto'}[U.theme];saveUI();render()},
  edit:()=>{hide('setS');edit=!edit;render();scrollTo(0,0)},
  tog:e=>{const id=e.dataset.id;U.open[id]=!U.open[id];saveUI();render()},
  flt:e=>{U.flt=e.dataset.f;saveUI();render()},
- set:e=>{const id=e.dataset.id,f=e.dataset.f,s=S.p[id]=Object.assign({},S.p[id]);s[f]=s[f]?0:1;if(f=='r'){if(s.r){s.l=1;s.rt=Date.now()}else delete s.rt}S.todo.items.forEach(i=>{if(i.pid==id&&i.act==f){if(s[f]&&!i.d){i.d=1;i.prev=0}else if(!s[f]&&i.d)i.d=0}});save();render()},
+ set:e=>{const id=e.dataset.id,f=e.dataset.f,s=S.p[id]=Object.assign({},S.p[id]);s[f]=s[f]?0:1;if(f=='r'){if(s.r){s.l=1;s.rt=Date.now()}else delete s.rt}S.todo.items.forEach(i=>{if(i.pid==id&&i.act==f){if(s[f]&&!i.d){markD(i,1);i.prev=0}else if(!s[f]&&i.d)markD(i,0)}});save();render()},
  dot:e=>{const s=S.p[e.dataset.id]=Object.assign({},S.p[e.dataset.id]);s.c=((s.c||0)+1)%4;save();render()},
  todo:e=>openAdd(U.tab,e.dataset.id,0),
  addsec:e=>openAdd(U.tab,0,e.dataset.id),
@@ -1725,8 +2768,8 @@ const A={
  addtask:()=>{const v=val('nt');if(!v)return;S.todo.items.push({id:uid(),t:v,s:U.tt,d:0});save();render();$('nt').focus()},
  addgt:e=>{const g=e.dataset.id,v=val('gt-'+g);if(!v)return;S.todo.items.push({id:uid(),t:v,g,s:S.todo.groups.find(x=>x.id==g).s,d:0});save();render();$('gt-'+g).focus()},
  addgrp:()=>{const v=val('ng');if(!v)return;const g={id:uid(),name:v,s:U.tt};S.todo.groups.push(g);U.open[g.id]=1;ngOpen=false;saveUI();save();render()},
- tick:e=>{const t=S.todo.items.find(i=>i.id==e.dataset.id);if(t){t.d=t.d?0:1;linkTick(t);if(t.fid){const f=findF(t.fid)[1];if(f)f.d=t.d}if(t.d&&t.act&&t.pid)toast(`${ACT[t.act][1]} ticked off. Moved to Done.`);else if(t.d)toast('Moved to Done');save();render()}},
- rmtask:e=>{S.todo.items=S.todo.items.filter(i=>i.id!=e.dataset.id);save();render()},
+ tick:e=>{const t=S.todo.items.find(i=>i.id==e.dataset.id);if(t){markD(t,t.d?0:1);linkTick(t);if(t.fid){const f=findF(t.fid)[1];if(f)f.d=t.d}if(t.d&&t.act&&t.pid)toast(`${ACT[t.act][1]} ticked off. Moved to Done.`);else if(t.d)toast('Moved to Done');save();render()}},
+ rmtask:e=>delTask(e.dataset.id),
  gren:e=>{if(renaming==e.dataset.id)commitG($('todo').querySelector('[data-e=gren]'));else{renaming=e.dataset.id;render()}},
  gdel:e=>{const g=e.dataset.id;if(!arm('g'+g))return;const ids=new Set(descIds(g));S.todo.groups=S.todo.groups.filter(x=>!ids.has(x.id));S.todo.items=S.todo.items.filter(i=>!ids.has(i.g));save();toast('Group deleted');render()},
  combine:()=>{combine=!combine;csel.clear();render()},
@@ -1749,11 +2792,11 @@ const A={
  ttodo:e=>openAdd(curK(),0,0,e.dataset.id),
  fadd:e=>{const x=S.tests.find(t=>t.id==e.dataset.id),v=val('tf-'+x.id);if(!v)return;x.focus.push({id:uid(),t:v,d:0});save();render();$('tf-'+x.id).focus()},
  fsug:e=>{const x=S.tests.find(t=>t.id==e.dataset.id),pid=e.dataset.p,u=parentOf(x.s,pid),n=u.c.find(y=>y.id==pid);x.focus.push({id:uid(),t:'Revise '+ptLab(u,n),pid,d:0});save();toast('Added to focus list');render()},
- ftick:e=>{const[x,f]=findF(e.dataset.f);if(!f)return;f.d=f.d?0:1;S.todo.items.forEach(i=>{if(i.fid==f.id&&i.d!=f.d){i.d=f.d;linkTick(i)}});save();render()},
+ ftick:e=>{const[x,f]=findF(e.dataset.f);if(!f)return;f.d=f.d?0:1;S.todo.items.forEach(i=>{if(i.fid==f.id&&i.d!=f.d){markD(i,f.d);linkTick(i)}});save();render()},
  fdel:e=>{const x=S.tests.find(t=>t.id==e.dataset.id);x.focus=x.focus.filter(f=>f.id!=e.dataset.f);save();render()},
  ftodo:e=>{const[x,f]=findF(e.dataset.f);if(!f)return;const ex=S.todo.items.find(i=>i.fid==f.id);if(ex){S.todo.items=S.todo.items.filter(i=>i!==ex);toast('Removed from to-do')}else{S.todo.items.push({id:uid(),t:`${f.t} (${x.name})`,s:x.s,fid:f.id,d:f.d||0});toast(`Added to ${TL[x.s]} to-do`)}save();render()},
- dgtick:e=>{const ids=new Set(descIds(e.dataset.id)),its=S.todo.items.filter(i=>ids.has(i.g)&&i.due==(e.dataset.day||U.day)),v=its.every(i=>i.d)?0:1;its.forEach(i=>{if(i.d!=v){i.d=v;linkTick(i)}});save();render()},
- day:e=>{U.day=e.dataset.d;U.mon=U.day.slice(0,7);saveUI();render()},
+ dgtick:e=>{const ids=new Set(descIds(e.dataset.id)),its=S.todo.items.filter(i=>ids.has(i.g)&&i.due==(e.dataset.day||U.day)),v=its.every(i=>i.d)?0:1;its.forEach(i=>{if(i.d!=v){markD(i,v);linkTick(i)}});save();render()},
+ day:e=>{U.day=e.dataset.d;U.mon=U.day.slice(0,7);saveUI();render();if(e.dataset.from)A.newT(e)},
  mon:e=>{const[y,m]=U.mon.split('-').map(Number),d=new Date(y,m-1+ +e.dataset.v,1);U.mon=ymd(d).slice(0,7);saveUI();render()},
  addday:()=>{const v=val('ct');if(!v)return;U.cs=$('cs').value;saveUI();S.todo.items.push({id:uid(),t:v,s:U.cs,due:U.day,d:0});save();render();$('ct').focus()},
  ovtoday:()=>{const t=today();let n=0;S.todo.items.forEach(i=>{if(i.due&&!i.d&&i.due<t){i.due=t;n++}});save();toast(`Moved ${n} to today`);render()},
@@ -1770,7 +2813,7 @@ const A={
    if(rp&&d0&&ru>d0)for(let x=addD(d0,rp);x<=ru;x=addD(x,rp))ds.add(x);if(!d0&&ds.size){d0=[...ds].sort()[0]}ds.delete(d0);
    if(d0){i.due=d0;i.tm=$('schM').value;delete i.ap;let n=0;
     if(ds.size){const ser=i.ser||(i.ser=uid()),at=S.todo.items.indexOf(i)+1,add=[];
-     [...ds].sort().forEach(x=>{if(S.todo.items.some(y=>y.ser==ser&&y.due==x))return;const c={id:uid(),t:i.t,s:i.s,d:0,due:x,ser};['g','pid','act','tm','note','ses','tp'].forEach(f=>{if(i[f]!=null)c[f]=i[f]});add.push(c);n++});
+     [...ds].sort().forEach(x=>{if(S.todo.items.some(y=>y.ser==ser&&y.due==x))return;const c={id:uid(),t:i.t,s:i.s,d:0,due:x,ser};['g','pid','act','tm','note','ses','tp','sub'].forEach(f=>{if(i[f]!=null)c[f]=i[f]});add.push(c);n++});
      S.todo.items.splice(at,0,...add)}
     toast(n?`Planned on ${n+1} days, starting ${fmtD(d0)}`:`Planned for ${fmtD(d0)}`)}else{delete i.due;delete i.tm}save()}hide('sch');render()},
  schAdd:()=>{const v=$('schE').value;if(!v)return $('schE').focus();extraD.add(v);$('schE').value='';renderExtra()},
@@ -1780,14 +2823,23 @@ const A={
  copy:()=>{hide('setS');const txt=JSON.stringify(S);const fb=()=>sheet('Copy backup','Select all and copy this text, then keep it somewhere safe.',txt,null);
   try{navigator.clipboard.writeText(txt).then(()=>toast('Backup copied'),fb)}catch(e){fb()}},
  restore:()=>{hide('setS');sheet('Restore backup','Paste a backup you copied earlier. It replaces everything in this tracker.','',()=>{try{const o=JSON.parse($('shX').value);if(!o||typeof o!='object'||!o.p)throw 0;S=norm(o);mergeNew();save();hide('sheet');toast('Backup restored');render()}catch(e){toast('That text isn’t a valid backup')}},'Restore')},
- tnote:e=>{const i=S.todo.items.find(x=>x.id==e.dataset.id);if(!i)return;noteId=i.id;$('noteT').textContent=i.t;$('noteX').value=i.note||'';$('noteC').hidden=!i.note;$('noteS').hidden=false;setTimeout(()=>$('noteX').focus(),30)},
+ tnote:e=>{const i=S.todo.items.find(x=>x.id==e.dataset.id);if(!i)return;noteId=i.id;$('noteT').textContent=i.t;$('noteX').value=i.note||'';const ks=KS.includes(i.s);$('noteI').innerHTML=ks?revInfo(i.s,tgtOf(i.s,i),i.due||today(),i.id):'';const c=$('noteC');c.dataset.arm='';c.textContent='Delete task';c.classList.remove('arm');$('noteS').querySelector('.card').scrollTop=0;$('noteS').hidden=false;if(!ks)setTimeout(()=>$('noteX').focus(),30)},
  noteSave:()=>{const i=S.todo.items.find(x=>x.id==noteId),v=$('noteX').value.replace(/\s+$/,'').replace(/^\s*\n/,'');hide('noteS');if(!i)return;if((i.note||'')==v)return;if(v)i.note=v;else delete i.note;save();toast(v?'Notes saved':'Notes cleared');render()},
- noteClr:()=>{$('noteX').value='';A.noteSave()},
+ noteDel:e=>{if(e.dataset.arm!='1'){e.dataset.arm='1';e.textContent='Delete?';e.classList.add('arm');return}hide('noteS');delTask(noteId)},
  noteX:()=>hide('noteS'),
- newT:()=>{const tv=U.tv||'a',t=today(),dow=pd(t).getDay(),wk=dow==6||dow==0?t:addD(t,6-dow);ntS=U.tt||'g';$('ntT').value='';$('ntN').value='';$('ntM').value='';$('ntD').value=tv=='t'?t:tv=='w'?wk:'';ntChips();$('newS').hidden=false;setTimeout(()=>$('ntT').focus(),30)},
- ntSub:e=>{ntS=e.dataset.v;ntChips()},
- ntQ:e=>{$('ntD').value=e.dataset.d;ntChips()},
- ntSave:()=>{const v=$('ntT').value.trim();if(!v)return $('ntT').focus();const d=$('ntD').value,tm=$('ntM').value,n=$('ntN').value.replace(/\s+$/,''),i={id:uid(),t:v,s:ntS,d:0};if(d){i.due=d;if(tm)i.tm=tm}if(n)i.note=n;S.todo.items.push(i);hide('newS');
+ newT:e=>{ntAct='';const from=(e&&e.dataset&&e.dataset.from)||'t',cal=from!='t',tv=U.tv||'a',t=today(),dow=pd(t).getDay(),wk=dow==6||dow==0?t:addD(t,6-dow),cd=from=='d'?dyD:U.day||t;ntCtx=from;
+  ntS=cal?(KS.includes(U.ns)?U.ns:from=='x'&&KS.includes(U.ts)?U.ts:'m'):(U.tt||'g');$('ntT').value='';$('ntN').value='';$('ntM').value='';$('ntD').value=cal?cd:tv=='t'?t:tv=='w'?wk:'';ntFill();$('newS').hidden=false;$('newS').querySelector('.card').scrollTop=0;if(!cal)setTimeout(()=>$('ntT').focus(),30)},
+ ntSub:e=>{ntS=e.dataset.v;ntAct='';ntFill()},
+ ntAct:e=>{ntAct=ntAct==e.dataset.v?'':e.dataset.v;ntPick();ntInfo()},
+ ntTk:e=>{const L=pkLeaves(ntS,e.dataset.id,e.dataset.k),all=L.every(x=>ntSel.has(x));L.forEach(x=>all?ntSel.delete(x):ntSel.add(x));ntPick();ntInfo()},
+ ntEx:e=>{const id=e.dataset.id;ntOpen.has(id)?ntOpen.delete(id):ntOpen.add(id);ntPick()},
+ ntAll:()=>{const B=bigOf(ntS,$('ntU').value);if(!B)return;ntRoots(ntS,B).forEach(n=>pkLeaves(ntS,n.id,n.kind).forEach(x=>ntSel.add(x)));ntPick();ntInfo()},
+ ntNone:()=>{ntSel.clear();ntPick();ntInfo()},
+ btk:e=>{const id=e.dataset.id;if(S.bt[id])delete S.bt[id];else S.bt[id]=1;save();render()},
+ ntQ:e=>{$('ntD').value=e.dataset.d;ntChips();ntInfo()},
+ ntSave:()=>{const k=ntS,ks=KS.includes(k),o=ks?ntTarget():null,T=o&&tgtOf(k,o);let v=$('ntT').value.trim(),ses=0;if(!v&&T)v=(ntAct?ACT[ntAct][1]+': ':'Revise ')+T.name;else if(!v&&ks){v=`${TL[k]} revision`;ses=1}if(!v)return $('ntT').focus();
+  const d=$('ntD').value,tm=$('ntM').value,n=$('ntN').value.replace(/\s+$/,''),i={id:uid(),t:v,s:k,d:0};if(T){if(o.bt)i.bt=o.bt;if(o.sub)i.sub=o.sub;if(o.pid)i.pid=o.pid}if(ks&&ntAct)i.act=ntAct;if(ks&&ntSel.size)i.sel=[...ntSel];if(ses)i.ses=1;if(d){i.due=d;if(tm)i.tm=tm}if(n)i.note=n;S.todo.items.push(i);hide('newS');if(ks)U.ns=k;
+  if(ntCtx!='t'){if(d&&ntCtx!='d'){U.day=d;U.mon=d.slice(0,7)}saveUI();save();toast(d?`Added to ${fmtD(d)}`:`Added to ${TL[k]} in To do`);return render()}
   if((U.tv||'a')=='a')U.tt=ntS;saveUI();save();const tv=U.tv||'a',t=today(),dow=pd(t).getDay(),sat=dow==0?addD(t,-1):addD(t,6-dow),seen=tv=='a'||tv=='t'&&d==t||tv=='w'&&(d==sat||d==addD(sat,1));toast(seen?'Task added':d?`Added for ${fmtD(d)}`:'Added to '+TL[ntS]+' in All');render()},
  ntX:()=>hide('newS'),
  mkRd:e=>{const id=e.dataset.id,l=+e.dataset.l;if(rdOf(id)==l)delete S.mk.rd[id];else S.mk.rd[id]=l;save();render()},
@@ -1819,7 +2871,7 @@ const A={
  ppadd:()=>{const k=curK(),v=val('ppn');if(!v)return;const last=S.mk.pp.filter(x=>x.s==k&&num(x.m)!=null).at(-1);S.mk.pp.push({id:uid(),s:k,name:v,g:'',m:last?last.m:''});save();render();$('ppn').focus()},
  ppdel:e=>{const id=e.dataset.id;if(!arm('pp'+id))return;S.mk.pp=S.mk.pp.filter(x=>x.id!=id);save();render()},
  mkWeak:()=>{const k=curK(),W=weakTopics(k);if(!W.length)return;const name=`${SUB[k].n} · After mocks`;let g=S.todo.groups.find(x=>x.name==name&&x.s==k);if(!g){g={id:uid(),s:k,name};S.todo.groups.push(g)}let n=0;
-  W.forEach(r=>{const t='Revise '+r.nm[1].t;if(S.todo.items.some(i=>i.g==g.id&&i.t==t&&!i.d))return;S.todo.items.push({id:uid(),t,s:k,g:g.id,d:0,note:`You scored ${r.p}% on this topic in your papers.`});n++});
+  W.forEach(r=>{const t='Revise '+r.nm[1].t;if(S.todo.items.some(i=>i.g==g.id&&i.t==t&&!i.d))return;S.todo.items.push({id:uid(),t,s:k,g:g.id,sub:r.u,d:0,note:`You scored ${r.p}% on this topic in your papers.`});n++});
   U.open[g.id]=1;saveUI();save();toast(n?`Added ${n} task${n==1?'':'s'} to ${name} in To do`:'Those topics are already in your to-do');render()},
  opts:()=>{$('setS').hidden=false},optsX:()=>hide('setS'),
  thm:e=>{U.theme=e.dataset.v;saveUI();render()},
@@ -1833,30 +2885,54 @@ const A={
  dyX:()=>hide('dayS'),
  ses:e=>{const i=S.todo.items.find(x=>x.id==e.dataset.id);if(!i)return;seId=i.id;sesel.clear();(i.tp||[]).forEach(x=>sesel.add(x));$('seT').textContent=`${TL[i.s]} · ${i.due?fmtD(i.due,1):'No date yet'}`;$('seN').value=i.note||'';const d=$('seD');d.dataset.arm='';d.textContent='Remove';d.classList.remove('arm');renderSes();$('seK').scrollTop=0;$('sesS').hidden=false},
  seTp:e=>{const id=e.dataset.id;sesel.has(id)?sesel.delete(id):sesel.add(id);renderSes()},
- seSec:e=>{const i=S.todo.items.find(x=>x.id==seId),r=i&&find(i.s,e.dataset.id,1);if(!r)return;const ids=r.n.c.map(u=>u.id),all=ids.every(x=>sesel.has(x));ids.forEach(x=>all?sesel.delete(x):sesel.add(x));renderSes()},
+ seSec:e=>{const i=S.todo.items.find(x=>x.id==seId),b=i&&blocks(i.s).find(x=>x.id==e.dataset.id);if(!b)return;const ids=b.us.map(u=>u.id),all=ids.every(x=>sesel.has(x));ids.forEach(x=>all?sesel.delete(x):sesel.add(x));renderSes()},
  seSave:()=>{const i=S.todo.items.find(x=>x.id==seId);hide('sesS');if(!i)return;const v=$('seN').value.replace(/\s+$/,'');if(v)i.note=v;else delete i.note;if(sesel.size)i.tp=[...sesel];else delete i.tp;save();toast('Saved');render()},
- seDel:e=>{if(e.dataset.arm!='1'){e.dataset.arm='1';e.textContent='Remove?';e.classList.add('arm');return}const i=S.todo.items.find(x=>x.id==seId);hide('sesS');if(!i)return;S.todo.items=S.todo.items.filter(x=>x!==i);save();toast(`Removed ${TL[i.s]} from ${i.due?fmtD(i.due):'your list'}`);render()},
+ seDel:e=>{if(e.dataset.arm!='1'){e.dataset.arm='1';e.textContent='Remove?';e.classList.add('arm');return}const i=S.todo.items.find(x=>x.id==seId);hide('sesS');if(!i)return;const j=S.todo.items.indexOf(i);S.todo.items.splice(j,1);save();render();toast(`Removed ${TL[i.s]} from ${i.due?fmtD(i.due):'your list'}`,()=>{S.todo.items.splice(Math.min(j,S.todo.items.length),0,i);save();render()})},
  seX:()=>hide('sesS'),
+ undo:()=>{const f=undoFn;undoFn=null;$('toast').classList.remove('show');if(f)f()},
+ dyRm:e=>delTask(e.dataset.id),
  shClose:()=>hide('sheet'),shGo:()=>shGo&&shGo()};
-let shGo=null,noteId=null,ntS='g',ngOpen=false,dyD=null,seId=null,holEd=false;const sesel=new Set();
-function ntChips(){const t=today(),dow=pd(t).getDay(),sat=dow==0?addD(t,-1):addD(t,6-dow),cur=$('ntD').value;
- $('ntS').innerHTML=TK.map(x=>`<button class="${x==ntS?'on':''}" data-a="ntSub" data-v="${x}" aria-pressed="${x==ntS}"><i style="background:var(--${x})"></i>${TL[x]}</button>`).join('');
- const Q=[['Today',t],['Tomorrow',addD(t,1)],['Saturday',sat],['Sunday',addD(sat,1)],['No date','']],seen=new Set();
+let shGo=null,noteId=null,ntS='g',ntCtx='t',ngOpen=false,dyD=null,seId=null,holEd=false;const sesel=new Set();
+function ntChips(){const t=today(),dow=pd(t).getDay(),sat=dow==0?addD(t,-1):addD(t,6-dow),cur=$('ntD').value,cal=ntCtx!='t',cd=ntCtx=='d'?dyD:U.day;
+ $('ntS').innerHTML=(ntCtx=='t'||ntCtx=='c'?TK:KS).map(x=>`<button class="${x==ntS?'on':''}" data-a="ntSub" data-v="${x}" aria-pressed="${x==ntS}"><i style="background:var(--${x})"></i>${TL[x]}</button>`).join('');
+ const Q=[...(cal&&cd?[[fmtD(cd),cd]]:[]),['Today',t],['Tomorrow',addD(t,1)],['Saturday',sat],['Sunday',addD(sat,1)],['No date','']],seen=new Set();
  $('ntQ').innerHTML=Q.filter(([l,d])=>!seen.has(d)&&seen.add(d)).map(([l,d])=>`<button class="${cur==d?'on':''}" data-a="ntQ" data-d="${d}" aria-pressed="${cur==d}">${l}</button>`).join('')}
+function ntFill(){const k=ntS,ks=KS.includes(k),ch=ks&&chosen(k);ntChips();$('ntUw').hidden=!ks;let h='',g=null;
+ if(ks){h='<option value="">No specific topic</option>';bigs(k).forEach(B=>{if(B.grp!==g){if(g!==null)h+='</optgroup>';g=B.grp;h+=`<optgroup label="${esc(g)}">`}h+=`<option value="${B.key}">${esc(B.name)}${ch&&B.us.every(u=>isOut(u))?' · not in mocks':''}</option>`});if(g!==null)h+='</optgroup>'}
+ $('ntU').innerHTML=h;$('ntU').value='';ntSubs();ntInfo()}
+/* parts picker: subtopics → spec points → parts; tick any level */
+const ntSel=new Set(),ntOpen=new Set();let ntAct='';
+function pkKids(k,id,kind){if(kind=='s'){const r=subName(k,id);return r?r[1].c.map(x=>({id:x.id,t:x.t,kind:'p'})):[]}if(kind=='p')return(BITS[id]||[]).map(x=>({id:x.id,t:x.t,kind:'b'}));return[]}
+function pkLeaves(k,id,kind){const c=pkKids(k,id,kind);return c.length?c.flatMap(x=>pkLeaves(k,x.id,x.kind)):[id]}
+function pkRows(k,nodes,dep){return nodes.map(n=>{const L=pkLeaves(k,n.id,n.kind),on=L.filter(x=>ntSel.has(x)).length,all=on&&on==L.length,c=pkKids(k,n.id,n.kind),o=ntOpen.has(n.id);
+ return`<div class="pkr d${Math.min(dep,2)}"><button class="tpr pk${all?' on':on?' some':''}" data-a="ntTk" data-id="${n.id}" data-k="${n.kind}" aria-pressed="${!!all}"><i>${all?'✓':on?'–':''}</i><span>${n.kind=='b'?esc(n.t):title(n.t)}</span>${c.length?`<small>${on?on+'/':''}${L.length}</small>`:''}</button>${c.length?`<button class="pkx${o?' open':''}" data-a="ntEx" data-id="${n.id}" aria-expanded="${o}" aria-label="${o?'Hide':'Show'} parts"><i class="chev"></i></button>`:''}</div>${o?pkRows(k,c,dep+1):''}`}).join('')}
+const ntRoots=(k,B)=>B.subs.map(x=>({id:x.id,t:x.t,kind:x.p?'p':'s'}));
+function ntSubs(){ntSel.clear();ntOpen.clear();ntPick()}
+function ntPick(){const k=ntS,ks=KS.includes(k),B=ks&&bigOf(k,$('ntU').value);$('ntAw').hidden=!ks;
+ $('ntA').innerHTML=ks?actsFor(k).map(a=>`<button class="${ntAct==a?'on':''}" data-a="ntAct" data-v="${a}" aria-pressed="${ntAct==a}">${ACT[a][1]=='Ready'?'Get it Ready':ACT[a][0].replace('Do questions','Questions').replace('Make notes','Notes').replace('Learn it','Learn')}</button>`).join(''):'';
+ $('ntVw').hidden=!B;if(!B){$('ntV').innerHTML='';return}const box=$('ntV'),st=box.scrollTop;box.innerHTML=pkRows(k,ntRoots(k,B),0);box.scrollTop=st;
+ $('ntVc').textContent=ntSel.size?`${ntSel.size} picked`:`All of ${B.name}`}
+function ntTarget(){const k=ntS;if(!KS.includes(k))return null;const B=bigOf(k,$('ntU').value);if(!B)return null;if(!ntSel.size)return B.us.length==1?{sub:B.us[0]}:{bt:B.key};
+ const pids=new Set([...ntSel].map(id=>BITP[id]||id).filter(id=>!kOf(id))),us=new Set([...ntSel].map(id=>{const p=BITP[id]||id;if(kOf(p))return p;const u=parentOf(k,p);return u?u.id:null}).filter(Boolean));
+ if(us.size==1){const u=[...us][0];return pids.size==1&&k=='m'?{sub:u,pid:[...pids][0]}:{sub:u}}return{bt:B.key}}
+function ntInfo(){const k=ntS,ks=KS.includes(k),T=ks?tgtOf(k,ntTarget()):null;
+ $('ntI').innerHTML=ks?revInfo(k,T,$('ntD').value||today()):'';
+ $('ntTl').textContent=ks?'Task (optional)':'Task';$('ntT').placeholder=T?(ntAct?ACT[ntAct][1]+': ':'Revise ')+T.name:ks?`${TL[k]} revision`:'What do you need to do?'}
 const hide=id=>{$(id).hidden=true;if(id=='sheet')shGo=null};
 function sheet(t,p,x,go,lab){$('shT').textContent=t;$('shP').textContent=p;const ta=$('shX');ta.value=x;ta.readOnly=!go;$('shGo').hidden=!go;$('shGo').textContent=lab||'';shGo=go;$('sheet').hidden=false;setTimeout(()=>{ta.focus();if(!go)ta.select()},30)}
 function renderDay(){const d=dyD,o=offOf(d),ses=S.todo.items.filter(i=>i.ses&&i.due==d),n=S.todo.items.filter(i=>i.due==d&&!i.ses).length;
- $('dyT').textContent=fmtD(d,1);
+ $('dyT').textContent=fmtD(d,1);const DL=S.todo.items.filter(i=>i.due==d).sort((a,b)=>(a.d?1:0)-(b.d?1:0)||(b.ses?1:0)-(a.ses?1:0)||(a.tm||'99').localeCompare(b.tm||'99'));
+ $('dyL').innerHTML=DL.length?`<div class="fl">On this day</div><div class="dyl">${DL.map(i=>`<div class="dyr${i.d?' d':''}"><i style="background:var(--${i.s})"></i><button class="tx" data-a="${i.ses?'ses':'tnote'}" data-id="${i.id}">${esc(i.t.replace(TL[i.s]+' · ',''))}${tpNames(i)?`<small>${esc(tpNames(i))}</small>`:''}</button><button class="x" data-a="dyRm" data-id="${i.id}" aria-label="Delete ${esc(i.t)}">×</button></div>`).join('')}</div>`:'';
  $('dyO').innerHTML=[[0,'Full day'],[1,'Half day'],[2,'Day off']].map(([v,l])=>`<button class="${o==v?'on':''}" data-a="dyO" data-v="${v}" aria-pressed="${o==v}">${l}</button>`).join('');
  $('dyS').innerHTML=KS.map(k=>{const on=ses.some(i=>i.s==k);return`<button class="${on?'on':''}" data-a="dySub" data-v="${k}" aria-pressed="${on}"><i style="background:var(--${k})"></i>${SUB[k].n}</button>`}).join('');
- $('dyP').textContent=[o==2?'No work this day. Auto-plan leaves it free.':o==1?'Auto-plan gives this day half as many tasks.':'',ses.length?'Tap a subject on the calendar to pick topics and add notes.':'Pick the subjects you want to revise. They show on the calendar and in To do.',n?`${n} other task${n==1?' is':'s are'} planned for this day.`:''].filter(Boolean).join(' ')}
+ $('dyP').textContent=[o==2?'No work this day. Auto-plan leaves it free.':o==1?'Auto-plan gives this day half as many tasks.':'',ses.length?'Tap a task to open it, or × to delete it.':'Pick the subjects you want to revise. They show on the calendar and in To do.'].filter(Boolean).join(' ')}
 function renderSes(){const i=S.todo.items.find(x=>x.id==seId);if(!i)return;const k=i.s,ok=KS.includes(k),o=i.due?offOf(i.due):0,oth=S.todo.items.filter(x=>x!==i&&x.due&&x.due==i.due&&x.s==k&&!x.ses);
  const ps=ok?[...sesel].flatMap(id=>{const r=subName(k,id);return r?pts(r[1]):[]}):[],rd=ps.filter(n=>P(n.id).r).length;
  $('seP').textContent=[i.d?'Done':'',o==2?'Day off':o==1?'Half day':'',oth.length?`${oth.length} other ${TL[k]} task${oth.length==1?'':'s'} this day`:'',ps.length?`${rd} of ${ps.length} spec points ready`:''].filter(Boolean).join(' · ')||'Pick the topics you want to cover and write what you plan to do.';
  $('seC').textContent=sesel.size?`${sesel.size} picked`:'';$('seKw').hidden=!ok;if(!ok)return;
  const box=$('seK'),st=box.scrollTop;let h='',g=null;
- tree(k).forEach(sec=>{if(sec.g&&sec.g!=g){g=sec.g;h+=`<div class="tpg">${esc(g.split('|')[0])}</div>`}const n=sec.c.filter(u=>sesel.has(u.id)).length,all=n&&n==sec.c.length;
-  h+=`<button class="tpr sec${all?' on':n?' some':''}" data-a="seSec" data-id="${sec.id}" aria-pressed="${!!all}"><i>${all?'✓':n?'–':''}</i><span>${title(sec.t)}</span><small>${n}/${sec.c.length}</small></button>`+sec.c.map(u=>{const on=sesel.has(u.id),a=pts(u),r=a.filter(x=>P(x.id).r).length;return`<button class="tpr${on?' on':''}" data-a="seTp" data-id="${u.id}" aria-pressed="${on}"><i>${on?'✓':''}</i><span>${title(u.t)}</span><small>${r}/${a.length} ready</small></button>`}).join('')});
+ blocks(k).forEach(b=>{if(b.g&&b.g!=g){g=b.g;h+=`<div class="tpg">${esc(g)}</div>`}const n=b.us.filter(u=>sesel.has(u.id)).length,all=n&&n==b.us.length;
+  h+=`<button class="tpr sec${all?' on':n?' some':''}" data-a="seSec" data-id="${b.id}" aria-pressed="${!!all}"><i>${all?'✓':n?'–':''}</i><span>${b.h}</span><small>${n}/${b.us.length}</small></button>`+b.us.map(u=>{const on=sesel.has(u.id),a=pts(u),r=a.filter(x=>P(x.id).r).length;return`<button class="tpr${on?' on':''}" data-a="seTp" data-id="${u.id}" aria-pressed="${on}"><i>${on?'✓':''}</i><span>${title(u.t)}</span><small>${r}/${a.length} ready</small></button>`}).join('')});
  box.innerHTML=h;box.scrollTop=st}
 function openSched(id,isG){const g=isG&&S.todo.groups.find(x=>x.id==id),i=!isG&&S.todo.items.find(x=>x.id==id);if(!g&&!i)return;schId=id;schG=!!g;
  const its=g?gItems(id).filter(x=>!x.d):[i],first=its[0]||{s:g.s},t=today(),dow=pd(t).getDay(),sug=planItems([Object.assign({},first,{due:null})],0)[0][1],cur=g?(its.find(x=>x.due)||{}).due:i.due;
@@ -1896,7 +2972,7 @@ function moveGroup(id,t){const g=S.todo.groups.find(x=>x.id==id);if(!g)return;co
  else if(kind=='sub'){if(g.s==v&&!g.p)return;delete g.p;setS(v);toast(`Moved ${g.name} to ${TL[v]}`)}
  save();render()}
 function moveTask(id,t){const L=S.todo.items,i=L.findIndex(x=>x.id==id);if(i<0)return;const it=L.splice(i,1)[0];
- if(t.tid){const j=L.findIndex(x=>x.id==t.tid),o=L[j];if(U.tab=='c'){if(o.due)it.due=o.due;else{delete it.due;delete it.tm}}else{it.g=o.g;it.s=o.s}L.splice(j+(t.after?1:0),0,it)}
+ if(t.tid){const j=L.findIndex(x=>x.id==t.tid),o=L[j];if(U.tab=='c'||U.tab=='x'&&U.xv=='cal'){if(o.due)it.due=o.due;else{delete it.due;delete it.tm}}else{it.g=o.g;it.s=o.s}L.splice(j+(t.after?1:0),0,it)}
  else{const[kind,v]=t.drop.split(':');
   if(kind=='grp'){const g=S.todo.groups.find(x=>x.id==v);it.g=v;it.s=g.s;U.open[v]=1;saveUI();toast(`Moved to ${g.name}`)}
   else if(kind=='loose')it.g=null;
@@ -1912,7 +2988,7 @@ function saveMark(i){const x=S.tests.find(t=>t.id==i.dataset.id);if(!x)return;co
  const row=i.closest('.res'),ins=row.querySelectorAll('input'),sc=testScore(x);row.querySelector('.pc').outerHTML=pcB(i.dataset.e=='rs'?(sc?sc.p:null):pctOf(ins[0].value,ins[1].value));
  const tot=i.closest('.resw').querySelector('.tot');if(tot&&i.dataset.e=='rt'){const ti=tot.querySelectorAll('input');ti[0].placeholder=sc&&sc.src=='topics'?fmtN(sc.g):'Got';ti[1].placeholder=sc&&sc.src=='topics'?fmtN(sc.m):'Out of';tot.querySelector('.pc').outerHTML=pcB(sc?sc.p:null)}
  renderResults(x.s);const hdr=i.closest('.tst').querySelector('.cnts .sc');if(hdr&&sc){hdr.textContent=`Scored ${sc.p}%`;hdr.className=`cnt sc ${band(sc.p)}`}else if(!hdr&&sc)setTimeout(()=>{const a=document.activeElement,ds=a&&a.dataset&&a.dataset.e?{...a.dataset}:null;renderTests(x.s);if(ds){const n=document.querySelector(`[data-e="${ds.e}"][data-id="${ds.id}"][data-f="${ds.f}"]`+(ds.u?`[data-u="${ds.u}"]`:''));if(n)n.focus()}},0)}
-document.addEventListener('change',e=>{const i=e.target;if(i.dataset.e=='rs'||i.dataset.e=='rt')return saveMark(i);if(i.dataset.e=='pp'||i.dataset.e=='mkb')return saveMk(i);if(i.dataset.e=='ren'){const v=i.value.trim();const r=find(U.tab,i.dataset.id);if(r&&v){r.n.t=v;save()}}else if(i.id=='cs'){U.cs=i.value;saveUI()}else if(i.id=='ntD')ntChips();else if(i.id=='holA'||i.id=='holB'){const a=$('holA').value,b=$('holB').value;if(a&&b&&a<=b&&daysTo(b)-daysTo(a)<62){S.hol={a,b};save();render()}else toast('Pick a first day before the last day')}});
+document.addEventListener('change',e=>{const i=e.target;if(i.dataset.e=='rs'||i.dataset.e=='rt')return saveMark(i);if(i.dataset.e=='pp'||i.dataset.e=='mkb')return saveMk(i);if(i.dataset.e=='ren'){const v=i.value.trim();const r=find(U.tab,i.dataset.id);if(r&&v){r.n.t=v;save()}}else if(i.id=='cs'){U.cs=i.value;saveUI()}else if(i.id=='ntD'){ntChips();ntInfo()}else if(i.id=='ntU'){ntSubs();ntInfo()}else if(i.id=='holA'||i.id=='holB'){const a=$('holA').value,b=$('holB').value;if(a&&b&&a<=b&&daysTo(b)-daysTo(a)<62){S.hol={a,b};save();render()}else toast('Pick a first day before the last day')}});
 document.addEventListener('focusout',e=>{const i=e.target;if(i.dataset&&i.dataset.e=='gren'&&renaming)setTimeout(()=>{if(renaming==i.dataset.id&&document.contains(i))commitG(i)},150)});
 document.addEventListener('keydown',e=>{const i=e.target;if(e.key=='Escape'){hide('sheet');hide('sch');hide('addS');hide('tstS');hide('inS');hide('noteS');hide('newS');hide('setS');hide('dayS');hide('sesS');return}if(e.key!='Enter')return;if(i.dataset.enter){e.preventDefault();A[i.dataset.enter](i)}else if(i.dataset.e=='gren'){e.preventDefault();commitG(i)}else if(i.dataset.e=='ren')i.blur()});
 $('q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();renderSubj(U.tab)});
@@ -1937,6 +3013,7 @@ $('nav').addEventListener('focusin',()=>setNav(false));
 mergeNew();render();
 })();
 </script>
+
 
 
 
