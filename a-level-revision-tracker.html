@@ -357,7 +357,7 @@ nav button.on{background:var(--ink);color:var(--on-ink)}
 .tnp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:2px;font-size:13px;line-height:1.35;color:var(--fg2);white-space:pre-line}
 .tnp::before{content:"";display:inline-block;width:10px;height:10px;margin-right:5px;vertical-align:-1px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6h16M4 12h16M4 18h10'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6h16M4 12h16M4 18h10'/%3E%3C/svg%3E") center/contain no-repeat}
 #noteS textarea{font:16px/1.45 var(--ff);min-height:200px}
-#noteT{color:var(--fg);font-weight:500;font-size:15px}
+#noteT,#seTt{border:0;border-radius:14px;background:var(--fill);padding:10px 12px;min-height:48px;width:100%;color:var(--fg);font:500 16px var(--ff)}
 /* Mocks tab */
 .q0{background:var(--fill)}.q1{background:var(--red)}.q2{background:var(--amber)}.q3{background:color-mix(in srgb,var(--green) 55%,var(--amber))}.q4{background:var(--green)}
 .mkcd{display:flex;align-items:center;gap:14px;padding:16px}
@@ -444,10 +444,17 @@ nav{max-width:400px}nav button{font-size:11px;min-height:50px}
 /* parts: drop-downs on spec points and the New task picker */
 .bpt{display:flex;align-items:center;gap:8px;margin:6px 0 0 54px;min-height:34px;font-size:13px;font-weight:600;color:var(--fg2)}
 .bpt span:first-of-type{flex:1;text-align:left}.bpt.open .chev{transform:rotate(45deg)}
-.bpl{display:grid;margin:2px 0 4px 50px}
-.bpr{display:flex;align-items:flex-start;gap:10px;min-height:40px;padding:6px 6px;text-align:left;font-size:14px;border-radius:10px}
-.bpr i{flex:none;width:20px;height:20px;border-radius:6px;border:1.5px solid rgba(127,127,127,.45);display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:800;color:var(--on-ink);margin-top:1px}
-.bpr.on i{background:var(--ink);border-color:var(--ink)}.bpr.on span{color:var(--fg2);text-decoration:line-through}
+.bpc{display:flex;align-items:center;gap:2px;font-size:12px;font-weight:600;font-variant-numeric:tabular-nums}.bpc i{width:7px;height:7px;border-radius:4px;margin:0 2px 0 6px}
+.bpl{display:grid;margin:2px 0 4px 40px;border-left:2px solid var(--fill)}
+.bpr{display:flex;align-items:flex-start;gap:2px;padding:0 0 8px 2px}
+.bpr .dot{width:38px;height:38px}.bpr .dot i{width:16px;height:16px}
+.bpx{flex:1;min-width:0;display:grid;gap:5px;padding-top:9px}
+.bpn{font-size:14px;line-height:1.35}.bpr.done .bpn{text-decoration:line-through;text-decoration-thickness:1.5px;color:var(--fg2)}
+.bpd{font-size:12px;line-height:1.3;color:var(--fg2)}
+.bpp{display:flex;flex-wrap:wrap;gap:4px}.bpp .pill{min-height:28px;padding:0 10px;font-size:12.5px}
+.bph{font-size:12.5px;color:var(--fg2);margin:0 0 6px 12px}
+.pks{display:inline-flex;align-items:center;gap:4px}.pks i{width:8px;height:8px;border-radius:4px}
+#ntVw .lrow{flex-wrap:wrap}
 .ntpk{max-height:46vh;overflow-y:auto;min-height:0}
 .pkr{display:flex;align-items:center}.pkr .tpr{flex:1;min-width:0}
 .pkr.d0 .tpr{padding-left:8px;font-weight:600}.pkr.d1 .tpr{padding-left:30px}.pkr.d2 .tpr{padding-left:52px;font-size:13.5px}
@@ -497,6 +504,45 @@ nav{max-width:400px}nav button{font-size:11px;min-height:50px}
 .day.sel.tod .dn{color:var(--on-ink)}
 .toast.act{pointer-events:auto;display:flex;align-items:center;gap:12px;padding:6px 6px 6px 16px}
 .tu{min-height:32px;padding:0 14px;border-radius:999px;background:var(--on-ink);color:var(--ink);font-size:13.5px;font-weight:600}
+/* Mocks: planned and done per topic */
+.pst{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;padding-left:44px;font-size:12.5px;color:var(--fg2)}
+.pst b{display:inline-flex;align-items:center;gap:5px;font-weight:600;color:var(--fg)}.pst b i{width:8px;height:8px;border-radius:4px}
+.pst .no{color:var(--fg2);font-weight:500}
+.pst .lnk{min-height:30px;padding:0 8px;font-size:12.5px;margin-left:auto}
+.pz0{background:var(--fill);box-shadow:inset 0 0 0 1px rgba(127,127,127,.45)}.pz1{background:var(--fg2)}.pz2{background:var(--ink)}.pz3{background:var(--red)}
+.mkt.out .pst{display:none}
+/* Mocks v33: one view, thick tappable bars, filters, fold-away topics */
+.rag .sb,.rr .sb{height:10px}.tinfo .sb{height:10px}
+button.mkcd{width:100%;text-align:left}button.mkcd>span:nth-child(2){flex:1;display:grid;gap:2px;min-width:0}
+.mkcd small i{display:inline-block;width:7px;height:7px;border-radius:4px;margin-right:5px;vertical-align:1px}
+.mpt{flex:1;display:flex;align-items:center;gap:8px;min-height:44px;text-align:left}.mpt[aria-expanded=true] .chev{transform:rotate(45deg)}.mpt b{font-size:15px;font-weight:600}
+.mkhd{display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;text-align:left}
+.mkhd>span:first-child{flex:1;min-width:0;display:grid;gap:1px}.mkhd>span:first-child b{font-size:17px;font-weight:600}.mkhd small{font-size:13px;color:var(--fg2)}
+.mkpc{display:grid;justify-items:end;line-height:1.05}.mkpc b{font-size:28px;font-weight:650;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.mkpc small{font-size:11.5px}
+.mkhd[aria-expanded=true] .chev{transform:rotate(45deg)}
+.mkb{display:grid;gap:10px;padding:0 16px 16px}
+.mkl{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;font-weight:600;color:var(--fg2);margin-top:4px}.mkl small{font-weight:500;font-size:13px;font-variant-numeric:tabular-nums}
+.mbar{display:flex;gap:3px;height:22px}.mbar>*{border-radius:8px;min-width:10px;transition:opacity .2s}
+.mbar.f>*:not(.on){opacity:.28}
+.mbar.sm{height:10px;gap:2px;margin-top:7px}.mbar.sm>*{border-radius:4px;min-width:4px}
+.mch{display:flex;flex-wrap:wrap;gap:6px}
+.mch button{display:flex;align-items:center;gap:6px;min-height:34px;padding:0 12px;border-radius:999px;font-size:13px;font-weight:500;color:var(--fg2);box-shadow:inset 0 0 0 1px var(--sep)}
+.mch button i{width:10px;height:10px;border-radius:3px}.mch button b{color:var(--fg);font-weight:600;font-variant-numeric:tabular-nums}
+.mch button.z{opacity:.45}.mch button.on{background:var(--ink);color:var(--on-ink);box-shadow:none}.mch button.on b{color:var(--on-ink)}
+.mkfb{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 8px 4px 16px;border-top:.5px solid var(--sep);font-size:14px;color:var(--fg2);min-height:48px}.mkfb b{color:var(--fg);font-weight:600}
+.mks .sh{min-height:62px}.mkst{flex:1;min-width:0;display:grid}
+.mkm{flex:none;display:grid;justify-items:end;margin-right:10px;line-height:1.25}.mkm b{font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}.mkm small{font-size:11.5px;color:var(--fg2)}
+.mkt{gap:8px}.mkt.out{gap:0}
+.mktb{flex:1;min-width:0;display:grid;gap:1px;text-align:left;padding:4px 0;min-height:44px;align-content:center}
+.mkss{display:flex;align-items:center;gap:5px;font-size:12.5px;color:var(--fg2)}.mkss i{width:7px;height:7px;border-radius:4px;flex:none}
+.rdp{flex:none;min-height:30px;padding:0 12px;border-radius:999px;font-size:12.5px;font-weight:600;color:#fff}.rdp.q2,.rdp.q3{color:#111}
+.rdp.q0{background:transparent;color:var(--fg2);box-shadow:inset 0 0 0 1px var(--sep)}
+.rseg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;margin-left:44px;padding:3px;border-radius:16px;background:var(--fill)}
+.rseg button{min-height:44px;border-radius:13px;font-size:13px;font-weight:500;color:var(--fg2);display:grid;place-items:center;align-content:center;gap:3px}
+.rseg button:not(.on){background:transparent}.rseg button i{width:18px;height:5px;border-radius:3px}
+.rseg button.on{color:#fff;font-weight:600}.rseg button.on.q2,.rseg button.on.q3{color:#111}.rseg button.on i{background:currentColor;opacity:.5}
+.mkft{display:flex;flex-wrap:wrap;align-items:center;gap:2px;padding:6px 8px 6px 16px;border-top:.5px solid var(--sep);font-size:13px;color:var(--fg2)}.mkft span{flex:1;min-width:0}
+.mkfe{display:grid;gap:10px;padding:0 16px 16px}.mkfe .abtn{justify-self:start}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 
@@ -521,12 +567,12 @@ nav{max-width:400px}nav button{font-size:11px;min-height:50px}
 <div class="sheet" id="inS" hidden><div class="card"><h2 id="inH"></h2><p id="inP"></p><div id="inQ" hidden></div><div class="lrow tph"><b>Topics</b><span><button class="lnk" data-a="inAll">Select all</button><button class="lnk" data-a="inNone">Clear</button></span></div><div class="tpk" id="inT"></div><div class="foot"><button class="abtn g" data-a="inX">Cancel</button><button class="abtn" id="inGo" data-a="inSave">Save</button></div></div></div>
 <div class="sheet" id="setS" hidden><div class="card"><h2>Settings</h2><div class="fl">Appearance</div><div class="seg" id="thm"><button data-a="thm" data-v="auto">Auto</button><button data-a="thm" data-v="light">Light</button><button data-a="thm" data-v="dark">Dark</button></div><div class="setl" id="setSub"><button class="srow" data-a="edit"><span>Edit <span id="setN"></span> topics</span><i class="chev"></i></button><button class="srow red" id="untick" data-a="untick">Clear progress</button></div><div class="setl"><button class="srow" data-a="copy"><span>Copy backup</span><i class="chev"></i></button><button class="srow" data-a="restore"><span>Restore backup</span><i class="chev"></i></button></div><div class="sync" id="sync"><i></i>Saved on this device</div><div class="foot"><button class="abtn" data-a="optsX">Done</button></div></div></div>
 <div class="sheet" id="dayS" hidden><div class="card"><h2 id="dyT"></h2><div class="fl">How much can you do?</div><div class="seg" id="dyO"></div><div class="fl">Subjects</div><div class="chips" id="dyS"></div><div id="dyL"></div><button class="abtn g" data-a="newT" data-from="d">+ Add task</button><p id="dyP"></p><div class="foot"><button class="abtn" data-a="dyX">Done</button></div></div></div>
-<div class="sheet" id="sesS" hidden><div class="card"><h2 id="seT"></h2><p id="seP"></p><div class="fl">What will you do?</div><textarea id="seN" placeholder="e.g. Exam questions on these topics, then go over the ones I got wrong" aria-label="What will you do?"></textarea><div id="seKw"><div class="lrow tph"><b class="fl">Topics</b><span class="cnt" id="seC"></span></div><div class="tpk" id="seK"></div></div><div class="foot"><button class="abtn r" id="seD" data-a="seDel">Remove</button><button class="abtn g" data-a="seX">Cancel</button><button class="abtn" data-a="seSave">Save</button></div></div></div>
+<div class="sheet" id="sesS" hidden><div class="card"><h2 id="seT"></h2><p id="seP"></p><input class="tin" id="seTt" aria-label="Task name" autocomplete="off"><div class="fl">What will you do?</div><textarea id="seN" placeholder="e.g. Exam questions on these topics, then go over the ones I got wrong" aria-label="What will you do?"></textarea><div id="seKw"><div class="lrow tph"><b class="fl">Topics</b><span class="cnt" id="seC"></span></div><div class="tpk" id="seK"></div></div><div class="foot"><button class="abtn r" id="seD" data-a="seDel">Remove</button><button class="abtn g" data-a="seX">Cancel</button><button class="abtn" data-a="seSave">Save</button></div></div></div>
 <div class="sheet" id="tstS" hidden><div class="card"><h2 id="tsH">New test</h2><div class="two"><input id="tsn" placeholder="Test name, e.g. Mock 1" aria-label="Test name"><input type="date" id="tsd" aria-label="Date"></div><div class="two" id="tsMw" hidden><input type="time" id="tsm" aria-label="Start time"><input type="number" id="tsl" min="0" step="5" inputmode="numeric" placeholder="Length (mins)" aria-label="Length in minutes"></div><div class="lrow tph" id="tsTh"><b>Topics in this test</b><span><button class="lnk" data-a="tpall">Select all</button><button class="lnk" data-a="tpnone">Clear</button></span></div><div class="tpk" id="tsT"></div><p class="hint" id="tsNote" hidden style="margin:0">This paper uses the topics you’ve ticked in In the mocks.</p><div class="foot"><button class="abtn g" data-a="tsX">Cancel</button><button class="abtn" id="tsGo" data-a="tsSave">Save test</button></div></div></div>
 <div class="sheet" id="addS" hidden><div class="card"><h2 id="addH"></h2><p id="addT" class="addt"></p><div class="acts" id="addA"></div><p id="addP"></p><div class="foot"><button class="abtn g" data-a="addX">Cancel</button><button class="abtn" id="addGo" data-a="addSave">Add task</button></div></div></div>
 <div class="sheet" id="sch" hidden><div class="card"><h2 id="schH">Plan task</h2><p id="schT"></p><div class="chips" id="schQ"></div><div class="two"><input type="date" id="schD" aria-label="Date"><input type="time" id="schM" aria-label="Time (optional)"></div><div class="mday" id="schMw"><b>Also do it on</b><div class="chips" id="schL"></div><div class="two"><input type="date" id="schE" aria-label="Another day"><button class="abtn g" data-a="schAdd">Add day</button></div><div class="two"><select id="schR" aria-label="Repeat"><option value="">Don’t repeat</option><option value="1">Every day</option><option value="2">Every other day</option><option value="7">Every week</option></select><input type="date" id="schRU" aria-label="Repeat until"></div><small>Each day gets its own copy of the task, so you tick each day off separately.</small></div><label class="until" id="schUw" hidden>Spread until (optional)<input type="date" id="schU"><small>Leave blank to give every task the same day. Pick an end date to share the tasks out evenly between the two dates.</small></label><div class="foot"><button class="abtn r" data-a="schClr">Remove date</button><button class="abtn g" data-a="schX">Cancel</button><button class="abtn" data-a="schSave">Save</button></div></div></div>
-<div class="sheet" id="newS" hidden><div class="card"><h2>New task</h2><div class="fl">Subject</div><div class="chips" id="ntS"></div><div class="ntf" id="ntUw"><div class="fl">Topic</div><select class="tin" id="ntU" aria-label="Topic"></select></div><div class="ntf" id="ntAw" hidden><div class="fl">What are you doing?</div><div class="chips" id="ntA"></div></div><div class="ntf" id="ntVw" hidden><div class="lrow tph"><span class="fl">Which parts? <b id="ntVc"></b></span><span><button class="lnk" data-a="ntAll">All</button><button class="lnk" data-a="ntNone">None</button></span></div><div class="tpk ntpk" id="ntV"></div><p class="hint" style="margin:0">Tick the subtopics or parts you’ll do in this stint. Tap the arrow to see what’s inside each one.</p></div><div class="tinfo" id="ntI" aria-live="polite"></div><div class="fl" id="ntTl">Task</div><input class="tin" id="ntT" placeholder="What do you need to do?" aria-label="Task" data-enter="ntSave" autocomplete="off"><div class="fl">When</div><div class="chips" id="ntQ"></div><div class="two"><input type="date" id="ntD" aria-label="Date"><input type="time" id="ntM" aria-label="Time (optional)"></div><div class="fl">Notes (optional)</div><textarea id="ntN" placeholder="What do you want to do within this task?" aria-label="Notes"></textarea><div class="foot"><button class="abtn g" data-a="ntX">Cancel</button><button class="abtn" data-a="ntSave">Add task</button></div></div></div>
-<div class="sheet" id="noteS" hidden><div class="card"><h2>Task</h2><p id="noteT"></p><div class="tinfo" id="noteI"></div><div class="fl">Notes</div><textarea id="noteX" placeholder="What do you want to do in this task? e.g. Do Q3–7 from the past paper, redo the ones I got wrong" aria-label="Notes"></textarea><div class="foot"><button class="abtn r" id="noteC" data-a="noteDel">Delete task</button><button class="abtn g" data-a="noteX">Cancel</button><button class="abtn" data-a="noteSave">Save notes</button></div></div></div>
+<div class="sheet" id="newS" hidden><div class="card"><h2>New task</h2><div class="fl">Subject</div><div class="chips" id="ntS"></div><div class="ntf" id="ntUw"><div class="fl">Topic</div><select class="tin" id="ntU" aria-label="Topic"></select></div><div class="ntf" id="ntAw" hidden><div class="fl">What are you doing?</div><div class="chips" id="ntA"></div></div><div class="ntf" id="ntVw" hidden><div class="lrow tph"><span class="fl">Which parts? <b id="ntVc"></b></span><span><button class="lnk" data-a="ntWeak">Red &amp; amber</button><button class="lnk" data-a="ntAll">All</button><button class="lnk" data-a="ntNone">None</button></span></div><div class="tpk ntpk" id="ntV"></div><p class="hint" style="margin:0">Tick the subtopics or parts you’ll do in this stint. Tap the arrow to see what’s inside each one. Red &amp; amber picks the parts you’ve rated weakest.</p></div><div class="tinfo" id="ntI" aria-live="polite"></div><div class="fl" id="ntTl">Task</div><input class="tin" id="ntT" placeholder="What do you need to do?" aria-label="Task" data-enter="ntSave" autocomplete="off"><div class="fl">When</div><div class="chips" id="ntQ"></div><div class="two"><input type="date" id="ntD" aria-label="Date"><input type="time" id="ntM" aria-label="Time (optional)"></div><div class="fl">Notes (optional)</div><textarea id="ntN" placeholder="What do you want to do within this task?" aria-label="Notes"></textarea><div class="foot"><button class="abtn g" data-a="ntX">Cancel</button><button class="abtn" data-a="ntSave">Add task</button></div></div></div>
+<div class="sheet" id="noteS" hidden><div class="card"><h2>Task</h2><input class="tin" id="noteT" aria-label="Task name" autocomplete="off" data-enter="noteSave"><div class="tinfo" id="noteI"></div><div class="fl">Notes</div><textarea id="noteX" placeholder="What do you want to do in this task? e.g. Do Q3–7 from the past paper, redo the ones I got wrong" aria-label="Notes"></textarea><div class="foot"><button class="abtn r" id="noteC" data-a="noteDel">Delete task</button><button class="abtn g" data-a="noteX">Cancel</button><button class="abtn" data-a="noteSave">Save</button></div></div></div>
 <div class="sheet" id="sheet" hidden><div class="card"><h2 id="shT"></h2><p id="shP"></p><textarea id="shX" spellcheck="false"></textarea><div class="foot"><button class="abtn g" data-a="shClose">Cancel</button><button class="abtn" id="shGo" data-a="shGo"></button></div></div></div>
 
 <script type="text/plain" id="d-m">
@@ -538,15 +584,30 @@ nav{max-width:400px}nav button{font-size:11px;min-height:50px}
 - Proof by exhaustion (check every case)
 - Disproof by counter-example
 - Structure of a proof: from given assumptions, through logical steps, to a conclusion
+- Proof with odd and even numbers (2n and 2n + 1)
+- Proof with consecutive integers (n, n + 1)
+- Prove an inequality by rearranging into a square, e.g. (a − b)² ≥ 0
+- Proof by exhaustion with primes or a small set of cases
+- Write a concluding statement at the end of a proof
 ##2 Algebra and functions
 2.1 Laws of indices for all rational exponents
 - Laws of indices: aᵐ × aⁿ, aᵐ ÷ aⁿ, (aᵐ)ⁿ
 - Negative and zero indices
 - Fractional indices: a^(m/n) as the nth root of aᵐ
+- Simplify expressions with several laws at once
+- Rewrite √x, 1/x and 1/√x as powers of x
+- Evaluate numbers like 8^(2/3) and 27^(−1/3) without a calculator
+- Solve equations with indices, e.g. 2ˣ = 32 or 9ˣ = 3^(x + 1)
+- Write expressions in the form axⁿ ready to differentiate or integrate
 2.2 Surds, including rationalising the denominator
 - Simplify surds using √(xy) = √x√y and (√x)² = x
 - Expand brackets with surds, e.g. (√x + √y)(√x − √y) = x − y
 - Rationalise the denominator
+- Simplify √50, √72 and similar to a√b
+- Add and subtract surds
+- Rationalise a/√b
+- Rationalise a/(b + √c) using the conjugate
+- Solve equations with surd coefficients
 2.3 Quadratics: graphs, discriminant, completing the square and solving (including in a function of the unknown)
 - Quadratic graphs: shape, roots, y-intercept and turning point
 - The discriminant b² − 4ac: two real roots, a repeated root, or no real roots
@@ -555,34 +616,63 @@ nav{max-width:400px}nav button{font-size:11px;min-height:50px}
 - Solve with the quadratic formula
 - Solve by completing the square (and check with a calculator)
 - Quadratics in a function of the unknown, e.g. in x², sin x, eˣ or log x
+- Sketch a quadratic showing roots, intercept and turning point
+- Find the turning point from the completed-square form
+- Discriminant problems: find k for real, equal or no roots
+- Hidden quadratics, e.g. x⁴ − 5x² + 4 = 0 or 2^(2x) − 5(2ˣ) + 4 = 0
+- Find the maximum or minimum value of a quadratic
+- Quadratic models in context (e.g. height of a ball)
 2.4 Simultaneous equations by elimination and substitution, including one linear and one quadratic
 - Solve two linear simultaneous equations by elimination
 - Solve by substitution
 - One linear and one quadratic equation
 - Interpret solutions as intersection points of graphs
+- Rearrange the linear equation first for substitution
+- Find intersection points of a line and a curve
+- Use the discriminant to show a line is a tangent, or misses a curve
+- Interpret a repeated root as a point of tangency
 2.5 Linear and quadratic inequalities, set notation, and representing inequalities graphically
 - Solve linear inequalities
 - Solve quadratic inequalities (sketch the graph to find the region)
 - Inequalities with brackets and fractions
 - Write solutions with ‘and’ / ‘or’ and in set notation
 - Represent inequalities on a graph: shading, dotted and solid lines
+- Find critical values before solving a quadratic inequality
+- Inequalities where you multiply or divide by a negative
+- Combine two inequalities to find where both are true
+- Inequalities from the discriminant (e.g. k for no real roots)
+- Describe a region with inequalities from a graph
 2.6 Polynomials: expanding, factorising, simple algebraic division and the factor theorem
 - Expand brackets and collect like terms
 - Factorise expressions, including cubics such as x³ + 3x² − 4
 - Algebraic division by (ax + b) or (ax − b)
 - The factor theorem: f(b/a) = 0 means (ax − b) is a factor
+- Use the factor theorem to find a factor of a cubic
+- Factorise a cubic fully after finding one factor
+- Find unknown coefficients using f(a) = 0
+- Divide a cubic by (x − a) using long division or comparing coefficients
+- Solve cubic equations using the factorised form
 2.7 Graphs of functions: polynomials, y = a/x and y = a/x² with asymptotes; solving equations graphically; proportional relationships
 - Sketch polynomials, including simple cubics and quartics
 - Sketch y = a/x and y = a/x² with their asymptotes
 - Asymptotes parallel to the axes, e.g. y = 2/(x + a) + b
 - Solve equations and inequalities using intersection points of graphs
 - Direct and inverse proportion (∝) and their graphs
+- Sketch cubics from factorised form, including repeated roots
+- Sketch quartics and negative leading coefficients
+- Find where graphs cross the axes
+- Sketch two graphs and find how many solutions an equation has
+- y ∝ x and y ∝ 1/x: find the constant of proportionality
 2.9 Transformations y = af(x), y = f(x) + a, y = f(x + a), y = f(ax)
 - y = f(x) + a: translation up or down
 - y = f(x + a): translation left or right
 - y = af(x): stretch parallel to the y-axis
 - y = f(ax): stretch parallel to the x-axis
 - Sketch the transformed graph and find new points and asymptotes
+- Combine transformations on a given point, e.g. find the new turning point
+- Transform asymptotes and intercepts
+- Identify the transformation from an equation or graph
+- Translations as a vector, e.g. (−2, 0)
 ##3 Coordinate geometry in the (x, y) plane
 3.1 Straight lines: y − y₁ = m(x − x₁) and ax + by + c = 0; parallel and perpendicular gradients; straight-line models
 - Gradient between two points
@@ -591,6 +681,11 @@ nav{max-width:400px}nav button{font-size:11px;min-height:50px}
 - Line through two given points
 - Parallel lines (equal gradients) and perpendicular lines (m₁m₂ = −1)
 - Straight-line models in context
+- Find the midpoint and the length of a line segment
+- Find where two lines intersect
+- Find the perpendicular bisector of a line segment
+- Area of a triangle formed by lines and axes
+- Interpret gradient and intercept in a model
 3.2 Circles: (x − a)² + (y − b)² = r², completing the square for centre and radius; angle in a semicircle, perpendicular to a chord, tangent ⟂ radius
 - Equation of a circle (x − a)² + (y − b)² = r²
 - Complete the square to find the centre and radius (x² + y² + 2fx + 2gy + c = 0)
@@ -598,6 +693,11 @@ nav{max-width:400px}nav button{font-size:11px;min-height:50px}
 - The perpendicular from the centre to a chord bisects the chord
 - Tangent is perpendicular to the radius: find the equation of a tangent
 - Circumcircle of a triangle with given vertices
+- Find the radius from the centre and a point on the circle
+- Find where a line meets a circle
+- Show a line is a tangent using the discriminant
+- Find the perpendicular bisector of a chord and use it to find the centre
+- Decide whether a point lies inside, on or outside a circle
 ##4 Sequences and series
 4.1 Binomial expansion of (a + bx)ⁿ for positive integer n; n! and ⁿCᵣ; link to binomial probabilities
 - Pascal’s triangle
@@ -605,55 +705,96 @@ nav{max-width:400px}nav button{font-size:11px;min-height:50px}
 - Expand (a + bx)ⁿ for positive integer n
 - Find a given term or coefficient in an expansion
 - Link to binomial probabilities
+- Expand (1 + x)ⁿ and (a + bx)ⁿ up to a given term
+- Find an unknown constant from a given coefficient
+- Use an expansion to approximate a value, e.g. (1.02)⁸
+- Products of expansions, e.g. (2 − x)(1 + 3x)⁶
 ##5 Trigonometry
 5.1 Sine, cosine and tangent for all arguments; sine and cosine rules; area = ½ab sin C
 - Sine, cosine and tangent for all angles (unit circle)
 - The sine rule, including the ambiguous case
 - The cosine rule
 - Area of a triangle = ½ab sin C
+- Exact values of sin, cos and tan for 30°, 45° and 60°
+- Choose the sine rule or cosine rule
+- Find a missing angle or side in a non-right-angled triangle
+- Problems with bearings
+- Two possible triangles: the ambiguous case of the sine rule
 5.3 Graphs of sin, cos and tan: symmetries and periodicity
 - Graphs of y = sin x, cos x and tan x
 - Symmetries and periodicity of the trig graphs
 - Transformed trig graphs, e.g. y = cos(x + 30°), y = tan 2x
+- Use symmetry of graphs to find other solutions, e.g. sin(180° − x)
+- Read values from trig graphs
+- Find the maximum, minimum and period of a transformed trig graph
 5.5 tan θ = sin θ / cos θ and sin²θ + cos²θ = 1
 - tan θ = sin θ / cos θ
 - sin²θ + cos²θ = 1
 - Use these identities to solve equations and prove other identities
+- Rewrite equations in terms of one trig function
+- Prove identities starting from one side
+- Find cos θ or tan θ given sin θ (using a triangle or the identity)
 5.7 Solve trig equations in a given interval, including quadratics and multiples of the angle
 - Solve sin x = k, cos x = k, tan x = k in a given interval
 - Equations with multiple angles, e.g. 3 + 5 cos 2x = 1
 - Equations with a shifted angle, e.g. sin(x + 70°) = 0.5
 - Quadratic trig equations, e.g. 6 cos²x + sin x − 5 = 0
+- Find the principal value on the calculator first
+- Use the CAST diagram or graph to find all solutions
+- Adjust the interval for multiple angles (e.g. 0 ≤ 2x ≤ 720°)
+- Equations where you divide by cos x to get tan x
+- Do not divide by sin x or cos x when it could be zero: factorise instead
 ##6 Exponentials and logarithms
 6.1 The functions aˣ and eˣ and their graphs
 - The graph of y = aˣ for a > 1 and 0 < a < 1
 - The function eˣ and its graph
 - Graphs such as y = e^(ax + b) + c
+- Sketch y = eˣ and y = e⁻ˣ with intercepts and asymptotes
+- Sketch y = Ae^(kx) + c and state the asymptote
 6.2 Gradient of e^kx is ke^kx; why exponential models suit many applications
 - Gradient of e^kx is ke^kx
 - Why rate of change ∝ value leads to an exponential model
+- Differentiate Ae^(kx)
+- Find the gradient of an exponential curve at a point
+- Rate of change in a model, e.g. dP/dt = kP
 6.3 logₐx as the inverse of aˣ; ln x as the inverse of eˣ
 - logₐx as the inverse of aˣ
 - ln x as the inverse of eˣ, and the graph of ln x
 - Solve e^(ax + b) = p and ln(ax + b) = q
+- Sketch y = ln x and y = ln(x + a)
+- Convert between log form and index form
+- Solve equations with e and ln, giving exact answers
 6.4 Laws of logarithms
 - logₐx + logₐy = logₐ(xy)
 - logₐx − logₐy = logₐ(x/y)
 - k logₐx = logₐ(xᵏ), including k = −1 and k = −½
 - logₐa = 1 and logₐ1 = 0
+- Combine several logs into a single log
+- Solve equations with logs on both sides
+- Simplify expressions like log₃ 81 without a calculator
 6.5 Solve equations of the form aˣ = b
 - Solve aˣ = b using logs
 - Equations like 2^(3x − 1) = 3
 - Change of base formula
+- Solve aˣ = b by taking logs of both sides
+- Solve equations like 3^(2x) − 4(3ˣ) + 3 = 0
+- Give answers exactly or to a given accuracy
 6.6 Log graphs to estimate parameters in y = axⁿ and y = kbˣ
 - y = axⁿ: plot log y against log x (gradient n, intercept log a)
 - y = kbˣ: plot log y against x (gradient log b, intercept log k)
 - Estimate the constants from a straight-line graph
+- Draw or use a line of best fit on log axes
+- Find the constants a, n, k or b from gradient and intercept
+- Interpret the constants in context
 6.7 Exponential growth and decay in modelling; limitations and refinements
 - Exponential growth and decay models, e.g. population, radioactive decay, compound interest
 - Find the constants in a model; initial value means t = 0
 - Behaviour for large t and whether predictions are sensible
 - Limitations and improvements to the model
+- Set up a model from given information, e.g. P = Ae^(kt)
+- Find when a model reaches a given value
+- Find the rate of change at a given time
+- Sketch the model and comment on its long-term behaviour
 ##7 Differentiation
 7.1 Derivative as gradient of the tangent and as a limit; rate of change; sketching gradient functions; second derivatives; first principles for small positive integer powers
 - Derivative as the gradient of the tangent; dy/dx as a rate of change
@@ -661,10 +802,16 @@ nav{max-width:400px}nav button{font-size:11px;min-height:50px}
 - Sketch the gradient function f′(x) from a graph of f(x)
 - Second derivatives, f″(x)
 - Differentiation from first principles for xⁿ (small positive n)
+- Gradient of a chord tends to the gradient of the tangent
+- Sketch y = f′(x) from y = f(x), and the other way round
+- Use f(x + h) − f(x) over h for x² and x³
 7.2 Differentiate xⁿ for rational n, with constant multiples, sums and differences
 - Differentiate xⁿ for rational n
 - Constant multiples, sums and differences
 - Rewrite expressions before differentiating, e.g. (2x + 5)(x − 1), √x, 1/(4x²)
+- Differentiate polynomials term by term
+- Differentiate fractions by splitting them, e.g. (x² + 3)/√x
+- Find f′(a) at a given value
 7.3 Gradients, tangents, normals, maxima, minima and stationary points; increasing and decreasing functions
 - Gradient at a point
 - Equations of tangents
@@ -672,39 +819,67 @@ nav{max-width:400px}nav button{font-size:11px;min-height:50px}
 - Stationary points: maxima and minima
 - Increasing and decreasing functions
 - Maximum and minimum problems in context
+- Find stationary points by solving dy/dx = 0
+- Decide the nature of a stationary point using the second derivative
+- Show a function is increasing or decreasing on an interval
+- Optimise volume or area in context (e.g. boxes, fences, cylinders)
 ##8 Integration
 8.1 The Fundamental Theorem of Calculus
 - Integration as the reverse of differentiation
 - The Fundamental Theorem of Calculus
 - + c for indefinite integrals
+- Find the area under a curve as the limit of rectangles (idea)
+- Link integration to the area under a curve
 8.2 Integrate xⁿ (n ≠ −1) with sums, differences and constant multiples
 - Integrate xⁿ (n ≠ −1), including sums, differences and constant multiples
 - Rewrite expressions before integrating
 - Find the equation of a curve from f′(x) and a point on it
+- Integrate expressions with fractional and negative powers
+- Expand or divide first, then integrate
+- Find the constant c using a given point
 8.3 Definite integrals; area under a curve
 - Evaluate definite integrals
 - Area under a curve
 - Areas below the x-axis and regions bounded by a curve and straight lines
+- Area between a curve and a line by subtracting areas
+- Split the area when the curve crosses the x-axis
+- Find limits from where curves and lines intersect
+- Find an unknown limit given the area
 ##10 Vectors
 10.1 Vectors in two dimensions
 - Vectors in 2-D: column vectors and i, j notation
+- Draw vectors as arrows; equal vectors and negative vectors
+- Write vectors as column vectors and in i, j form
 10.2 Magnitude and direction; component and magnitude–direction forms
 - Magnitude of a vector
 - Direction of a vector (angle)
 - Convert between component and magnitude–direction form
 - Unit vectors
+- Find |a| using Pythagoras
+- Find the angle a vector makes with i or j
+- Find a unit vector in the direction of a
 10.3 Adding vectors, multiplying by scalars and their geometric meaning
 - Add vectors: triangle and parallelogram laws
 - Multiply vectors by scalars
 - Parallel vectors
 - Geometric meaning of vector operations
+- Find resultant vectors
+- Show vectors are parallel (one is a multiple of the other)
+- Show three points are collinear
 10.4 Position vectors; distance between two points
 - Position vectors
 - AB = b − a
 - Distance between two points
+- Find a position vector from a point's coordinates
+- Find the vector between two points
+- Find the distance between two points from their position vectors
 10.5 Vectors in pure maths and in context, including forces
 - Vector geometry problems, e.g. the fourth corner of a parallelogram
 - Vectors in context, including forces
+- Find points that divide a line in a given ratio
+- Solve geometric problems by comparing coefficients
+- Resultant force and acceleration as vectors
+- Speed from a velocity vector
 #Statistics
 ##1 Statistical sampling
 1.1 Population and sample; informal inference; simple random and opportunity sampling; select or critique sampling techniques
@@ -713,6 +888,10 @@ nav{max-width:400px}nav button{font-size:11px;min-height:50px}
 - Simple random sampling
 - Systematic, stratified, quota and opportunity sampling
 - Select or critique a sampling method; different samples give different conclusions
+- Sampling frame and sampling units
+- Advantages and disadvantages of each sampling method
+- Choose a sampling method for a given situation
+- Large data set: describe the sampling used
 ##2 Data presentation and interpretation
 2.1 Single-variable diagrams; histogram area represents frequency
 - Histograms: area represents frequency (frequency density)
@@ -720,28 +899,47 @@ nav{max-width:400px}nav button{font-size:11px;min-height:50px}
 - Box and whisker plots, including outliers
 - Cumulative frequency diagrams
 - Link to probability distributions
+- Calculate frequency density = frequency ÷ class width
+- Estimate frequencies from a histogram
+- Compare two distributions using diagrams
+- Read medians and quartiles from cumulative frequency graphs
 2.2 Scatter diagrams and regression lines; informal correlation; correlation is not causation
 - Scatter diagrams and regression lines
 - Explanatory and response variables
 - Correlation: positive, negative, zero, strong and weak
 - Correlation does not imply causation
 - Distinct sections of the population on a scatter diagram
+- Describe the correlation shown on a scatter diagram
+- Use a regression line to predict values
+- Interpret the gradient and intercept of a regression line in context
+- Interpolation vs extrapolation
 2.3 Measures of central tendency and variation, including standard deviation from summary statistics
 - Mean, median and mode
 - Range, interquartile range and interpercentile ranges
 - Variance and standard deviation, including from summary statistics (Sxx)
 - Linear interpolation for percentiles from grouped data
 - Coding
+- Calculate the mean and standard deviation from a frequency table
+- Estimate mean and standard deviation from grouped data
+- Choose suitable measures of location and spread for skewed data
+- Compare data sets using a measure of location and of spread
 2.4 Outliers; select or critique presentation techniques; cleaning data
 - Identify outliers using a given rule, e.g. Q₁ − 1.5 × IQR, Q₃ + 1.5 × IQR
 - Select or critique data presentation techniques
 - Clean data: missing data, errors and outliers
+- Outliers using mean ± 2 or 3 standard deviations
+- Effect of removing an outlier on the mean and standard deviation
+- Large data set: knowledge of the variables and units
 ##3 Probability
 3.1 Mutually exclusive and independent events; link to discrete and continuous distributions
 - Mutually exclusive events
 - Independent events: P(A ∩ B) = P(A) P(B)
 - Venn diagrams and tree diagrams
 - Link to discrete and continuous distributions
+- Calculate probabilities from Venn diagrams
+- Complete tree diagrams with and without replacement
+- Show two events are independent
+- Use set notation: A ∪ B, A ∩ B, A′
 ##4 Statistical distributions
 4.1 Simple discrete distributions including the binomial; calculate binomial probabilities
 - Discrete probability distributions, including the discrete uniform distribution
@@ -749,6 +947,10 @@ nav{max-width:400px}nav button{font-size:11px;min-height:50px}
 - Individual binomial probabilities on a calculator
 - Cumulative binomial probabilities
 - Comment on whether a model is appropriate
+- Conditions for a binomial model (fixed n, independent, two outcomes, constant p)
+- Use P(X ≤ x), P(X ≥ x) and P(a ≤ X ≤ b)
+- Probability distribution tables and finding an unknown probability
+- Find n or p from given information
 ##5 Statistical hypothesis testing
 5.1 Language of hypothesis testing: H₀, H₁, significance level, test statistic, 1- and 2-tail tests, critical value and region, acceptance region, p-value
 - Null and alternative hypotheses
@@ -756,50 +958,86 @@ nav{max-width:400px}nav button{font-size:11px;min-height:50px}
 - One-tail and two-tail tests
 - Critical value, critical region and acceptance region
 - p-values
+- Write H₀ and H₁ with the parameter p
+- Decide between a one-tail and two-tail test from the wording
+- Actual significance level of a test
 5.2 Binomial hypothesis test for a proportion; interpret in context; significance level as P(wrongly rejecting H₀)
 - Binomial hypothesis test for a proportion
 - Find a critical region
 - Interpret the result in context
 - Significance level = probability of wrongly rejecting H₀
+- Find the critical region for a one-tail test
+- Find critical regions for a two-tail test (split the significance level)
+- Compare a probability with the significance level
+- Write a conclusion in context: 'there is (in)sufficient evidence…'
 #Mechanics
 ##6 Quantities and units in mechanics
 6.1 S.I. units for length, time and mass; derived quantities: velocity, acceleration, force, weight
 - S.I. base quantities: length, time and mass
 - Derived quantities: velocity, acceleration, force, weight
 - Convert units, e.g. km h⁻¹ into m s⁻¹
+- Model as a particle, light, inextensible, smooth, rough
+- Modelling assumptions and their effect
 ##7 Kinematics
 7.1 Language of kinematics: position, displacement, distance, velocity, speed, acceleration
 - Position, displacement and distance travelled
 - Velocity and speed (distance and speed are never negative)
 - Acceleration
+- Positive and negative directions
+- Average speed vs average velocity
 7.2 Displacement–time and velocity–time graphs: gradients and area under the graph
 - Displacement–time graphs: gradient is velocity
 - Velocity–time graphs: gradient is acceleration
 - Area under a velocity–time graph is displacement
+- Sketch velocity–time graphs from a description
+- Find total distance from a velocity–time graph
+- Find unknown times or speeds using areas
+- Acceleration–time graphs
 7.3 Derive and use the constant acceleration (suvat) formulae in a straight line
 - Derive the suvat formulae
 - Use suvat for motion in a straight line
+- Choose the right suvat equation (list s, u, v, a, t)
+- Problems with two stages or two objects
+- Vertical motion under gravity with suvat
+- Find when two objects meet
 7.4 Calculus in kinematics for motion in a straight line
 - v = dr/dt and a = dv/dt
 - r = ∫v dt and v = ∫a dt
+- Displacement as a polynomial in t
+- Find when the particle is at rest (v = 0)
+- Find maximum displacement or velocity
+- Use initial conditions to find the constant of integration
+- Total distance when the particle changes direction
 ##8 Forces and Newton’s laws
 8.1 The concept of force; Newton’s first law
 - What a force is: normal reaction, tension, thrust, resistance
 - Newton’s first law
 - Force diagrams
+- Draw force diagrams with all forces labelled
+- Resultant force and equilibrium
 8.2 Newton’s second law in a straight line (perpendicular forces or simple 2-D vectors)
 - F = ma in a straight line
 - Forces parallel or perpendicular to the motion
 - Forces given as 2-D vectors
+- Find acceleration from a resultant force
+- Find an unknown force from the motion
+- Use F = ma with vector forces: F = ma in i, j form
 8.3 Weight and motion under gravity; g and its value in S.I. units
 - Weight = mg
 - Motion under gravity in a straight line
 - g and its value (default 9.8 m s⁻²)
+- Mass and weight
+- Objects thrown up or dropped
 8.4 Newton’s third law; equilibrium of forces on a particle; smooth pulleys and connected particles
 - Newton’s third law
 - Equilibrium of a particle
 - Connected particles: smooth pulleys
 - Connected particles: lifts and particles in contact
+- Equal and opposite reaction forces
+- Tension in strings and pulleys
+- Find the force between connected particles
+- Motion after a string breaks
+- Lift problems: reaction from the floor
 @Year 2|A-level only
 #Pure
 ##1 Proof
@@ -808,36 +1046,68 @@ nav{max-width:400px}nav button{font-size:11px;min-height:50px}
 - √2 is irrational
 - There are infinitely many primes
 - Contradiction proofs in unfamiliar settings
+- Set up the assumption ("assume … is rational")
+- Reach a contradiction and conclude
+- Prove there is no greatest even number
+- Prove if n² is even then n is even
 ##2 Algebra and functions
 2.6 Simplify rational expressions; algebraic division by linear expressions
 - Simplify rational expressions by factorising and cancelling
 - Algebraic division of polynomials by linear expressions
+- Add, subtract, multiply and divide algebraic fractions
+- Divide polynomials and write as quotient + remainder/divisor
+- Improper fractions: divide before using partial fractions
 2.7 The modulus of a linear function
 - Graph of y = |ax + b|
 - Solve equations and inequalities with the modulus
+- Sketch y = |f(x)| and y = f(|x|)
+- Solve |ax + b| = |cx + d| and |ax + b| = cx + d
+- Check modulus solutions graphically
+- Modulus inequalities, e.g. |x − 2| < 3
+- Find the vertex of y = a|x − b| + c
 2.8 Composite functions; inverse functions and their graphs
 - Functions: domain, range, one-one and many-one mappings
 - Composite functions fg(x)
 - Inverse functions f⁻¹(x)
 - Graph of y = f⁻¹(x) as a reflection in y = x
+- Find the domain and range of a function
+- Find composite functions and their domains
+- Find an inverse function and its domain and range
+- Solve equations such as fg(x) = x or f(x) = f⁻¹(x)
+- Restrict a domain so a function has an inverse
 2.9 Combinations of transformations
 - y = f(−x) and y = −f(x)
 - Combinations of transformations, e.g. y = 2f(3x) or y = 3 + sin 2x
 - Transformations of any function in the course
+- Order of transformations matters
+- Sketch transformations of modulus and exponential graphs
+- Find new coordinates of a point after several transformations
 2.10 Partial fractions (up to squared linear denominators, three terms)
 - Partial fractions with distinct linear factors
 - Partial fractions with a repeated (squared) linear factor
 - Using partial fractions in integration and series expansions
+- Find constants by substituting values or comparing coefficients
+- Partial fractions with three terms
 2.11 Functions in modelling; limitations and refinements
 - Functions in modelling, e.g. trig for tides, exponentials for growth
 - Limitations and refinements of models
+- Fit a function to data or a description
+- Use a model to make a prediction
+- Criticise a model and suggest a refinement
 ##3 Coordinate geometry in the (x, y) plane
 3.3 Parametric equations; converting between Cartesian and parametric forms
 - Parametric equations of curves
 - Convert from parametric to Cartesian form
 - Domain of the parameter and which part of a curve it describes
+- Sketch a curve from parametric equations
+- Find points where a parametric curve meets the axes
+- Convert using trig identities (e.g. x = cos t, y = sin t)
+- Find where a parametric curve meets a line
 3.4 Parametric equations in modelling
 - Parametric equations in modelling, e.g. motion
+- Motion of an object given by x(t) and y(t)
+- Find a time or position from parametric equations
+- Interpret the parameter in context
 ##4 Sequences and series
 4.1 Binomial expansion for any rational n; approximations; valid for |bx/a| < 1
 - Expand (1 + x)ⁿ for any rational n
@@ -845,66 +1115,114 @@ nav{max-width:400px}nav button{font-size:11px;min-height:50px}
 - Range of validity |bx/a| < 1
 - Use the expansion for approximations
 - Expand rational functions using partial fractions
+- Expand (1 + x)⁻¹, (1 + x)^½ and similar up to x³
+- State the range of validity
+- Choose a value of x to approximate a surd or root
+- Combine two expansions
 4.2 Sequences from an nth-term formula or xₙ₊₁ = f(xₙ); increasing, decreasing and periodic sequences
 - Sequences from an nth-term formula
 - Sequences from a recurrence relation xₙ₊₁ = f(xₙ)
 - Increasing, decreasing and periodic sequences
+- Find terms from a recurrence relation
+- Find an unknown constant in a recurrence relation
+- Describe the behaviour of a sequence
 4.3 Sigma notation
 - Sigma notation for sums of series
+- Evaluate a sum written in sigma notation
+- Write a series using sigma notation
+- Sums that start at r ≠ 1 (subtract two sums)
 4.4 Arithmetic sequences and series: nth term and sum to n terms
 - nth term of an arithmetic sequence
 - Sum to n terms of an arithmetic series
 - Proof of the arithmetic sum formula
 - Sum of the first n natural numbers
+- Find a or d from given terms
+- Find the number of terms in a series
+- Problems with two arithmetic sequences
 4.5 Geometric sequences and series; sum to infinity when |r| < 1
 - nth term of a geometric sequence
 - Sum of a finite geometric series (and its proof)
 - Sum to infinity when |r| < 1
 - Use logs to find n
+- Find a and r from given terms
+- Show a sequence is geometric (constant ratio)
+- Find the least n so a sum exceeds a value (using logs)
+- Convergent and divergent series
 4.6 Sequences and series in modelling
 - Sequences and series in modelling, e.g. savings schemes
+- Savings and loans with geometric series
+- Growth and decay by a fixed percentage each year
+- Arithmetic models, e.g. salary rising by a fixed amount
 ##5 Trigonometry
 5.1 Radian measure; arc length and sector area
 - Radian measure
 - Arc length s = rθ
 - Sector area A = ½r²θ
+- Convert between degrees and radians
+- Area of a segment = sector − triangle
+- Perimeter of shapes made from arcs and sectors
+- Solve problems where the angle θ is unknown
 5.2 Small angle approximations for sin, cos and tan
 - Small angle approximations: sin θ ≈ θ, cos θ ≈ 1 − θ²/2, tan θ ≈ θ
 - Use them to approximate expressions
+- Approximate an expression when θ is small
+- Valid only for θ in radians
 5.3 Exact values of sin, cos and tan for 0, π/6, π/4, π/3, π/2, π and multiples
 - Exact values of sin, cos and tan for 0, π/6, π/4, π/3, π/2, π
 - Exact values for multiples of these angles
+- Exact values from the unit circle or special triangles
+- Use exact values to simplify expressions and solve equations
 5.4 sec, cosec, cot and arcsin, arccos, arctan: graphs, domains and ranges
 - sec, cosec and cot: definitions and graphs
 - arcsin, arccos and arctan: definitions and graphs
 - Domains and ranges of the inverse trig functions
+- sec θ = 1/cos θ, cosec θ = 1/sin θ, cot θ = 1/tan θ
+- Sketch sec, cosec and cot graphs with asymptotes
+- Solve equations with sec, cosec and cot
+- Evaluate expressions like sin(arccos x)
 5.5 sec²θ = 1 + tan²θ and cosec²θ = 1 + cot²θ
 - sec²θ = 1 + tan²θ
 - cosec²θ = 1 + cot²θ
 - Use them to solve equations and prove identities
+- Derive the identities from sin²θ + cos²θ = 1
+- Quadratic equations in sec, tan, cosec or cot
 5.6 Double angle and compound angle formulae; a cos θ + b sin θ as R cos(θ ± α) or R sin(θ ± α)
 - Compound angle formulae: sin(A ± B), cos(A ± B), tan(A ± B)
 - Geometric proofs of the compound angle formulae
 - Double angle formulae (including half angles)
 - a cos θ + b sin θ as R cos(θ ± α) or R sin(θ ± α)
 - Solve a cos θ + b sin θ = c
+- Exact values using compound angles, e.g. sin 75°
+- Find maximum and minimum values using R cos(θ − α)
+- Solve equations with double angles
 5.8 Proofs involving trig functions and identities
 - Prove trig identities
+- Choose which side to start from
+- Use identities to rewrite in terms of sin and cos
+- Prove identities with double angle or compound angle formulae
 5.9 Trig in context: vectors, kinematics and forces
 - Trig in context: waves, wheels, hours of sunlight
 - Trig with vectors, kinematics and forces
+- Model periodic behaviour with a sin or cos function
+- Find the period and amplitude from a model
 ##7 Differentiation
 7.1 Derivatives of sin x and cos x from first principles; second derivative, convex and concave curves, points of inflection
 - Differentiate sin x and cos x from first principles
 - Second derivative: f″(x) > 0 minimum, f″(x) < 0 maximum
 - Convex and concave sections of curves
 - Points of inflection (f″(x) changes sign)
+- Use small angle approximations in first principles proofs
+- Find where a curve is convex or concave
 7.2 Differentiate e^kx, a^kx, sin kx, cos kx, tan kx and ln x
 - Differentiate e^kx and a^kx
 - Differentiate sin kx, cos kx and tan kx
 - Differentiate ln x
+- Derivative of aˣ = aˣ ln a
+- Derivative of ln(kx) is 1/x
 7.3 Points of inflection
 - Find points of inflection
+- Use f″(x) = 0 and check the sign changes
+- Stationary and non-stationary points of inflection
 7.4 Product, quotient and chain rules; connected rates of change; inverse functions
 - The chain rule
 - The product rule
@@ -912,13 +1230,21 @@ nav{max-width:400px}nav button{font-size:11px;min-height:50px}
 - Connected rates of change, e.g. dV/dt = dV/dr × dr/dt
 - Inverse functions: dy/dx = 1 / (dx/dy)
 - Differentiate cosec x, cot x and sec x
+- Combine the chain rule with the product or quotient rule
+- Differentiate exponential, log and trig functions with the chain rule
+- Find dx/dy and turn it upside down
+- Stationary points of more complicated functions
 7.5 Implicit and parametric differentiation (first derivative)
 - Implicit differentiation
 - Parametric differentiation
 - Tangents and normals to curves given implicitly or parametrically
+- Find stationary points on an implicit curve
+- Find dy/dx in terms of t, then find the gradient at a point
 7.6 Construct simple differential equations, in pure maths and in context
 - Set up differential equations from given information
 - Differential equations in context, e.g. population, price and demand
+- 'Rate of change is proportional to…' → dy/dt = ky
+- Rates of change of volume or area
 ##8 Integration
 8.2 Integrate e^kx, 1/x, sin kx and cos kx
 - Integrate e^kx
@@ -926,53 +1252,92 @@ nav{max-width:400px}nav button{font-size:11px;min-height:50px}
 - Integrate sin kx and cos kx
 - Integrate sec²kx and other standard results
 - Use trig identities to integrate, e.g. sin²x, tan²x
+- Integrate e^(ax + b), 1/(ax + b), sin(ax + b) and cos(ax + b)
+- Reverse the chain rule
+- Integrate cosec² x, sec x tan x and cosec x cot x
 8.3 Area between two curves
 - Area between two curves
 - Areas with curves defined parametrically
+- Find intersection points to get the limits
+- Area between a curve and a line
+- Area between two curves that cross
 8.4 Integration as the limit of a sum
 - Integration as the limit of a sum
+- Area as a sum of thin rectangles
+- Write a limit of a sum as a definite integral
 8.5 Integration by substitution and by parts
 - Recognise ∫ f′(x)/f(x) dx = ln|f(x)| + c
 - Integration by substitution
 - Integration by parts (including more than once)
 - ∫ ln x dx
+- Choose a substitution and change the limits
+- Choose u and dv/dx for integration by parts
+- Integrals like ∫ x eˣ dx and ∫ x² sin x dx
+- Use trig identities before integrating
 8.6 Integration using partial fractions
 - Integrate using partial fractions
+- Split into partial fractions, then integrate each term
+- Combine logs into a single log in the final answer
+- Definite integrals giving answers like ln(a/b)
 8.7 First-order separable differential equations; particular solutions
 - Separate the variables in first-order differential equations
 - General solutions
 - Particular solutions from given conditions
 - Sketch families of solution curves
+- Integrate both sides after separating
+- Write y in terms of x (y = Ae^(kx), etc.)
+- Differential equations involving trig and partial fractions
 8.8 Interpret differential equation solutions in context; limitations
 - Interpret solutions of differential equations in context
 - Limitations and validity for large values
+- Find the value of a constant in a model from data
+- Use a model to predict long-term behaviour
 ##9 Numerical methods
 9.1 Locate roots by change of sign; how sign-change methods fail
 - Locate roots by a change of sign
 - How sign-change methods can fail
+- Show a root lies in an interval (state the sign change and continuity)
+- Choose a narrower interval to show accuracy
+- Failure: asymptote or repeated root
 9.2 Iteration; cobweb and staircase diagrams
 - Iteration xₙ₊₁ = g(xₙ)
 - Cobweb and staircase diagrams
 - Convergence of an iteration
+- Rearrange f(x) = 0 into x = g(x)
+- Iterate to find a root to a given accuracy
+- Decide if an iteration converges or diverges
 9.3 Newton–Raphson and xₙ₊₁ = g(xₙ); how these methods fail
 - The Newton–Raphson method
 - How Newton–Raphson can fail
+- Use xₙ₊₁ = xₙ − f(xₙ)/f′(xₙ)
+- Fails when f′(xₙ) is zero or near a stationary point
+- Interpret Newton–Raphson graphically (tangent meets the x-axis)
 9.4 Trapezium rule; bounds on the area
 - The trapezium rule
 - Over-estimate or under-estimate?
 - Bounds on the area
+- Use the trapezium rule with a given number of strips
+- Improve accuracy with more strips
+- Use concavity to decide over- or under-estimate
 9.5 Numerical methods in context
 - Use numerical methods to solve problems in context
+- Solve an equation from a model numerically
+- Interpret a numerical answer in context
 ##10 Vectors
 10.1 Vectors in three dimensions
 - Vectors in 3-D, including i, j, k notation
 - Magnitude and distance in 3-D
+- Find the vector between two points in 3-D
+- Find the angle a vector makes with an axis
+- Solve geometric problems in 3-D
 #Statistics
 ##{y2s2}2 Data presentation and interpretation
 {y2s22}2.2 Change of variable: use logs to turn y = axⁿ or y = kbˣ into a straight line and estimate the constants; interpolation and the dangers of extrapolation
 - Change of variable: y = axⁿ to a straight line using logs
 - Change of variable: y = kbˣ to a straight line using logs
 - Interpolation and the dangers of extrapolation
+- Find a and n (or k and b) from the equation of a regression line of log values
+- Interpret a regression line in context
 ##3 Probability
 3.2 Conditional probability: tree and Venn diagrams, two-way tables, P(A|B) = P(A∩B)/P(B)
 - Conditional probability with tree diagrams
@@ -980,9 +1345,14 @@ nav{max-width:400px}nav button{font-size:11px;min-height:50px}
 - Two-way tables
 - P(A|B) = P(A ∩ B) / P(B)
 - P(A′), P(A ∪ B) and P(A ∩ B) = P(A) P(B|A)
+- Use P(B|A) on tree diagrams
+- Find missing probabilities in a Venn diagram
+- Test for independence using conditional probability
 3.3 Modelling with probability; critique assumptions
 - Modelling with probability
 - Critique assumptions, e.g. a fair coin or die
+- Model probabilities from data
+- Explain why a model may not be suitable
 ##4 Statistical distributions
 4.2 The Normal distribution as a model; links to histograms, mean, s.d., points of inflection and the binomial
 - The Normal distribution N(µ, σ²): shape and symmetry
@@ -991,91 +1361,200 @@ nav{max-width:400px}nav button{font-size:11px;min-height:50px}
 - Points of inflection at µ ± σ
 - Link to histograms, mean and standard deviation
 - The Normal approximation to the binomial
+- Standardising with Z = (X − µ)/σ
+- Inverse Normal: find x given a probability
+- Find µ and σ using two given probabilities
+- Conditional probabilities with the Normal distribution
+- Continuity correction for the Normal approximation
 4.3 Select an appropriate distribution; when binomial or Normal may not fit
 - Choose a suitable distribution with reasons
 - When a binomial or Normal model is not suitable
+- Use the shape of a histogram to decide on a Normal model
+- Normal approximation conditions: n large, p close to 0.5
 ##5 Statistical hypothesis testing
 5.1 Correlation coefficients; test using a given p-value or critical value
 - Product moment correlation coefficient (r) on a calculator
 - Hypothesis test for correlation (hypotheses in terms of ρ)
 - Use a given p-value or critical value
+- Interpret the value of r
+- Write hypotheses for one- and two-tailed tests on ρ
+- Conclusion in context about the population correlation
 5.3 Hypothesis test for the mean of a Normal distribution with known variance
 - The sample mean: X̄ ~ N(µ, σ²/n)
 - Hypothesis test for the mean of a Normal distribution
+- Find the critical region for the sample mean
+- Use a p-value for a Normal test
+- Conclusions in context
 #Mechanics
 ##6 Quantities and units in mechanics
 6.1 Moments as a derived quantity
 - Moments as a derived quantity (N m)
+- Moment = force × perpendicular distance
+- Clockwise and anticlockwise moments
 ##7 Kinematics
 7.3 Constant acceleration in 2 dimensions using vectors
 - suvat in 2-D using vectors
+- r = ut + ½at² and v = u + at with vectors
+- Find when a particle is due north or east of a point
+- Find when two particles meet or collide
+- Speed and direction of motion at a time
 7.4 Calculus in kinematics in 2 dimensions using vectors
 - Differentiate and integrate vectors with respect to time
 - Calculus in kinematics in 2-D
+- Velocity and acceleration from a position vector
+- Position from velocity using initial conditions
+- Find when a particle is moving in a given direction
 7.5 Motion under gravity in a vertical plane; projectiles
 - Projectile motion: horizontal and vertical components
 - Time of flight, range and greatest height
 - Equation of the path of a projectile
+- Find speed and direction at a given time
+- Projectiles from a height
+- Find the launch speed or angle from the range
+- Find times when the projectile is at a given height
 ##8 Forces and Newton’s laws
 8.2 Newton’s second law where forces need resolving (2-D)
 - Resolve forces, e.g. a particle on an inclined plane
 - F = ma with resolved forces
+- Motion up and down a rough slope
+- Find the acceleration down a slope
+- Find a pushing or pulling force at an angle
 8.4 Resolving forces in 2-D; equilibrium of a particle under coplanar forces
 - Resolve forces in 2-D
 - Equilibrium of a particle under coplanar forces
 - Connected particles on inclined planes
+- Resolve parallel and perpendicular to a slope
+- Particle on a slope held by a force
+- Use a triangle of forces or resolving to find unknown forces
 8.5 Addition of forces; resultants; dynamics in a plane
 - Resultant forces
 - Dynamics in a plane
+- Find the resultant of several forces using components
+- Find the size and direction of the resultant
+- Find the acceleration produced by a resultant force
 8.6 Friction: F ≤ μR, coefficient of friction, rough surfaces, limiting friction and statics
 - Friction: F ≤ µR in equilibrium
 - F = µR when moving (limiting friction)
 - Motion on rough surfaces and rough inclined planes
+- Friction acts against the direction of motion (or likely motion)
+- Particle on the point of slipping (limiting equilibrium)
+- Connected particles with friction
+- Find μ from the motion
 ##9 Moments
 9.1 Moments in simple static contexts
 - Moments about a point
 - Equilibrium of rigid bodies
 - Ladder and beam problems with non-parallel forces
+- Uniform rods: weight acts at the centre
+- Rod on the point of tilting (reaction at one support is zero)
+- Ladder against a smooth wall and rough ground
+- Take moments about a point to remove unknown forces
+- Resolve vertically and horizontally as well as taking moments
 </script>
 
 <script type="text/plain" id="d-p">
 #Module 1|Development of practical skills
 ##1.1.1 Planning
 (a) Experimental design, including solving problems in a practical context
+- Choose apparatus and a method to answer the question
+- Decide the range and interval of the independent variable
+- Plan repeat readings and how to average them
+- Write a step-by-step method someone else could follow
+- Identify hazards and how to reduce the risks
 (b) Identifying variables that must be controlled
+- Independent, dependent and control variables
+- Say how each control variable is kept constant
+- Explain why an uncontrolled variable makes results less valid
 (c) Evaluating whether a method meets the expected outcomes
+- Judge whether the method actually measures what it should
+- Check the range and resolution of measurements are good enough
+- Suggest a better method if it is not suitable
 ##1.1.2 Implementing
 (a) Using a wide range of practical apparatus and techniques correctly
+- Set up and use apparatus as instructed
+- Take readings at eye level to avoid parallax
+- Repeat readings and spot when one needs repeating
 (b) Appropriate units for measurements
+- Choose sensible units for each measurement
+- Convert units before calculating (e.g. mm to m, g to kg)
 (c) Presenting observations and data in an appropriate format
+- Results tables: headings with quantity / unit
+- Same number of decimal places in each column
+- Choose the right type of graph or chart
 ##1.1.3 Analysis
 (a) Processing, analysing and interpreting qualitative and quantitative results
+- Describe patterns and trends in the data
+- Calculate means, ignoring anomalous values
+- Draw a conclusion and back it up with the data
 (b) Mathematical skills for analysing quantitative data
+- Rearrange equations to make a straight-line graph (y = mx + c)
+- Use logs to linearise power and exponential relationships
+- Calculate a quantity from a gradient or intercept
 (c) Appropriate use of significant figures
+- Give answers to the number of significant figures in the data
+- Do not round in the middle of a calculation
 (d) Plotting and interpreting graphs: scales, quantities, units, gradients and intercepts
 - Choosing scales and labelling axes with quantities and units
 - Measuring gradients
 - Finding intercepts
+- Use at least half the grid for the plotted points
+- Draw a large gradient triangle
 ##1.1.4 Evaluation
 (a) Evaluating results and drawing conclusions
+- Compare results with a prediction or accepted value
+- Say whether the data supports the hypothesis
+- Explain how confident you are in the conclusion
 (b) Identifying anomalies in measurements
+- Spot an anomaly in a table or graph
+- Decide whether to ignore or repeat an anomalous result
+- Suggest a cause of the anomaly
 (c) Limitations in experimental procedures
+- Identify the biggest source of uncertainty
+- Explain how a limitation affects the result (too big or too small)
+- Distinguish limitations of method from limitations of apparatus
 (d) Precision and accuracy; margins of error, percentage errors and uncertainties
 - Precision and accuracy
 - Margins of error and percentage errors
 - Uncertainties in apparatus
+- Percentage uncertainty = absolute uncertainty ÷ value × 100
+- Uncertainty of a reading is half the smallest division
+- Uncertainty from repeats is half the range
 (e) Refining experimental design by suggesting improvements
+- Suggest specific improvements (not just "be more careful")
+- Use a more precise instrument or a data-logger
+- Take more readings over a wider range
+- Explain how each improvement reduces uncertainty
 ##1.2.1 Practical skills (endorsement)
 (a) Apply investigative approaches and methods to practical work
+- Carry out an investigation from a hypothesis
+- Change one variable at a time
 (b) Safely and correctly use practical equipment and materials
+- Risk assessment for the practical
+- Use equipment safely (hot, electrical, radioactive, lasers)
 (c) Follow written instructions
+- Follow a written method step by step
+- Record any changes you made to the method
 (d) Make and record observations and measurements
+- Record readings to the resolution of the instrument
+- Record units with every measurement
 (e) Keep appropriate records of experimental activities
+- Keep a lab book with dates, methods and raw data
+- Note problems and changes as they happen
 (f) Present information and data in a scientific way
+- Tables and graphs set out scientifically
+- Use correct units, symbols and significant figures
 (g) Use software and tools to process data, research and report findings
+- Use a spreadsheet to process data and draw graphs
+- Use software to fit a line and find the gradient
 (h) Use online and offline research skills
+- Find information in textbooks and reliable websites
+- Judge whether a source is reliable
 (i) Correctly cite sources of information
+- Reference sources in a consistent style
+- Say which information came from which source
 (j) Use a wide range of experimental instruments, equipment and techniques
+- Choose the right instrument for each measurement
+- Use instruments across all the PAG practicals
 ##1.2.2 Use of apparatus and techniques
 (a) Analogue apparatus for length, temperature, pressure, force, angles and volume; interpolating scales
 - Length/distance, temperature, pressure, force, angles and volume
@@ -1088,39 +1567,86 @@ nav{max-width:400px}nav button{font-size:11px;min-height:50px}
 - Fiducial marker
 - Set square and plumb line
 (d) Stopwatch or light gates for timing
+- Stopwatch: reaction time and human error
+- Light gates: time how long a card takes to pass through
+- Light gates with a data-logger to find speed and acceleration
 (e) Calipers and micrometers (digital or vernier)
+- Read a vernier caliper scale
+- Read a micrometer screw gauge (including zero error)
+- Measure the diameter of a wire in several places
 (f) Building circuits from diagrams, including polarity-sensitive components
+- Read a circuit diagram and build the circuit
+- Connect ammeters in series and voltmeters in parallel
+- Connect diodes, LEDs and electrolytic capacitors the right way round
 (g) Designing, constructing and checking circuits
+- Design a circuit to take the measurements you need
+- Check the circuit before switching on
+- Find faults in a circuit that does not work
 (h) Signal generator and oscilloscope: volts/division and time-base
+- Set up a signal generator to give a chosen frequency
+- Read amplitude using the volts/division setting
+- Find the period using the time-base and work out frequency
 (i) Generating and measuring waves: microphone and loudspeaker, ripple tank, vibration transducer or microwaves
 - Microphone and loudspeaker
 - Ripple tank
 - Vibration transducer
 - Microwave or radio wave source
 (j) Laser or light source to investigate interference and diffraction
+- Use a laser safely
+- Set up a double slit or diffraction grating with a screen
+- Measure fringe spacing and slit-to-screen distance
 (k) ICT: modelling, data-loggers with sensors, data-processing software
 - Computer modelling
 - Data-loggers with sensors
 - Software to process data
 (l) Ionising radiation, including detectors
+- Handle radioactive sources safely (tongs, distance, time)
+- Measure background count and subtract it
+- Use a Geiger–Müller tube and counter
 #Module 2|Foundations of physics
 ##2.1.1 Physical quantities
 (a) Physical quantities have a numerical value and a unit
+- Every quantity needs a value and a unit
+- Write quantities using standard form
 (b) Making estimates of physical quantities
+- Estimate sizes, masses and times in everyday life
+- Estimate a quantity with an order-of-magnitude calculation
+- Check if an answer is sensible
 ##2.1.2 S.I. units
 (a) S.I. base quantities and units: kg, m, s, A, K, mol
 - Mass (kg) and length (m)
 - Time (s) and current (A)
 - Temperature (K) and amount of substance (mol)
 (b) Derived units of S.I. base units
+- Write a derived unit in base units (e.g. N = kg m s⁻²)
+- Derive base units for J, W, C, V and Ω
 (c) Units listed in the specification
+- Learn the units for every quantity in the course
+- Know the special named units (N, J, W, Pa, C, V, Ω, Hz, T, Wb, F, Bq)
 (d) Checking homogeneity of equations using S.I. base units
+- Check both sides of an equation have the same base units
+- Use homogeneity to find the unit of a constant
+- Know a homogeneous equation can still be wrong
 (e) Prefixes from pico (p) to tera (T)
+- Prefixes p, n, μ, m, c, d
+- Prefixes k, M, G, T
+- Convert between prefixes, including squared and cubed units
 (f) Conventions for labelling graph axes and table columns
+- Label axes and columns as quantity / unit
+- Logarithm axes: lg(quantity / unit)
 ##2.2.1 Measurements and uncertainties
 (a) Systematic errors (including zero errors) and random errors
+- Systematic error: every reading shifted by the same amount
+- Zero error and how to correct for it
+- Random error: readings scatter around the true value
+- Reduce random error by repeating and averaging
 (b) Precision and accuracy
+- Precision: how close repeat readings are to each other
+- Accuracy: how close a result is to the true value
 (c) Absolute and percentage uncertainties when combining data
+- Adding or subtracting: add absolute uncertainties
+- Multiplying or dividing: add percentage uncertainties
+- Raising to a power: multiply percentage uncertainty by the power
 (d) Error bars, line of best fit, worst line, percentage difference
 - Error bars
 - Line of best fit and worst line
@@ -1128,9 +1654,20 @@ nav{max-width:400px}nav button{font-size:11px;min-height:50px}
 - Percentage difference
 ##2.3.1 Scalars and vectors
 (a) Scalar and vector quantities
+- Scalars have size only (e.g. mass, speed, energy)
+- Vectors have size and direction (e.g. force, velocity, displacement)
+- Sort quantities into scalars and vectors
 (b) Vector addition and subtraction
+- Add vectors tip to tail
+- Subtract a vector by adding its negative
+- Add perpendicular vectors with Pythagoras and tan
 (c) Vector triangle for the resultant of two coplanar vectors
+- Draw a scale diagram for two vectors at an angle
+- Measure the resultant's size and direction
 (d) Resolving vectors: Fx = F cos θ, Fy = F sin θ
+- Split a vector into horizontal and vertical components
+- Choose sin or cos for each component
+- Add components to find a resultant
 #Module 3|Forces and motion
 ##3.1.1 Kinematics
 (a) Displacement, instantaneous speed, average speed, velocity and acceleration
@@ -1143,7 +1680,13 @@ nav{max-width:400px}nav button{font-size:11px;min-height:50px}
 - Graphs of speed and velocity
 - Graphs of acceleration
 (c) Displacement–time graphs: velocity is the gradient
+- Gradient of a displacement–time graph gives velocity
+- Gradient of a tangent gives instantaneous velocity
+- Curved line means changing velocity
 (d) Velocity–time graphs: acceleration is the gradient, displacement is the area
+- Gradient of a velocity–time graph gives acceleration
+- Area under a velocity–time graph gives displacement
+- Areas below the axis mean moving backwards
 ##3.1.2 Linear motion
 (a) Equations of motion for constant acceleration (suvat); PAG1 motion and collisions
 - The suvat equations and when to use them
@@ -1159,113 +1702,268 @@ nav{max-width:400px}nav button{font-size:11px;min-height:50px}
 - Stopping distance
 ##3.1.3 Projectile motion
 (a) Independence of vertical and horizontal motion
+- Horizontal velocity stays constant (no air resistance)
+- Vertical motion has acceleration g downwards
+- Time of flight links the two directions
 (b) Two-dimensional projectile motion
+- Resolve the launch velocity into components
+- Find time of flight, maximum height and range
+- Projectiles launched horizontally from a height
+- Projectiles launched at an angle from the ground
 ##3.2.1 Dynamics
 (a) Net force = mass × acceleration; F = ma
+- Resultant force = mass × acceleration
+- Use F = ma with more than one force acting
+- Acceleration is in the direction of the resultant force
 (b) The newton as the unit of force
+- 1 N gives a 1 kg mass an acceleration of 1 m s⁻²
+- Write the newton in base units (kg m s⁻²)
 (c) Weight; W = mg
+- Weight is a force: W = mg
+- Mass vs weight
+- g = 9.81 N kg⁻¹ near the Earth's surface
 (d) Tension, normal contact force, upthrust and friction
 - Tension
 - Normal contact force
 - Upthrust
 - Friction
 (e) Free-body diagrams
+- Draw all the forces acting on one object
+- Label forces with arrows to scale
+- Use the diagram to find the resultant force
 (f) One- and two-dimensional motion under constant force
+- Motion in a straight line under a constant force
+- Objects on slopes: resolve weight along and perpendicular
+- Connected objects and lifts
 ##3.2.2 Motion with non-uniform acceleration
 (a) Drag as friction in a fluid
+- Drag is a resistive force from a fluid
+- Drag acts opposite to the direction of motion
 (b) Factors affecting drag in air
+- Drag increases with speed
+- Drag depends on shape and cross-sectional area
 (c) Falling in a uniform field with drag
+- Resultant force falls as drag rises
+- Acceleration falls from g to zero
+- Sketch velocity–time and acceleration–time graphs
+- Effect of opening a parachute
 (d) Terminal velocity; determining it in fluids
 - Terminal velocity
 - Determining terminal velocity in fluids
 ##3.2.3 Equilibrium
 (a) Moment of a force; moment = Fx
+- Moment = force × perpendicular distance from the pivot
+- Unit of moment: N m
+- Clockwise and anticlockwise moments
 (b) Couple; torque of a couple = Fd
+- A couple is two equal, opposite, parallel forces
+- Torque = one force × perpendicular distance between them
+- A couple turns but does not accelerate the object along
 (c) The principle of moments
+- For equilibrium, clockwise moments = anticlockwise moments
+- Solve problems with beams, see-saws and supports
 (d) Centre of mass and centre of gravity; finding centre of gravity experimentally
 - Centre of mass
 - Centre of gravity
 - Finding the centre of gravity experimentally
 (e) Equilibrium under forces and torques
+- No resultant force and no resultant moment
+- Resolve forces in two directions to solve problems
 (f) Three coplanar forces in equilibrium; triangle of forces
 - Three coplanar forces in equilibrium
 - Triangle of forces
 ##3.2.4 Density and pressure
 (a) Density ρ = m/V
+- Density = mass ÷ volume
+- Units: kg m⁻³ and g cm⁻³
+- Measure density of regular and irregular objects
 (b) Pressure p = F/A; p = hρg for fluids
 - Pressure p = F/A
 - p = hρg for fluids
 (c) Upthrust; Archimedes’ principle
+- Upthrust equals the weight of fluid displaced
+- Why objects float or sink
+- Derive upthrust from pressure difference
 ##3.3.1 Work and conservation of energy
 (a) Work done by a force; the joule
+- Work done = force × distance moved in the direction of the force
+- 1 J = work done when 1 N moves 1 m
 (b) W = Fx cos θ
+- Use the component of force in the direction of motion
+- No work is done when force is perpendicular to motion
 (c) Principle of conservation of energy
+- Energy cannot be created or destroyed
+- Total energy of a closed system stays constant
 (d) Energy in different forms; transfer and conservation
+- Name stores: kinetic, gravitational, elastic, thermal, chemical, nuclear
+- Describe energy transfers in examples
 (e) Energy transferred equals work done
+- Work done equals energy transferred
+- Solve problems where friction does work
 ##3.3.2 Kinetic and potential energies
 (a) Kinetic energy Ek = ½mv²
+- Ek = ½mv²
+- Derive Ek from work done and suvat
+- Kinetic energy depends on speed squared
 (b) Gravitational potential energy Ep = mgh
+- Ep = mgh for changes in height near the Earth
+- Derive Ep from work done against weight
 (c) Exchange between Ep and Ek
+- Falling objects: Ep lost = Ek gained
+- Find speed using mgh = ½mv² (mass cancels)
+- Include energy lost to drag or friction
 ##3.3.3 Power
 (a) Power; the watt; P = W/t
+- Power = rate of doing work or transferring energy
+- 1 W = 1 J s⁻¹
+- Use P = W/t and P = E/t
 (b) P = Fv
+- Derive P = Fv
+- Power of a vehicle at constant speed
 (c) Efficiency of a mechanical system
+- Efficiency = useful output ÷ total input × 100%
+- Use efficiency with energy and power
 ##3.4.1 Springs
 (a) Tensile and compressive deformation; extension and compression
+- Tensile forces stretch, compressive forces squash
+- Extension and compression
 (b) Hooke’s law
+- Extension is proportional to force up to the limit of proportionality
+- Limit of proportionality vs elastic limit
 (c) Force constant k; F = kx
+- F = kx and units of k (N m⁻¹)
+- Springs in series and in parallel
 (d) Force–extension graphs for springs and wires; PAG investigation
 - Force–extension graphs for springs
 - Force–extension graphs for wires
 - PAG investigation: springs, rubber bands, polythene strips
 ##3.4.2 Mechanical properties of matter
 (a) Force–extension graph: work done is the area under it
+- Work done = area under a force–extension graph
+- Area under a curved graph by counting squares
 (b) Elastic potential energy E = ½Fx = ½kx²
+- E = ½Fx and E = ½kx²
+- Energy stored in a spring or stretched wire
+- Energy changes when a spring is released
 (c) Stress, strain and ultimate tensile strength
+- Stress = force ÷ cross-sectional area (Pa)
+- Strain = extension ÷ original length (no unit)
+- Ultimate tensile strength: maximum stress before breaking
 (d) Young modulus E = stress/strain; determining it for a metal
 - Young modulus = tensile stress / tensile strain
 - Determining the Young modulus for a metal
 (e) Stress–strain graphs for ductile, brittle and polymeric materials
+- Ductile materials (e.g. copper): large plastic region
+- Brittle materials (e.g. glass): break with no plastic region
+- Polymers (e.g. rubber, polythene): curves and hysteresis
+- Yield point and breaking stress on the graph
 (f) Elastic and plastic deformation
+- Elastic: returns to its original shape when the load is removed
+- Plastic: permanently deformed
+- Loading and unloading curves
 ##3.5.1 Newton’s laws of motion
 (a) Newton’s three laws of motion
+- First law: constant velocity unless a resultant force acts
+- Second law: F = ma and F = Δp/Δt
+- Third law: equal and opposite forces on different objects
+- Third-law pairs are the same type of force
 (b) Linear momentum p = mv; vector nature
+- p = mv and unit kg m s⁻¹
+- Momentum is a vector: direction matters
 (c) Net force = rate of change of momentum
+- F = Δp/Δt
+- F = ma is a special case for constant mass
+- Problems where mass changes (e.g. water from a hose)
 (d) Impulse = FΔt
+- Impulse = FΔt = change in momentum
+- Unit of impulse N s
+- Why airbags and crumple zones reduce force
 (e) Impulse is the area under a force–time graph
+- Area under a force–time graph gives impulse
+- Find change in velocity from impulse
 ##3.5.2 Collisions
 (a) Conservation of momentum
+- Total momentum before = total momentum after
+- Applies when no external force acts
 (b) Collisions and interactions in one and two dimensions
+- Collisions in a straight line
+- Explosions (total momentum stays zero)
+- Two-dimensional collisions using components
 (c) Perfectly elastic and inelastic collisions
+- Perfectly elastic: kinetic energy is conserved
+- Inelastic: kinetic energy is lost
+- Calculate kinetic energy before and after to decide
 #Module 4|Electrons, waves and photons
 ##4.1.1 Charge
 (a) Current as rate of flow of charge; I = ΔQ/Δt
+- Current is the rate of flow of charge
+- Use I = ΔQ/Δt to find charge or time
+- Current in amps; 1 A = 1 C s⁻¹
 (b) The coulomb
+- 1 C is the charge passing a point when 1 A flows for 1 s
+- Convert between C, mC and μC
 (c) Elementary charge e = 1.6 × 10⁻¹⁹ C
+- e is the charge on one electron or proton
+- Number of electrons = charge ÷ e
 (d) Charge is quantised in multiples of e
+- Any charge is a whole-number multiple of e
+- Spot charge values that are impossible
 (e) Electrons in metals and ions in electrolytes
+- In metals, current is carried by free (delocalised) electrons
+- In electrolytes, current is carried by positive and negative ions
 (f) Conventional current and electron flow
+- Conventional current flows from + to −
+- Electrons flow from − to +
 (g) Kirchhoff’s first law; conservation of charge
 - Kirchhoff’s first law
 - Conservation of charge
+- Use Kirchhoff's first law at junctions in a circuit
 ##4.1.2 Mean drift velocity
 (a) Mean drift velocity of charge carriers
+- Mean drift velocity is the average speed of charge carriers along a wire
+- Drift velocity is very small (around mm s⁻¹)
+- Why a lamp still lights almost instantly
 (b) I = Anev
+- Meaning of each symbol in I = Anev
+- Calculate drift velocity, n or cross-sectional area
+- Drift velocity increases where the wire is thinner
 (c) Conductors, semiconductors and insulators in terms of n
+- Conductors: very large n (about 10²⁸ m⁻³)
+- Semiconductors: much smaller n, rises with temperature
+- Insulators: n close to zero
 ##4.2.1 Circuit symbols
 (a) Circuit symbols
+- Cells, batteries and power supplies
+- Resistors, variable resistors, lamps and fuses
+- Diodes, LEDs, thermistors and LDRs
+- Ammeters, voltmeters, switches and capacitors
 (b) Circuit diagrams using these symbols
+- Draw circuit diagrams from a description
+- Read and interpret circuit diagrams
 ##4.2.2 E.m.f. and p.d.
 (a) Potential difference; the volt
+- p.d. is energy transferred per unit charge from electrical to other forms
+- 1 V = 1 J C⁻¹
+- Measure p.d. with a voltmeter in parallel
 (b) Electromotive force of a cell or power supply
+- e.m.f. is energy transferred per unit charge into electrical energy
+- Sources of e.m.f.: cells, generators, solar cells
 (c) e.m.f. versus p.d. in terms of energy transfer
+- e.m.f.: other forms → electrical energy (in the source)
+- p.d.: electrical → other forms (in components)
 (d) W = VQ; W = εQ
 - W = VQ
 - W = εQ
 (e) eV = ½mv² for electrons and other charged particles
+- Electron gun: energy gained = eV
+- Find the speed of an electron accelerated through a p.d.
 ##4.2.3 Resistance
 (a) Resistance R = V/I; the ohm
+- R = V/I and the ohm (1 Ω = 1 V A⁻¹)
+- Find resistance from an I–V graph (not the gradient unless straight through the origin)
 (b) Ohm’s law
+- Current ∝ p.d. at constant temperature
+- Ohmic and non-ohmic components
 (c) I–V characteristics: resistor, filament lamp, thermistor, diode, LED; PAG investigation
 - I–V characteristic of a resistor
 - I–V characteristic of a filament lamp
@@ -1273,38 +1971,73 @@ nav{max-width:400px}nav button{font-size:11px;min-height:50px}
 - I–V characteristic of a diode and an LED
 - PAG investigation of ohmic and non-ohmic components
 (d) LDR: resistance varies with light intensity
+- LDR resistance falls as light intensity rises
+- Uses: light sensors and automatic lights
 ##4.2.4 Resistivity
 (a) Resistivity R = ρL/A; determining it for a metal
 - Resistivity R = ρL/A
 - Determining the resistivity of a metal
 (b) Resistivity of metals and semiconductors with temperature
+- Metals: resistivity rises with temperature (more lattice vibrations)
+- Semiconductors: resistivity falls with temperature (more charge carriers)
 (c) NTC thermistor: resistance with temperature
+- NTC: resistance falls as temperature rises
+- Sketch a resistance–temperature graph
+- Uses of thermistors as temperature sensors
 ##4.2.5 Power
 (a) P = VI, P = I²R, P = V²/R
 - P = VI
 - P = I²R
 - P = V²/R
 (b) W = VIt
+- Energy transferred W = VIt
+- Combine with P = VI and V = IR
 (c) Kilowatt-hour; cost of energy
 - The kilowatt-hour as a unit of energy
 - Calculating the cost of energy
 ##4.3.1 Series and parallel circuits
 (a) Kirchhoff’s second law; conservation of energy
+- Sum of e.m.f.s = sum of p.d.s around any closed loop
+- Kirchhoff's second law comes from conservation of energy
 (b) Kirchhoff’s laws applied to circuits
+- Apply the first law at junctions
+- Apply the second law around loops
+- Solve circuits with simultaneous equations
 (c) Resistors in series
+- R = R₁ + R₂ + …
+- Same current, p.d. shared
 (d) Resistors in parallel
+- 1/R = 1/R₁ + 1/R₂ + …
+- Same p.d., current shared
+- Total resistance is less than the smallest resistor
 (e) Series and parallel circuit analysis
+- Combine series and parallel parts step by step
+- Find current and p.d. for each component
+- Effect of adding or removing a component
 (f) Circuits with more than one source of e.m.f.
+- Cells in series: add e.m.f.s (watch the direction)
+- Cells in parallel and opposing cells
 ##4.3.2 Internal resistance
 (a) Source of e.m.f.; internal resistance
+- Every source of e.m.f. has some internal resistance
+- Model a cell as an ideal e.m.f. with r in series
 (b) Terminal p.d.; lost volts
+- Terminal p.d. is the p.d. across the external circuit
+- Lost volts = Ir
+- Terminal p.d. falls as current rises
 (c) ε = I(R + r) and ε = V + Ir; determining internal resistance
 - ε = I(R + r)
 - ε = V + Ir
 - Determining internal resistance of a cell
 ##4.3.3 Potential dividers
 (a) Potential divider circuits
+- Two resistors in series sharing the supply p.d.
+- Output voltage across one resistor
+- Larger resistor gets the larger share of p.d.
 (b) Variable components, e.g. LDR and thermistor
+- LDR circuit: output changes with light level
+- Thermistor circuit: output changes with temperature
+- Variable resistor to set the switching point
 (c) Potential divider equations; PAG investigation with sensors
 - Vout = R₂/(R₁ + R₂) × Vin
 - V₁/V₂ = R₁/R₂
@@ -1322,8 +2055,16 @@ nav{max-width:400px}nav button{font-size:11px;min-height:50px}
 - Wave speed
 - Using an oscilloscope to find frequency
 (c) f = 1/T
+- Use f = 1/T and T = 1/f
+- Units: Hz and s
 (d) Wave equation v = fλ
+- Derive v = fλ
+- Calculate speed, frequency or wavelength
+- Frequency stays constant when a wave changes medium
 (e) Graphs of transverse and longitudinal waves
+- Displacement–distance graphs (find λ and A)
+- Displacement–time graphs (find T and A)
+- Show compressions and rarefactions on a graph
 (f) Reflection, refraction, polarisation and diffraction; ripple tank and polarisation practicals
 - Reflection
 - Refraction
@@ -1336,8 +2077,20 @@ nav{max-width:400px}nav button{font-size:11px;min-height:50px}
 - Intensity ∝ amplitude²
 ##4.4.2 Electromagnetic waves
 (a) EM spectrum and properties of EM waves
+- All EM waves travel at c in a vacuum
+- EM waves are transverse and can be polarised
+- Order of the spectrum: radio to gamma
+- Properties and uses of each region
 (b) Orders of magnitude of wavelengths, radio to gamma
+- Radio > 10⁻¹ m; microwaves 10⁻¹ to 10⁻³ m
+- Infrared 10⁻³ to 7 × 10⁻⁷ m
+- Visible 7 × 10⁻⁷ to 4 × 10⁻⁷ m
+- Ultraviolet, X-rays and gamma down to 10⁻¹⁶ m
 (c) Plane polarised waves; polarisation of EM waves
+- Plane polarised: oscillations in one plane only
+- Two polarising filters: rotating one changes the intensity (zero at 90°)
+- Polarisation of microwaves with a metal grille
+- Polarisation is evidence waves are transverse
 (d) Refraction; n = c/v; n sin θ = constant; ray box practicals
 - Refractive index n = c/v
 - n sin θ = constant
@@ -1350,94 +2103,216 @@ nav{max-width:400px}nav button{font-size:11px;min-height:50px}
 - Principle of superposition
 - Superposition experiments with sound, light and microwaves
 (b) Graphical methods for superposition
+- Add displacements at each point to find the resultant wave
+- Sketch the resultant of two waves
 (c) Interference, coherence, path difference and phase difference
 - Interference
 - Coherence
 - Path difference
 - Phase difference
 (d) Constructive and destructive interference
+- Constructive: path difference nλ, in phase
+- Destructive: path difference (n + ½)λ, in antiphase
+- Resultant amplitude in each case
 (e) Two-source interference with sound and microwaves
+- Two loudspeakers: loud and quiet regions
+- Two microwave sources (or one source and two slits)
+- Why sources must be coherent
 (f) Young double-slit experiment
+- Set up of the double-slit experiment
+- Pattern of bright and dark fringes
+- Young's experiment as evidence for the wave nature of light
 (g) λ = ax/D; finding λ with a double slit and a diffraction grating
 - λ = ax/D
 - Finding λ with a double slit
 - Finding λ with a diffraction grating
 ##4.4.4 Stationary waves
 (a) Stationary waves with microwaves, strings and air columns
+- Stationary waves from two waves travelling in opposite directions
+- Microwaves reflected off a metal plate
+- Stretched string with a vibration transducer
+- Sound in an air column (resonance tube)
 (b) Graphs of a stationary wave
+- Draw the shape of a stationary wave at different times
+- Show nodes and antinodes on a diagram
 (c) Stationary versus progressive waves
+- Stationary: no energy transfer; progressive: energy transfer
+- Amplitude varies along a stationary wave
+- Phase: all points between two nodes are in phase
 (d) Nodes and antinodes
+- Node: zero amplitude
+- Antinode: maximum amplitude
 (e) Strings and open/closed tubes; speed of sound with a resonance tube
 - Stationary waves on a stretched string
 - Air columns in closed tubes
 - Air columns in open tubes
 - Speed of sound with a resonance tube
 (f) Node separation = λ/2
+- Distance between adjacent nodes (or antinodes) = λ/2
+- Find λ by measuring node separation
 (g) Fundamental mode and harmonics
+- Fundamental: lowest frequency stationary wave
+- Harmonics on a string fixed at both ends
+- Harmonics in open and closed pipes (closed pipe: odd harmonics only)
 ##4.5.1 Photons
 (a) Photon model of EM radiation
+- EM radiation is emitted and absorbed in photons
+- Evidence for the particle behaviour of light
 (b) Photon as a quantum of energy
+- A photon is a quantum (packet) of EM energy
+- Energy of a photon depends on its frequency
 (c) E = hf and E = hc/λ
+- E = hf and E = hc/λ
+- Calculate photon energy, frequency or wavelength
+- Number of photons per second = power ÷ photon energy
 (d) The electronvolt
+- 1 eV = 1.6 × 10⁻¹⁹ J
+- Convert between eV and J
 (e) Planck constant from LEDs: eV = hc/λ
+- LED switches on at threshold p.d. V
+- eV = hc/λ for each LED
+- Plot V against 1/λ and find h from the gradient
 ##4.5.2 The photoelectric effect
 (a) Photoelectric effect; gold-leaf electroscope and zinc plate
 - The photoelectric effect
 - Gold-leaf electroscope and zinc plate demonstration
 (b) One-to-one photon–electron interaction
+- One photon is absorbed by one electron
+- Energy is transferred instantaneously
 (c) Einstein’s equation hf = φ + KEmax
+- hf = φ + KEmax
+- Calculate KEmax, φ or threshold frequency
+- Graph of KEmax against frequency (gradient h, intercept −φ)
 (d) Work function; threshold frequency
 - Work function
 - Threshold frequency
 (e) KEmax independent of intensity
+- Brighter light does not give faster electrons
+- Why the wave model cannot explain this
 (f) Emission rate ∝ intensity above threshold
+- More intense light means more photons per second
+- More photons means more electrons emitted per second
 ##4.5.3 Wave–particle duality
 (a) Electron diffraction as evidence
+- Diffraction is a wave property
+- Electrons diffracting shows particles behave as waves
 (b) Electron diffraction through graphite
+- Electron beam through graphite gives rings on a screen
+- Higher voltage: faster electrons, shorter λ, smaller rings
 (c) de Broglie equation λ = h/p
+- λ = h/p = h/mv
+- Calculate the de Broglie wavelength of an electron
+- Diffraction is strongest when λ is similar to the gap size
 #Module 5|Newtonian world and astrophysics
 ##5.1.1 Temperature
 (a) Thermal equilibrium
+- No net energy transfer between objects at the same temperature
+- Energy flows from hot to cold until equilibrium
 (b) Absolute (thermodynamic) temperature scale
+- Absolute scale does not depend on the properties of a substance
+- Absolute zero is 0 K
 (c) Temperature in °C and kelvin
+- Celsius and kelvin intervals are the same size
+- 0 °C = 273 K; 100 °C = 373 K
 (d) T(K) ≈ θ(°C) + 273
+- Convert between °C and K
+- Use kelvin in all gas law calculations
 ##5.1.2 Solid, liquid and gas
 (a) Spacing, ordering and motion of particles
+- Solids: close, regular, vibrating about fixed positions
+- Liquids: close, irregular, moving past each other
+- Gases: far apart, random, fast moving
 (b) Simple kinetic model
+- Particles are in constant random motion
+- Explain density and compressibility of each state
 (c) Brownian motion; smoke cell
+- Smoke particles moving randomly in air
+- Seen with a microscope; evidence for moving air molecules
 (d) Internal energy as random kinetic plus potential energies
+- Internal energy = sum of random kinetic and potential energies of particles
+- Kinetic energy relates to temperature, potential energy to bonds
 (e) Absolute zero
+- Lowest possible temperature (0 K)
+- Particles have minimum internal energy
 (f) Internal energy rises with temperature
+- Heating raises the kinetic energy of particles
+- Temperature rises when kinetic energy rises
 (g) Internal energy during a change of phase
+- During melting or boiling, temperature stays constant
+- Energy increases potential energy, not kinetic energy
+- Heating and cooling curves
 ##5.1.3 Thermal properties of materials
 (a) Specific heat capacity E = mcΔθ
+- Definition of specific heat capacity
+- Use E = mcΔθ
+- Unit: J kg⁻¹ K⁻¹
 (b) Electrical method for specific heat capacity
+- Heater, joulemeter (or V, I, t) and thermometer
+- Calculate c from energy supplied and temperature rise
+- Reduce heat loss with insulation
 (c) Specific latent heat E = mL (fusion and vaporisation)
+- Specific latent heat of fusion (melting)
+- Specific latent heat of vaporisation (boiling)
+- Use E = mL
 (d) Electrical method for specific latent heat
+- Measure mass melted or boiled away
+- Find L from energy supplied ÷ mass
+- Control experiment to allow for heat gained from surroundings
 ##5.1.4 Ideal gases
 (a) Moles; Avogadro constant 6.02 × 10²³ mol⁻¹
+- One mole contains Nₐ particles
+- Number of particles N = n × Nₐ
+- Molar mass and finding the number of moles
 (b) Kinetic theory model and its assumptions
+- Large number of identical molecules in random motion
+- Elastic collisions; negligible volume; no forces except in collisions
+- Time in collisions is much less than time between them
 (c) Pressure explained by the model
+- Molecules hit the walls and change momentum
+- Force = rate of change of momentum; pressure = force ÷ area
 (d) pV = nRT; Boyle’s law and pressure practicals; estimating absolute zero
 - pV = nRT
 - Boyle’s law practical (pV = constant)
 - Pressure law practical (p/T = constant)
 - Estimating absolute zero
 (e) pV = ⅓Nm c̄²
+- Meaning of each term
+- Derive pV = ⅓Nm c̄² from the kinetic model
 (f) Root mean square speed; mean square speed
 - Mean square speed
 - Root mean square speed
 (g) Boltzmann constant k = R/Nₐ
+- k = R/Nₐ = 1.38 × 10⁻²³ J K⁻¹
+- Use k per molecule and R per mole
 (h) pV = NkT; ½m c̄² = 3/2 kT
+- Use pV = NkT
+- Mean kinetic energy of a molecule = 3/2 kT
+- Mean kinetic energy is proportional to absolute temperature
 (i) Internal energy of an ideal gas
+- Ideal gas: no potential energy, only kinetic energy
+- Internal energy is proportional to temperature
 ##5.2.1 Kinematics of circular motion
 (a) The radian
+- One radian is the angle when arc length = radius
+- 2π rad = 360°
+- Convert between degrees and radians
 (b) Period and frequency in circular motion
+- Period: time for one revolution
+- Frequency: revolutions per second
 (c) Angular velocity ω = 2π/T = 2πf
+- Angular velocity: angle swept out per second
+- ω = 2π/T = 2πf, in rad s⁻¹
 ##5.2.2 Centripetal force
 (a) Net force perpendicular to velocity causes circular motion
+- Velocity changes direction, so the object accelerates
+- Resultant (centripetal) force acts towards the centre
+- Speed stays constant; no work is done
 (b) v = ωr
+- Link linear speed and angular velocity
+- Points further from the centre move faster at the same ω
 (c) a = v²/r = ω²r
+- Centripetal acceleration a = v²/r = ω²r
+- Acceleration is towards the centre of the circle
 (d) F = mv²/r = mω²r; whirling bung practical
 - F = mv²/r
 - F = mω²r
@@ -1449,20 +2324,36 @@ nav{max-width:400px}nav button{font-size:11px;min-height:50px}
 - Angular frequency
 - Phase difference
 (b) ω = 2π/T = 2πf
+- Angular frequency in SHM
+- Convert between ω, T and f
 (c) SHM: a = −ω²x; measuring period and frequency
 - Defining equation a = −ω²x
 - Measuring period and frequency of SHM
 (d) x = A cos ωt or x = A sin ωt
+- x = A cos ωt when timing starts at maximum displacement
+- x = A sin ωt when timing starts at equilibrium
+- Use calculators in radians
 (e) v = ±ω√(A² − x²); vmax = ωA
 - v = ±ω√(A² − x²)
 - vmax = ωA
 (f) Period independent of amplitude
+- Isochronous oscillator
+- Pendulum timing as an example
 (g) Graphs of displacement, velocity and acceleration in SHM
+- Sketch x–t, v–t and a–t graphs
+- Phase differences between the three graphs
+- Velocity is the gradient of displacement–time
 ##5.3.2 Energy of a simple harmonic oscillator
 (a) Kinetic–potential energy interchange in SHM
+- KE is maximum at equilibrium, PE is maximum at amplitude
+- Total energy stays constant (no damping)
 (b) Energy–displacement graphs
+- Sketch KE, PE and total energy against displacement
+- Total energy ∝ amplitude²
 ##5.3.3 Damping
 (a) Free and forced oscillations
+- Free oscillation: no external force, oscillates at natural frequency
+- Forced oscillation: driven by a periodic force at the driving frequency
 (b) Effects of damping; observing forced and damped oscillations
 - Effects of damping on an oscillatory system
 - Observing forced and damped oscillations
@@ -1470,29 +2361,78 @@ nav{max-width:400px}nav button{font-size:11px;min-height:50px}
 - Natural frequency
 - Resonance
 (d) Amplitude–driving frequency graphs
+- Sharp peak at natural frequency with light damping
+- More damping: lower and broader peak
+- Peak shifts slightly below natural frequency with heavy damping
 (e) Practical examples of forced oscillations and resonance
+- Useful resonance: musical instruments, radio tuning, MRI
+- Unwanted resonance: bridges, buildings, car parts
+- Reducing resonance with damping
 ##5.4.1 Point and spherical masses
 (a) Gravitational fields are due to mass
+- Any object with mass has a gravitational field
+- Gravitational forces are always attractive
 (b) Spherical mass modelled as a point mass
+- Outside a uniform sphere, treat all the mass as at its centre
+- Use this to find g and F at a planet's surface
 (c) Gravitational field lines
+- Radial field lines around a point or spherical mass
+- Uniform field lines near the Earth's surface
+- Closer lines mean a stronger field
 (d) g = F/m
+- Gravitational field strength = force per unit mass
+- Unit N kg⁻¹
 (e) Gravitational fields as one of several kinds of field
+- Compare gravitational and electric fields
+- Fields describe forces acting at a distance
 ##5.4.2 Newton’s law of gravitation
 (a) F = −GMm/r²
+- Newton's law of gravitation
+- Inverse square law: double r, quarter of the force
+- Minus sign shows the force is attractive
 (b) g = −GM/r²
+- Field strength at distance r from a mass
+- Find g at a planet's surface
+- Sketch a graph of g against r
 (c) g is uniform close to the Earth’s surface
+- Field lines are parallel and equally spaced near the surface
+- g ≈ 9.81 N kg⁻¹ for small changes in height
 ##5.4.3 Planetary motion
 (a) Kepler’s three laws
+- First law: elliptical orbits with the Sun at one focus
+- Second law: equal areas in equal times
+- Third law: T² ∝ r³
 (b) Gravity provides the centripetal force on a planet
+- Set GMm/r² = mv²/r
+- Find orbital speed at radius r
 (c) T² = (4π²/GM) r³
+- Derive T² = (4π²/GM) r³
+- Calculate the mass of a planet or star
 (d) Kepler’s third law beyond the solar system
+- Moons, satellites and exoplanets obey the same law
+- Find the mass of a star from an exoplanet's orbit
 (e) Geostationary orbits and their uses
+- Period of 24 hours, orbits above the equator, same direction as Earth spins
+- Calculate the radius of a geostationary orbit
+- Uses: communications and broadcasting
 ##5.4.4 Gravitational potential and energy
 (a) Gravitational potential; zero at infinity
+- Potential = work done per unit mass to bring a mass from infinity
+- Potential is zero at infinity and negative everywhere else
+- Unit J kg⁻¹
 (b) Vg = −GM/r
+- Calculate potential at distance r
+- Potential difference between two points
+- Sketch a graph of Vg against r
 (c) Force–distance graph: work done is the area
+- Work done moving a mass = area under the force–distance graph
+- Find work done from a graph by counting squares
 (d) Ep = −GMm/r
+- Gravitational potential energy of a mass in a radial field
+- Change in energy when a satellite changes orbit
 (e) Escape velocity
+- Derive escape velocity from ½mv² = GMm/r
+- v = √(2GM/r), independent of the escaping mass
 ##5.5.1 Stars
 (a) Planets, satellites, comets, solar systems, galaxies, the universe
 - Planets and planetary satellites
@@ -1508,154 +2448,352 @@ nav{max-width:400px}nav button{font-size:11px;min-height:50px}
 - White dwarf
 - Planetary nebula
 (d) White dwarfs: electron degeneracy pressure, Chandrasekhar limit
+- Electron degeneracy pressure stops further collapse
+- Chandrasekhar limit: about 1.44 solar masses
+- Above the limit the core collapses further
 (e) Massive stars: red supergiant, supernova, neutron star or black hole
 - Red supergiant
 - Supernova
 - Neutron star
 - Black hole
 (f) Characteristics of neutron stars and black holes
+- Neutron star: very dense, made of neutrons
+- Black hole: escape velocity greater than c
+- Event horizon
 (g) Hertzsprung–Russell diagram
+- Axes: luminosity against temperature (temperature falls to the right)
+- Main sequence, red giants, supergiants and white dwarfs
+- Trace the evolution of a star on the diagram
 ##5.5.2 Electromagnetic radiation from stars
 (a) Energy levels of electrons in gas atoms
+- Electrons in atoms can only have certain energies
+- Ground state, excitation and ionisation
 (b) Energy levels are negative
+- Free electron has zero energy
+- Bound electrons have negative energy
 (c) Emission lines from electron transitions
+- Electron drops to a lower level and emits a photon
+- Photon energy equals the difference between levels
 (d) hf = ΔE and hc/λ = ΔE
+- Use hf = ΔE and hc/λ = ΔE
+- Find wavelengths of lines from an energy-level diagram
 (e) Spectral lines identify elements in stars
+- Each element has its own set of lines (a fingerprint)
+- Identify elements in a star's atmosphere
 (f) Continuous, emission line and absorption line spectra
+- Continuous spectrum from a hot dense object
+- Emission line spectrum from a hot low-pressure gas
+- Absorption line spectrum: dark lines from cooler gas in front
 (g) Diffraction grating to measure wavelength
+- Set up a grating and spectrometer or screen
+- Measure angles of orders
 (h) d sin θ = nλ
+- Calculate d from lines per mm
+- Find λ from angles of orders
+- Maximum number of orders (sin θ ≤ 1)
 (i) Wien’s law λmax ∝ 1/T
+- Peak wavelength is inversely proportional to temperature
+- Use λmax T = constant to compare stars
+- Sketch black-body curves at different temperatures
 (j) Luminosity; Stefan’s law L = 4πr²σT⁴
 - Luminosity
 - Stefan’s law L = 4πr²σT⁴
 (k) Estimating a star’s radius with Wien’s and Stefan’s laws
+- Use Wien's law to find surface temperature
+- Use Stefan's law with luminosity to find radius
+- Compare stars using ratios
 ##5.5.3 Cosmology
 (a) Astronomical unit, light-year and parsec
+- Astronomical unit: mean Earth–Sun distance
+- Light-year: distance light travels in one year
+- Parsec: distance at which 1 AU subtends 1 arcsecond
+- Convert between AU, ly, pc and m
 (b) Stellar parallax
+- Apparent movement of a nearby star against distant stars
+- Measure the angle six months apart
 (c) p = 1/d
+- Distance in parsecs = 1 ÷ parallax angle in arcseconds
+- Parallax only works for nearby stars
 (d) The cosmological principle
+- The universe is isotropic and homogeneous on a large scale
+- Laws of physics are the same everywhere
 (e) Doppler effect for EM radiation
+- Source moving away: wavelength increases (red shift)
+- Source moving towards: blue shift
 (f) Δλ/λ ≈ Δf/f ≈ v/c
+- Use Δλ/λ ≈ v/c to find a galaxy's speed
+- Only valid for speeds much less than c
 (g) Hubble’s law v ≈ H₀d
+- Recession speed is proportional to distance
+- Find H₀ from a graph of v against d
 (h) Expanding universe from galactic red shift
+- Distant galaxies are all red-shifted
+- The further away, the faster they recede
 (i) H₀ in km s⁻¹ Mpc⁻¹ and s⁻¹
+- Convert H₀ between km s⁻¹ Mpc⁻¹ and s⁻¹
+- 1 Mpc = 3.1 × 10²² m
 (j) The Big Bang theory
+- Universe began from a very hot, dense state
+- Space itself expanded and cooled
 (k) Microwave background radiation at 2.7 K as evidence
+- CMB is the stretched radiation from the early universe
+- Black-body spectrum at about 2.7 K
+- Near-uniform in every direction
 (l) The Big Bang gave rise to the expansion of space-time
+- Space and time began at the Big Bang
+- Galaxies are carried apart by expanding space
 (m) Age of the universe t ≈ 1/H₀
+- Age ≈ 1/H₀
+- Calculate the age in years
 (n) Evolution of the universe to the present
+- Inflation, then formation of particles and nuclei
+- Atoms form and the universe becomes transparent
+- Stars and galaxies form
 {c55o}(o) Current ideas: the universe is dark energy, dark matter and a small percentage of ordinary matter
+- Dark energy: about 68%, speeding up expansion
+- Dark matter: about 27%, detected through gravity
+- Ordinary matter: about 5%
 #Module 6|Particles and medical physics
 ##6.1.1 Capacitors
 (a) Capacitance C = Q/V; the farad
+- Capacitance = charge stored per unit p.d.
+- 1 F = 1 C V⁻¹; using μF, nF and pF
 (b) Charging and discharging in terms of electron flow
+- Electrons move onto one plate and off the other
+- Plates gain equal and opposite charges
+- Current stops when capacitor p.d. equals supply p.d.
 (c) Capacitors in series
+- 1/C = 1/C₁ + 1/C₂ + …
+- Same charge on each capacitor in series
+- Derive the series formula
 (d) Capacitors in parallel
+- C = C₁ + C₂ + …
+- Same p.d. across each capacitor in parallel
+- Derive the parallel formula
 (e) Circuits with capacitors and resistors; series and parallel investigation
 - Circuits with capacitors and resistors
 - Investigating capacitors in series and parallel
 ##6.1.2 Energy
 (a) p.d.–charge graph: energy stored is the area
+- Energy stored = area under a p.d.–charge graph
+- Area of a triangle gives ½QV
 (b) W = ½QV = ½Q²/C = ½V²C
+- Use all three energy equations
+- Choose the equation for the quantities you know
 (c) Capacitors as energy stores
+- Uses: camera flash, back-up power, smoothing
+- Capacitors release energy quickly compared to batteries
 ##6.1.3 Charging and discharging capacitors
 (a) Charging and discharging through a resistor; investigation with meters and data-loggers
 - Charging through a resistor
 - Discharging through a resistor
 - Investigating with meters and data-loggers
 (b) Time constant τ = CR
+- τ = CR, unit seconds
+- Time to fall to 37% when discharging (63% charged when charging)
+- Larger C or R gives slower charging and discharging
 (c) x = x₀e^(−t/CR) and x = x₀(1 − e^(−t/CR))
+- Discharging: Q, V and I all fall exponentially
+- Charging: Q and V rise as 1 − e^(−t/CR)
+- Use ln to find t or CR
+- Graph of ln V against t (gradient −1/CR)
 (d) Modelling ΔQ/Δt = −Q/CR graphically and in spreadsheets
+- Iterative model with small time steps
+- Build the model in a spreadsheet
 (e) Exponential decay; constant-ratio property
 - Exponential decay graphs
 - Constant-ratio property
 ##6.2.1 Point and spherical charges
 (a) Electric fields are due to charges
+- Charged objects create electric fields
+- Like charges repel, unlike charges attract
 (b) Charged sphere modelled as a point charge
+- Outside a charged sphere, treat the charge as at its centre
+- Use this to find E and F near a charged sphere
 (c) Electric field lines
+- Field lines go from positive to negative
+- Radial field around a point charge
+- Uniform field between parallel plates
 (d) E = F/Q
+- Electric field strength = force per unit positive charge
+- Unit N C⁻¹
 ##6.2.2 Coulomb’s law
 (a) F = Qq/4πε₀r²
+- Coulomb's law: inverse square law
+- Force between two point charges
+- Like charges: positive force (repulsive)
 (b) E = Q/4πε₀r²
+- Field strength at distance r from a point charge
+- Graph of E against r
+- Resultant field from two charges
 (c) Gravitational versus electric fields
+- Similarities: inverse square laws, radial fields, potentials
+- Differences: gravity only attracts; electric fields attract or repel
+- Compare the sizes of the two forces between particles
 (d) Electric fields as one of several kinds of field
+- Fields as a way of describing forces acting at a distance
+- Compare gravitational, electric and magnetic fields
 ##6.2.3 Uniform electric field
 (a) E = V/d
+- Uniform field strength between parallel plates
+- Unit V m⁻¹ = N C⁻¹
 (b) Parallel plate capacitor C = ε₀A/d; permittivity
 - C = ε₀A/d
 - Permittivity and relative permittivity
 (c) Charged particles in a uniform electric field
+- Charged particles accelerate parallel to the field
+- Particles entering at right angles follow a parabola
+- Treat like projectile motion with a = EQ/m
 ##6.2.4 Electric potential and energy
 (a) Electric potential; zero at infinity
+- Potential = work done per unit charge to bring a positive charge from infinity
+- Zero at infinity; sign depends on the charge
 (b) V = Q/4πε₀r
+- Calculate potential at distance r
+- Graph of V against r
+- Field strength is the gradient of a V–r graph
 (c) Isolated sphere C = 4πε₀R
+- Capacitance of an isolated charged sphere
+- Derive C = 4πε₀R from V = Q/4πε₀R
 (d) Force–distance graph: work done is the area
+- Work done = area under the force–distance graph
+- Find work done from a graph by counting squares
 (e) Electric potential energy = Vq = Qq/4πε₀r
+- Electric potential energy of two point charges
+- Energy needed to bring two charges together
 ##6.3.1 Magnetic fields
 (a) Magnetic fields from moving charges or magnets
+- Permanent magnets and current-carrying wires both make magnetic fields
+- Field around a current depends on the current and distance
 (b) Magnetic field lines
+- Field lines go from north to south
+- Closer lines mean a stronger field
 (c) Field patterns: straight wire, flat coil, solenoid
 - Field around a long straight wire
 - Field around a flat coil
 - Field around a long solenoid
 (d) Fleming’s left-hand rule
+- First finger: field; second finger: current; thumb: motion (force)
+- Find the force direction on a wire
 (e) F = BIL sin θ; measuring B with a balance
 - F = BIL sin θ
 - Measuring B with a current-carrying wire and a digital balance
 (f) Magnetic flux density; the tesla
+- Definition of the tesla from F = BIL
+- 1 T = 1 N A⁻¹ m⁻¹
 ##6.3.2 Motion of charged particles
 (a) F = BQv
+- Force on a charged particle moving in a magnetic field
+- Force is perpendicular to velocity
 (b) Circular orbits in a uniform magnetic field
+- BQv = mv²/r
+- Find the radius r = mv/BQ
+- Uses: mass spectrometers and cyclotrons
 (c) Combined electric and magnetic fields; velocity selector
 - Charged particles in combined electric and magnetic fields
 - Velocity selector
 ##6.3.3 Electromagnetism
 (a) Magnetic flux φ = BA cos θ; the weber
+- Magnetic flux φ = BA cos θ
+- Unit: weber (Wb) = T m²
 (b) Magnetic flux linkage
+- Flux linkage = Nφ
+- Change flux linkage by moving the magnet, the coil or changing the current
 (c) Faraday’s and Lenz’s laws
+- Faraday's law: induced e.m.f. = rate of change of flux linkage
+- Lenz's law: induced current opposes the change causing it
+- Explain Lenz's law using conservation of energy
 (d) ε = −Δ(Nφ)/Δt; search coil investigation
 - Faraday’s law: ε = −Δ(Nφ)/Δt
 - Investigating magnetic flux with search coils
 (e) Simple a.c. generator
+- Coil rotating in a magnetic field
+- Induced e.m.f. varies sinusoidally
+- Effect of faster rotation on the output
 (f) Transformers: ns/np = Vs/Vp = Ip/Is; investigation
 - Ideal transformer equations
 - Investigating transformers
 ##6.4.1 The nuclear atom
 (a) Alpha-particle scattering: small charged nucleus
+- Most alpha particles pass straight through
+- A few are deflected through large angles
+- Conclusions: tiny, dense, positive nucleus; atom mostly empty space
 (b) Nuclear model: protons, neutrons, electrons
+- Protons and neutrons in the nucleus; electrons around it
+- Charges and relative masses of each particle
 (c) Relative sizes of atom and nucleus
+- Atom radius about 10⁻¹⁰ m
+- Nucleus radius about 10⁻¹⁵ m
 (d) Proton number, nucleon number, isotopes, ᴬ_Z X notation
 - Proton number
 - Nucleon number
 - Isotopes
 - ᴬ_Z X notation
 (e) Strong nuclear force: range and nature
+- Attractive up to about 3 fm, repulsive below about 0.5 fm
+- Acts between all nucleons
+- Graph of force against separation
 (f) R = r₀A^⅓
+- Nuclear radius depends on nucleon number
+- Use R = r₀A^⅓ to compare nuclei
 (g) Mean densities of atoms and nuclei
+- Nuclear density is roughly constant (about 10¹⁷ kg m⁻³)
+- Compare atomic and nuclear densities
 ##6.4.2 Fundamental particles
 (a) Particles and antiparticles
+- Every particle has an antiparticle
+- Examples: electron and positron
 (b) Antiparticles: same mass, opposite charge
+- Antiparticle has the same mass and opposite charge
+- Particle–antiparticle pairs: electron/positron, proton/antiproton, neutrino/antineutrino
 (c) Hadrons: strong and weak interaction
+- Hadrons feel the strong force
+- Baryons (e.g. proton, neutron) and mesons
 (d) Leptons: weak interaction only
+- Leptons: electron, muon, neutrino
+- Leptons are fundamental particles
 (e) Quark model: up, down, strange and antiquarks
 - Up and down quarks
 - Strange quarks
 - Antiquarks
 (f) Proton uud and neutron udd
+- Proton = up up down
+- Neutron = up down down
 (g) Quark charges as fractions of e
+- Up +⅔e, down −⅓e, strange −⅓e
+- Antiquarks have opposite charges
 (h) Beta-minus and beta-plus decay
+- β⁻: neutron becomes a proton, electron and antineutrino
+- β⁺: proton becomes a neutron, positron and neutrino
+- β decay is caused by the weak interaction
 (i) β⁻ decay in quark terms
+- A down quark changes to an up quark
+- Write the quark equation: d → u + e⁻ + ν̄
 (j) β⁺ decay in quark terms
+- An up quark changes to a down quark
+- Write the quark equation: u → d + e⁺ + ν
 (k) Balancing quark transformation equations
+- Charge is conserved
+- Quark changes in decay equations
 (l) Decay of particles in quark terms
+- Write decays in terms of quarks
+- Conserve charge, baryon number and lepton number
 ##6.4.3 Radioactivity
 (a) Spontaneous and random decay
+- Spontaneous: not affected by external conditions
+- Random: cannot predict which nucleus decays next
 (b) α, β and γ: nature, penetration and range; absorption practical
 - Nature of α, β and γ radiation
 - Penetration and range
 - Absorption practical
 (c) Nuclear decay equations
+- Alpha decay equations
+- Beta-minus and beta-plus decay equations
+- Conserve nucleon number and proton number
 (d) Activity and decay constant; A = λN
+- Activity = number of decays per second (Bq)
+- Decay constant = probability of decay per unit time
+- Use A = λN
 (e) Half-life λt½ = ln 2; protactinium practical
 - Half-life λt½ = ln 2
 - Determining half-life (protactinium)
@@ -1664,17 +2802,34 @@ nav{max-width:400px}nav button{font-size:11px;min-height:50px}
 - N = N₀e^(−λt)
 - Dice simulation of decay
 (g) Modelling ΔN/Δt = −λN graphically and in spreadsheets
+- Iterative model with small time steps
+- Compare the model with the exponential equation
 (h) Radioactive dating, e.g. carbon dating
+- Carbon-14 dating of once-living things
+- Use A = A₀e^(−λt) to find age
+- Limitations of radioactive dating
 ##6.4.4 Nuclear fission and fusion
 (a) Einstein’s mass–energy equation ΔE = Δmc²
+- Mass and energy are equivalent
+- Calculate energy from a mass change
 (b) Energy released or absorbed in nuclear reactions
+- Find the mass difference between reactants and products
+- Convert to MeV (1 u ≈ 931.5 MeV)
 (c) Pair creation and annihilation
+- Pair creation: photon makes a particle–antiparticle pair
+- Minimum photon energy for pair creation
+- Annihilation: particle and antiparticle make two photons
 (d) Mass defect, binding energy, binding energy per nucleon
 - Mass defect
 - Binding energy
 - Binding energy per nucleon
 (e) Binding energy per nucleon curve; energy changes
+- Iron-56 is the most stable nucleus
+- Fusion of light nuclei releases energy
+- Fission of heavy nuclei releases energy
 (f) Binding energy and nuclear masses
+- Calculate binding energy from masses
+- Mass defect = mass of nucleons − mass of nucleus
 (g) Induced fission; chain reaction
 - Induced fission
 - Chain reaction
@@ -1683,41 +2838,97 @@ nav{max-width:400px}nav button{font-size:11px;min-height:50px}
 - Control rods
 - Moderator
 (i) Environmental impact of nuclear waste
+- Long half-life waste stays dangerous for a long time
+- Storage of high-, intermediate- and low-level waste
+- Benefits and risks of nuclear power
 (j) Nuclear fusion and temperature
+- Fusion needs very high temperatures to overcome repulsion
+- Fusion in stars
 (k) Balancing nuclear transformation equations
+- Balance nucleon and proton numbers
+- Fission and fusion equations
 ##6.5.1 Using X-rays
 (a) X-ray tube structure
+- Heated cathode, anode target and vacuum tube
+- Electrons accelerated by a high p.d.
+- Rotating anode and cooling
 (b) Production of X-ray photons
+- Electrons decelerate and produce X-ray photons
+- Maximum photon energy = eV
 (c) Attenuation: simple scatter, photoelectric effect, Compton effect, pair production
 - Simple scatter
 - Photoelectric effect
 - Compton effect
 - Pair production
 (d) I = I₀e^(−μx); attenuation coefficient
+- Intensity falls exponentially with thickness
+- Use μ and half-value thickness
+- Why bone absorbs more than soft tissue
 (e) Contrast media: barium and iodine
+- Contrast media have high atomic numbers
+- Barium meal for the digestive system
+- Iodine for blood vessels
 (f) CAT scanning components
+- Rotating X-ray tube and ring of detectors
+- Computer builds up slices into a 3D image
 (g) Advantages of a CAT scan over an X-ray image
+- 3D image and soft tissue detail
+- Higher radiation dose than a single X-ray
 ##6.5.2 Diagnostic methods in medicine
 (a) Medical tracers: technetium-99m and fluorine-18
+- Tracers emit radiation detected outside the body
+- Tc-99m: gamma emitter, 6-hour half-life
+- F-18 in FDG for PET (positron emitter)
 (b) Gamma camera components and image formation
+- Collimator, scintillator, photomultiplier tubes
+- Computer forms the image
 (c) Diagnosis using a gamma camera
+- Find blockages and how organs are working
+- Compare gamma camera images with X-ray and CT images
 (d) PET scanner: annihilation and image formation
+- Positron annihilates an electron to give two gamma photons
+- Photons travel in opposite directions
+- Timing difference locates the source
 (e) Diagnosis using PET scanning
+- Shows metabolic activity (e.g. tumours, brain)
+- Advantages and disadvantages of PET
 ##6.5.3 Using ultrasound
 (a) Ultrasound: longitudinal waves above 20 kHz
+- Frequency above human hearing
+- Medical ultrasound is in the MHz range
 (b) Piezoelectric effect; transducers
+- Crystal vibrates when an alternating p.d. is applied
+- Same crystal detects reflected pulses
 (c) A-scan and B-scan
+- A-scan: depth from echo timing
+- B-scan: 2D image from many A-scans
 (d) Acoustic impedance Z = ρc
+- Calculate acoustic impedance
+- Large difference in Z gives strong reflection
 (e) Reflection at a boundary: Ir/I₀ = (Z₂ − Z₁)²/(Z₂ + Z₁)²
+- Calculate the fraction of intensity reflected
+- Why air gaps reflect almost all ultrasound
 (f) Impedance matching; coupling gel
+- Gel removes air between transducer and skin
+- Matching impedances lets ultrasound enter the body
 (g) Doppler ultrasound: Δf/f = 2v cos θ/c for blood speed
+- Frequency shift from moving blood cells
+- Calculate blood speed
 </script>
 
 <script type="text/plain" id="d-e">
 #3.1.1|Applied anatomy and physiology
 ##3.1.1.1 Cardio-respiratory system
 How the cardiovascular and respiratory systems work together before, during and after exercise
+- Before exercise: anticipatory rise in heart rate and breathing
+- During exercise: more oxygen delivered and carbon dioxide removed
+- After exercise: heart rate and breathing stay raised to aid recovery
+- Link between gas exchange at the lungs and at the muscles
 Positive effects of physical activity on these systems as part of a healthy lifestyle
+- Lower resting heart rate (bradycardia) and larger stroke volume
+- Stronger respiratory muscles and larger lung volumes
+- Reduced risk of heart disease, high blood pressure and stroke
+- Improved cholesterol levels (more HDL, less LDL)
 ##3.1.1.2 Cardiovascular system
 Impact of physical activity on health (heart disease, blood pressure, cholesterol, stroke) and fitness (cardiac output)
 - Health: heart disease
@@ -1744,8 +2955,19 @@ Transport of oxygen: haemoglobin, myoglobin, oxyhaemoglobin dissociation curve, 
 Venous return mechanisms and blood pressure
 - Venous return mechanisms
 - Link with blood pressure (systolic and diastolic)
+- Skeletal muscle pump
+- Respiratory pump
+- Pocket valves
+- Smooth muscle and gravity
 Starling’s law of the heart
+- Increased venous return stretches the ventricle walls
+- Greater stretch gives a stronger contraction
+- Higher stroke volume and cardiac output
 Cardiovascular drift
+- Heart rate rises during prolonged exercise in the heat
+- Sweating reduces plasma volume, so venous return falls
+- Stroke volume falls, so heart rate rises to keep cardiac output
+- How to reduce it: hydration before and during exercise
 Arterio-venous oxygen difference (A-VO₂ diff) and training adaptations
 - A-VO₂ diff at rest and during exercise
 - Differences between trained and untrained people
@@ -1764,6 +2986,8 @@ Gas exchange at the alveoli and muscles; diffusion and partial pressure
 Neural and chemical regulation of pulmonary ventilation
 - Sympathetic and parasympathetic control
 - Carbon dioxide
+- Respiratory centre in the medulla oblongata
+- Inspiratory and expiratory centres
 Receptors regulating ventilation
 - Chemoreceptors
 - Proprioceptors
@@ -1796,8 +3020,13 @@ Joint actions in the sagittal plane / transverse axis
 - Ankle: plantar flexion and dorsi flexion
 Joint actions in the frontal plane / sagittal axis
 - Shoulder and hip: adduction and abduction
+- Wrist: abduction and adduction
+- Spine: lateral flexion
+- Ankle: inversion and eversion
 Joint actions in the transverse plane / longitudinal axis
 - Shoulder and hip: horizontal abduction and adduction
+- Shoulder and hip: medial and lateral rotation
+- Spine: rotation
 Joint types, articulating bones, agonists and antagonists, isotonic and isometric contractions
 - Joint types
 - Articulating bones
@@ -1825,6 +3054,11 @@ Long duration, lower intensity: oxygen deficit and EPOC
 - Oxygen consumption during exercise: maximal and sub-maximal oxygen deficit
 - Oxygen consumption during recovery: EPOC
 Factors affecting VO₂ max / aerobic power
+- Definition of VO₂ max
+- Physiological make-up (capillaries, myoglobin, mitochondria)
+- Age and gender
+- Training (aerobic training raises VO₂ max)
+- Lifestyle (smoking, inactivity)
 Measuring energy expenditure: indirect calorimetry, lactate sampling, VO₂ max test, RER
 - Indirect calorimetry
 - Lactate sampling
@@ -1838,6 +3072,11 @@ Specialist training: altitude, HIIT, plyometrics, speed agility quickness
 #3.1.2|Skill acquisition
 ##3.1.2.1 Skill, skill continuums and transfer of skills
 Characteristics of skill
+- Learned
+- Goal-directed
+- Consistent
+- Efficient
+- Fluent and aesthetically pleasing
 Skill continua: open–closed, discrete–serial–continuous, gross–fine, self-paced–externally paced, high–low organisation, simple–complex
 - Open – closed
 - Discrete – serial – continuous
@@ -1846,12 +3085,18 @@ Skill continua: open–closed, discrete–serial–continuous, gross–fine, sel
 - High – low organisation
 - Simple – complex
 Justifying skill placement on each continuum
+- Place a sporting skill on each continuum
+- Give a reason for each placement
+- Explain why skills can move along a continuum
 Transfer of learning: positive, negative, zero, bilateral
 - Positive transfer
 - Negative transfer
 - Zero transfer
 - Bilateral transfer
 How transfer impacts skill development
+- Using positive transfer to speed up learning
+- Avoiding negative transfer in practice design
+- Applying transfer in coaching examples
 ##3.1.2.2 Impact of skill classification on structure of practice
 Methods of presenting practice: whole, progressive part, whole–part–whole
 - Whole practice
@@ -1863,6 +3108,10 @@ Types of practice: massed, distributed, variable, mental
 - Variable practice
 - Mental practice
 How skill classification informs practice structure
+- Open skills: variable practice
+- Closed skills: massed or whole practice
+- Complex or dangerous skills: part or progressive part practice
+- Matching practice to the stage of learning and motivation
 ##3.1.2.3 Principles and theories of learning and performance
 Stages of learning (cognitive, associative, autonomous) and feedback at each stage
 - Cognitive stage
@@ -1872,11 +3121,33 @@ Stages of learning (cognitive, associative, autonomous) and feedback at each sta
 Learning plateau: causes and solutions
 - Causes of a learning plateau
 - Solutions to a learning plateau
+- Causes: boredom, fatigue, lack of motivation, poor coaching
+- Solutions: new goals, rest, varied practice
 Cognitive theories: insight learning (Gestalt)
+- Learning by understanding the whole problem
+- Thinking and problem solving rather than trial and error
+- Intervening variable: past experience
+- Sporting example and coaching use
 Behaviourism: operant conditioning (Skinner)
+- Trial and error
+- Shaping behaviour
+- Positive and negative reinforcement
+- Punishment
+- Strengthening the stimulus–response bond
 Social learning: observational learning (Bandura)
+- Attention
+- Retention
+- Motor production
+- Motivation
+- Matching performance: demonstrations by significant others
 Constructivism: social development theory (Vygotsky)
+- Learning through social interaction with others
+- More knowledgeable other (MKO)
+- Zone of proximal development (ZPD)
+- Using peers and coaches to support learning
 How learning theories impact skill development
+- Choosing a theory for a beginner or an elite performer
+- Applying each theory in a coaching session
 ##3.1.2.4 Use of guidance and feedback
 Methods of guidance: verbal, visual, manual, mechanical
 - Verbal guidance
@@ -1889,6 +3160,9 @@ Purposes and types of feedback: KP, KR, positive, negative, intrinsic, extrinsic
 - Positive and negative feedback
 - Intrinsic and extrinsic feedback
 How feedback and guidance impact skill development
+- Choose guidance and feedback for each stage of learning
+- Advantages and disadvantages of each type
+- Avoiding dependency on guidance or feedback
 ##3.1.2.5.1 General information processing model
 Input: senses, receptors, proprioception, perception, DCR process, selective attention
 - Senses and receptors
@@ -1902,8 +3176,13 @@ Baddeley and Hitch working memory model
 - Components of the working memory model
 - Functions and characteristics of each component
 Output and feedback
+- Output: the response sent to the muscles
+- Feedback loop back to the input stage
+- Intrinsic feedback during the movement, extrinsic afterwards
 ##3.1.2.5.2 Efficiency of information processing
 Whiting’s information processing model in sporting contexts
+- Label each stage of Whiting's model
+- Apply the model to a sporting example
 Information processing terms: display, sensory organs, perceptual, translatory and effector mechanisms, feedback data
 - Display
 - Sensory organs
@@ -1924,10 +3203,18 @@ Anticipation: temporal and spatial
 - Temporal anticipation
 - Spatial anticipation
 Strategies to improve response time
+- Practice and mental rehearsal
+- Improve fitness and concentration
+- Selective attention
+- Anticipation and reading cues
+- Warming up
 Schmidt’s schema theory: recall and recognition schema
 - Recall schema: initial conditions, response specifications
 - Recognition schema: sensory consequences, response outcomes
 Applying schema theory in sport
+- Varied practice builds a strong schema
+- Apply a schema to new situations
+- Feedback and praise to strengthen schema
 Strategies to improve information processing
 - Input: selective attention
 - Decision making: chunking and chaining
@@ -1942,6 +3229,9 @@ Characteristics of society and impact on sporting recreation
 - Widespread illiteracy
 - Harsh lifestyle
 Mob football and real tennis
+- Mob football: violent, few rules, local, lower class
+- Real tennis: complex rules, purpose-built courts, upper class
+- How each reflects pre-industrial society
 ##3.1.3.1.2 Industrial and post-industrial (1780–1900)
 Impact on association football, lawn tennis, track and field and the Wenlock Olympian Games
 - Association football
@@ -1966,6 +3256,9 @@ The golden triangle: commercialisation, media and sport
 - Media: radio, TV, satellite, internet and social media
 - Sport and governing bodies
 Changing status of amateur and professional performers
+- Professionals: rise in pay, status and media profile
+- Amateurs: decline at elite level
+- Open competition and the end of the amateur ideal
 Emergence of elite female performers in football, tennis and athletics
 - Football (players and officials)
 - Tennis
@@ -1978,6 +3271,9 @@ Key terms: society, socialisation, social processes, social issues, stratificati
 - Social issues (causes and consequences of inequality)
 - Social structures and stratification
 Social action theory and social issues in sport
+- Social action theory: individuals shape society
+- Interaction between people and sports organisations
+- Applying the theory to participation issues
 Underrepresented groups: disability, ethnicity, gender, disadvantaged
 - Disability
 - Ethnic group
@@ -1988,11 +3284,18 @@ Equal opportunity terms: discrimination, stereotyping, prejudice
 - Stereotyping
 - Prejudice
 Barriers to participation and solutions
+- Barriers for disabled groups and solutions
+- Barriers for ethnic minority groups and solutions
+- Barriers for women and solutions
+- Barriers for lower socio-economic groups and solutions
 Benefits of raising participation: health, fitness, social
 - Health benefits
 - Fitness benefits
 - Social benefits
 Sport England and partners increasing grassroots participation
+- Sport England's role and funding
+- Partner organisations (e.g. NGBs, local authorities, charities)
+- Campaigns and schemes to increase participation
 #3.2.1|Exercise physiology
 ##3.2.1.1 Diet and nutrition
 Exercise-related function of food classes, vitamins, minerals and hydration
@@ -2048,6 +3351,10 @@ Physiological reasons for rehabilitation methods: hyperbaric chambers, cryothera
 - Hyperbaric chambers
 - Cryotherapy
 Importance of sleep and nutrition for recovery
+- Sleep: growth hormone, tissue repair, mental recovery
+- Nutrition: carbohydrates to replenish glycogen
+- Protein for muscle repair
+- Hydration
 #3.2.2|Biomechanical movement
 ##3.2.2.1 Biomechanical principles
 Newton’s three laws of linear motion in sport
@@ -2060,6 +3367,9 @@ Definitions, equations and units of scalars
 - Distance
 - Mass
 Centre of mass
+- Definition of centre of mass
+- Centre of mass moves with body position
+- Using centre of mass in sport (e.g. Fosbury flop)
 Factors affecting stability
 - Height of the centre of mass
 - Area of the base of support
@@ -2095,6 +3405,9 @@ Impulse and momentum in sprinting: force–time graphs
 - Interpreting force–time graphs
 ##3.2.2.4 Angular motion
 Newton’s laws applied to angular motion
+- First law: angular inertia
+- Second law: angular acceleration
+- Third law: equal and opposite angular reactions
 Definitions and units for angular motion
 - Angular displacement
 - Angular velocity
@@ -2112,11 +3425,19 @@ Factors affecting flight paths
 - Shot put
 - Badminton shuttle
 Vector components of parabolic flight
+- Horizontal and vertical components of velocity
+- Resultant velocity at different points in flight
+- Effect of air resistance on the flight path
 ##3.2.2.6 Fluid mechanics
 Dynamic fluid force
 - Drag
 - Lift
 Factors that reduce and increase drag
+- Velocity
+- Frontal cross-sectional area
+- Streamlining and shape
+- Surface characteristics (clothing, equipment)
+- Mass
 The Bernoulli principle in sport
 - Upward lift force (discus)
 - Downward lift force (speed skiers, cyclists, racing cars)
@@ -2125,10 +3446,15 @@ The Bernoulli principle in sport
 Nature vs nurture
 - Trait theory
 - Social learning theory
+- Interactionist view combining both
 Interactionist perspective
 - Hollander
 - Lewin
+- B = f(P × E)
 Using the interactionist perspective to improve performance
+- Understand how environment changes behaviour
+- Control situations that cause unwanted behaviour
+- Give performers strategies for different situations
 ##3.2.3.1.2 Attitudes
 Triadic model; formation and changing attitudes (cognitive dissonance, persuasive communication)
 - Components of an attitude (cognitive, affective, behavioural)
@@ -2142,7 +3468,12 @@ Theories of arousal: drive, inverted U, catastrophe, zone of optimal functioning
 - Catastrophe theory
 - Zone of optimal functioning
 Practical applications of arousal theories
+- Matching arousal to the task and the performer
+- Raising arousal (e.g. team talks, music)
+- Lowering arousal (e.g. relaxation, imagery)
 Peak flow experience
+- Characteristics of the zone (complete focus, effortless performance)
+- Conditions needed to achieve peak flow
 ##3.2.3.1.4 Anxiety
 Types of anxiety
 - Somatic anxiety
@@ -2155,18 +3486,30 @@ Measuring anxiety: observations, questionnaires, physiological measures
 - Physiological measures
 ##3.2.3.1.5 Aggression
 Aggression vs assertion
+- Aggression: intent to harm outside the rules
+- Assertion: forceful play within the rules
+- Examples from sport
 Theories of aggression
 - Instinct theory
 - Frustration-aggression hypothesis
 - Social learning theory
 - Aggressive cue theory
 Strategies to control aggression
+- Cognitive strategies (imagery, mental rehearsal, counting to 10)
+- Somatic strategies (breathing, relaxation)
+- Punishment and reinforcement of non-aggressive behaviour
+- Role models and responsibility
+- Removing the performer from the situation
 ##3.2.3.1.6 Motivation
 Motivation: intrinsic and extrinsic
 - Intrinsic motivation
 - Extrinsic motivation: tangible and intangible
+- Benefits and drawbacks of extrinsic rewards
 ##3.2.3.1.7 Achievement motivation theory
 Atkinson’s model of achievement motivation
+- Need to achieve (Nach) vs need to avoid failure (Naf)
+- Approach and avoidance behaviours
+- Interaction of personality and situational factors
 Personality components of achievement motivation
 - Need to achieve (Nach)
 - Need to avoid failure (Naf)
@@ -2177,26 +3520,47 @@ Achievement goal theory
 - Outcome-orientated goals
 - Task-orientated goals
 Strategies to develop approach behaviours
+- Positive reinforcement and praise
+- Attribution retraining
+- Setting achievable goals
+- Increasing self-efficacy
+- Raising confidence before competition
 ##3.2.3.1.8 Social facilitation
 Social facilitation and inhibition
 - Social facilitation
 - Social inhibition
 - Zajonc’s model
 Evaluation apprehension
+- Fear of being judged by others
+- Cottrell's theory
+- Who is watching matters (experts, significant others)
 Strategies to reduce adverse effects
+- Practise in front of an audience
+- Selective attention and focus on the task
+- Improve confidence and reduce anxiety
 ##3.2.3.1.9 Group dynamics
 Group formation
 - Tuckman’s model
+- Forming
+- Storming
+- Norming
+- Performing
 Cohesion
 - Task cohesion
 - Social cohesion
+- Effects of task and social cohesion on performance
 Steiner’s model; faulty group processes
 - Potential and actual productivity
 - Faulty group processes: cooperation and coordination
+- Actual productivity = potential productivity − losses due to faulty processes
 Ringelmann effect and social loafing
 - Ringelmann effect
 - Social loafing
 Strategies to improve cohesion and productivity
+- Team-building activities
+- Social loafing reduced by monitoring individual roles
+- Rewards for team and individual effort
+- Clear roles and shared goals
 ##3.2.3.1.10 Importance of goal setting
 Benefits of types of goal setting
 - Outcome goals
@@ -2204,16 +3568,36 @@ Benefits of types of goal setting
 - Process goals
 Principles of effective goal setting
 - SMARTER: specific, measurable, achievable, realistic, time-bound, evaluate, re-do
+- Short-term and long-term goals
+- Performance, process and outcome goals
 ##3.2.3.1.11 Attribution theory
 Attribution process
+- Attributing causes of success and failure
+- Internal vs external causes
 Weiner’s model in sport
+- Locus of causality (internal or external)
+- Stability (stable or unstable)
+- Ability, effort, task difficulty, luck
 Attribution, task persistence and motivation
+- How attributions affect future effort
+- Stable attributions for success raise motivation
 Self-serving bias
+- Success put down to internal factors
+- Failure put down to external factors
+- Protects self-esteem
 Attribution retraining
+- Change attributions for failure to unstable, controllable factors
+- Helps avoid learned helplessness
 Learned helplessness
 - General learned helplessness
 - Specific learned helplessness
+- Causes of learned helplessness
+- Link to attribution
 Strategies to avoid learned helplessness
+- Attribution retraining
+- Positive feedback and praise
+- Achievable goals
+- Building self-efficacy
 ##3.2.3.1.12 Self-efficacy and confidence
 Self-efficacy, self-confidence and self-esteem
 - Self-efficacy
@@ -2230,24 +3614,50 @@ Vealey’s model of self-confidence
 - The sport situation
 - State sport confidence
 Home field advantage
+- Effect of the home crowd
+- Familiar surroundings and travel
+- Pressure on the home team
 Strategies to build self-efficacy
+- Performance accomplishments
+- Vicarious experiences
+- Verbal persuasion
+- Control emotional arousal
 ##3.2.3.1.13 Leadership
 Characteristics of effective leaders
+- Communication skills
+- Knowledge of the sport
+- Motivation and enthusiasm
+- Respect and empathy
 Styles of leadership
 - Autocratic
 - Democratic
 - Laissez-faire
 Leadership styles for different situations
+- Autocratic: large groups, dangerous or urgent situations
+- Democratic: small groups, experienced performers
+- Laissez-faire: experienced, self-motivated groups
 Prescribed and emergent leaders
+- Prescribed: appointed from outside the group
+- Emergent: chosen from within the group
+- Advantages and disadvantages of each
 Theories of leadership
 - Fiedler’s contingency theory
 - Chelladurai’s multi-dimensional model
+- Trait and social learning (Great Man theory)
+- Interactionist perspective
 ##3.2.3.1.14 Stress management
 Stress and stressors
 - Stress
 - Stressors
+- Eustress and distress
+- Competition, conflict, frustration and climate as stressors
 Warm-up for stress management
+- Physical warm-up reduces somatic anxiety
+- Mental warm-up and focus
 Effects of cognitive and somatic techniques
+- Effects on cognitive anxiety
+- Effects on somatic anxiety
+- Choosing the right technique for the performer
 Cognitive techniques
 - Mental rehearsal
 - Visualisation
@@ -2255,11 +3665,13 @@ Cognitive techniques
 - Attentional control and cue utilisation
 - Thought stopping
 - Positive self-talk
+- Goal setting
 Somatic techniques
 - Biofeedback
 - Centering
 - Breathing control
 - Progressive muscle relaxation
+- Centring
 #3.2.4|Sport and society and technology
 ##3.2.4.1 Concepts of physical activity and sport
 Physical recreation, sport, physical education, school sport and the development continuum
@@ -2269,13 +3681,21 @@ Physical recreation, sport, physical education, school sport and the development
 - School sport
 - The sporting development continuum
 Similarities and differences between these concepts
+- Compare physical recreation, sport, PE and school sport
+- Characteristics: competition, rules, organisation, freedom
 ##3.2.4.2 Development of elite performers
 Factors supporting progression from talent ID to elite performance
+- Personal factors: talent, mental strength, fitness
+- Socio-cultural factors: support from family, school and club
+- Funding, coaching and facilities
 Roles of organisations supporting progression
 - National governing bodies
 - National Institutes of Sport
 - UK Sport
 National Institutes of Sport support services
+- Sports science and medicine
+- Performance lifestyle advice
+- Coaching support and facilities
 UK Sport: World Class Performance Programme, Gold Event Series, talent ID
 - World Class Performance Programme
 - Gold Event Series
@@ -2288,14 +3708,25 @@ Key terms: amateurism, Olympic oath, sportsmanship, gamesmanship, win ethic
 - Gamesmanship
 - Win ethic
 Positive and negative deviance
+- Positive deviance: over-commitment (e.g. training through injury)
+- Negative deviance: cheating, violence, doping
+- Causes of deviance
 ##3.2.4.4 Violence in sport
 Causes and implications of violence
 - For the performer
 - For the spectator
 - For the sport
 Strategies to prevent violence
+- Punishment and bans
+- Education of performers
+- Role models
+- Control of crowd behaviour (stewards, CCTV, all-seater stadiums)
 ##3.2.4.5 Drugs in sport
 Social and psychological reasons for doping
+- Pressure to win and win-at-all-costs ethic
+- Financial rewards
+- Fame and status
+- Belief that others are doping
 Physiological effects of drugs
 - Erythropoietin (EPO)
 - Anabolic steroids
@@ -2306,7 +3737,15 @@ Implications of drug taking for sport and performer
 - Negative impact on current and future health
 - Social and psychological repercussions
 Strategies to eliminate PEDs
+- Testing in and out of competition
+- Biological passport
+- Education
+- Bans and penalties
+- Role of WADA and UKAD
 Arguments for and against drug taking and testing
+- For: performers' choice and a level playing field
+- Against: health risks and cheating
+- Problems with testing (cost, new drugs, privacy)
 ##3.2.4.6 Sport and the law
 Uses of sports legislation: performers, officials, coaches, spectators
 - Performers: contracts, injury, loss of earnings
@@ -2344,11 +3783,25 @@ Positive and negative impacts of technology
 #NEA|Practical performance in physical activity and sport
 ##Performance assessment (45 marks)
 Area 1: technical quality – aspect 1 (15 marks)
+- Core skills performed in a fully competitive situation
+- Accuracy, control and fluency
+- Choose the skills to show your best level
 Area 2: technical quality – aspect 2 (15 marks)
+- Second set of core skills under pressure
+- Consistency across a range of situations
 Area 3: application of strategic/tactical awareness (15 marks)
+- Decision making in competitive situations
+- Use of strategies and tactics
+- Adapting to opponents
 ##Performance analysis assessment (45 marks)
 Analysis: identify and explain weaknesses from Areas 2 and 3 (20 marks)
+- Identify weaknesses in Area 2 skills
+- Identify weaknesses in Area 3 tactical play
+- Explain why they are weaknesses using evidence
 Evaluation: theoretical causes and corrections for each weakness (25 marks)
+- Theoretical causes from A-level topics
+- Corrective measures for each weakness
+- Time frame and expected improvement
 </script>
 
 <script>
@@ -2366,15 +3819,20 @@ const pd=s=>new Date(s+'T00:00'),today=()=>ymd(new Date()),addD=(s,n)=>{const d=
 const fmtD=(s,long)=>{const t=today();if(!long){if(s==t)return'Today';if(s==addD(t,1))return'Tomorrow';if(s==addD(t,-1))return'Yesterday'}return pd(s).toLocaleDateString('en-GB',long?{weekday:'long',day:'numeric',month:'long'}:{weekday:'short',day:'numeric',month:'short'})};
 const daysTo=s=>Math.round((pd(s)-pd(today()))/864e5);
 /* data */
-const BITS={},BITP={},BITT={};
+const BITS={},BITP={},BITT={},PTT={},FL=['l','n','q','r'],FN={l:'Learnt',n:'Notes',q:'Qs',r:'Ready'};
 function parse(k){const t=[];let g=null,s,u,i=0;$('d-'+k).textContent.trim().split('\n').forEach(l=>{l=l.trim();if(!l)return;if(l.startsWith('- ')){const pt=u&&u.c[u.c.length-1];if(pt){const L=BITS[pt.id]=BITS[pt.id]||[],id=pt.id+'.b'+L.length;L.push({id,t:l.slice(2)});BITP[id]=pt.id;BITT[id]=l.slice(2)}return}const x=l.match(/^(@|##?|)\{(\w+)\}/);if(x)l=x[1]+l.slice(x[0].length);const id=x?k+'_'+x[2]:k+(i++).toString(36);
- if(l[0]=='@')g=l.slice(1);else if(l.startsWith('##')){u={id,t:l.slice(2),c:[]};s.c.push(u)}else if(l[0]=='#'){s={id,t:l.slice(1),c:[]};if(g)s.g=g;t.push(s)}else u.c.push({id,t:l})});return t}
+ if(l[0]=='@')g=l.slice(1);else if(l.startsWith('##')){u={id,t:l.slice(2),c:[]};s.c.push(u)}else if(l[0]=='#'){s={id,t:l.slice(1),c:[]};if(g)s.g=g;t.push(s)}else{u.c.push({id,t:l});PTT[id]=l}});return t}
 const DEF={m:parse('m'),p:parse('p'),e:parse('e')};
 function subOf(t,pid){if(pid&&'mpe'.includes(pid[0]))return pid[0];const m=(t||'').match(/^(Maths|Physics|PE) ·/);return m?{Maths:'m',Physics:'p',PE:'e'}[m[1]]:'g'}
 const nmk=m=>{m=m&&typeof m=='object'?m:{};return{rd:m.rd||{},out:m.out||{},pp:Array.isArray(m.pp)?m.pp:[],tg:m.tg||{},cov:m.cov&&typeof m.cov=='object'?m.cov:{},ch:m.ch&&typeof m.ch=='object'?m.ch:{}}};
 function norm(o){o=o&&typeof o=='object'?o:{};const T=o.todo||{},groups=T.groups||[],items=T.items||[];
  groups.forEach(g=>{g.s=g.s||subOf(g.name);if(g.p&&(g.p==g.id||!groups.some(x=>x.id==g.p)))delete g.p});items.forEach(i=>{if(!i.s){const g=i.g&&groups.find(x=>x.id==i.g);i.s=g?g.s:subOf(i.t,i.pid)}});
- return{v:2,ts:+o.ts||0,p:o.p||{},exam:o.exam||{},tree:o.tree||{},plan:Object.assign({per:3},o.plan),tests:Array.isArray(o.tests)?o.tests.map(x=>{if(x&&x.mock==null&&/mock/i.test(x.name||''))x.mock=1;return x}):[],mk:nmk(o.mk),off:o.off&&typeof o.off=='object'?o.off:{},hol:o.hol&&o.hol.a&&o.hol.b?o.hol:null,mx:Array.isArray(o.mx)?o.mx:[],bt:o.bt&&typeof o.bt=='object'?o.bt:{},todo:{items,groups}}}
+ const r=({v:2,ts:+o.ts||0,p:o.p||{},exam:o.exam||{},tree:o.tree||{},plan:Object.assign({per:3},o.plan),tests:Array.isArray(o.tests)?o.tests.map(x=>{if(x&&x.mock==null&&/mock/i.test(x.name||''))x.mock=1;return x}):[],mk:nmk(o.mk),off:o.off&&typeof o.off=='object'?o.off:{},hol:o.hol&&o.hol.a&&o.hol.b?o.hol:null,mx:Array.isArray(o.mx)?o.mx:[],todo:{items,groups}});partsSync(r,o.bt);return r}
+/* parts: each part has its own rating and ticks; a spec point is ticked when every one of its parts is */
+function upPt(p,pid){const B=BITS[pid];if(!B)return[];const ch=[];FL.forEach(f=>{const all=B.every(x=>(p[x.id]||{})[f]),s=p[pid]||{};if(!!s[f]!=all){const t=p[pid]=Object.assign({},p[pid]);t[f]=all?1:0;if(f=='r'){if(all){t.l=1;t.rt=t.rt||Date.now()}else delete t.rt}ch.push(f)}});return ch}
+function partsSync(st,bt){const p=st.p;
+ if(bt&&typeof bt=='object')Object.keys(bt).forEach(id=>{if(!bt[id]||!BITP[id])return;const a=st.todo.items.filter(i=>i.act&&i.pv&&(i.pv.b||[]).includes(id)).map(i=>i.act),s=p[id]=Object.assign({},p[id]);(a.length?a:['l']).forEach(f=>{s[f]=1;if(f=='r')s.l=1})});
+ Object.keys(BITS).forEach(pid=>{const s=p[pid];if(s)FL.forEach(f=>{if(s[f])BITS[pid].forEach(x=>{const t=p[x.id]||{};if(!t[f]){p[x.id]=Object.assign({},t,{[f]:1},f=='r'?{l:1}:{})}})});upPt(p,pid)})}
 let S=norm(),U={tab:'m',open:{},flt:'all',theme:'auto',tt:'g'};
 try{S=norm(JSON.parse(localStorage.getItem(LS)))}catch(e){}
 try{Object.assign(U,JSON.parse(localStorage.getItem(LU))||{})}catch(e){}
@@ -2397,7 +3855,7 @@ const pc=(n,N)=>n?Math.min(100,Math.max(1,Math.floor(n/N*100))):0;
 /* ---------- subject views ---------- */
 function ring(p,cls,lab,sub){const r=26,c=2*Math.PI*r;return`<div class="ring ${cls}"><svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle class="rtrack" cx="32" cy="32" r="${r}" fill="none" stroke-width="7"/><circle class="rval" cx="32" cy="32" r="${r}" fill="none" stroke-width="7" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-p/100)}" transform="rotate(-90 32 32)"/><text class="rpct" x="32" y="37" text-anchor="middle">${p}%</text></svg><div><b>${lab}</b><small>${sub}</small></div></div>`}
 let tfSet=null;
-function match(n,sec,sub){const s=P(n.id);if(tfSet&&!tfSet.has(sub.id))return false;if(U.flt=='nl'&&(s.l||s.r))return false;if(U.flt=='rv'&&(s.r||!(s.l||s.c==1||s.c==2)))return false;if(q&&!(n.t+' '+sub.t+' '+sec.t).toLowerCase().includes(q))return false;return true}
+function match(n,sec,sub){const s=P(n.id);if(tfSet&&!tfSet.has(sub.id))return false;if(U.flt=='nl'&&(s.l||s.r))return false;if(U.flt=='rv'&&(s.r||!(s.l||s.c==1||s.c==2||(BITS[n.id]||[]).some(x=>{const c=P(x.id).c;return c==1||c==2}))))return false;if(q&&!(n.t+' '+sub.t+' '+sec.t+' '+(BITS[n.id]||[]).map(x=>x.t).join(' ')).toLowerCase().includes(q))return false;return true}
 const cnt=(a,k)=>{const c=f=>{const r=a.filter(n=>P(n.id)[f]).length;return`<span class="cnt${r==a.length&&a.length?' full':''}">${r}/${a.length} ${f=='r'?'ready':'notes'}</span>`};return SUB[k].notes?`<span class="cnts">${c('r')}${c('n')}</span>`:c('r')};
 const title=t=>{const [a,b]=t.split('|');return b?`<span class="ref">${esc(a)}</span>${esc(b)}`:(m=>m?`<span class="ref">${esc(m[1])}</span>${esc(m[2])}`:esc(t))(t.match(/^(\d+(?:\.\d+)*)\s+(.*)$/))};
 function head(k,n,lvl,open,a){const ttl=edit?(lvl?`<button class="ib" data-a="tog" data-id="${n.id}" aria-label="Open"><i class="chev"></i></button>`:'')+`<input class="ed" data-e="ren" data-id="${n.id}" value="${esc(n.t)}" aria-label="Name">`:`<button class="tt" data-a="tog" data-id="${n.id}" aria-expanded="${open}"><i class="chev"></i><span>${title(n.t)}</span></button>`;
@@ -2405,9 +3863,15 @@ function head(k,n,lvl,open,a){const ttl=edit?(lvl?`<button class="ib" data-a="to
 function point(k,n){const s=P(n.id),m=n.t.match(/^(\(\w+\)|\d+(?:\.\d+)+)\s+(.*)$/),added=S.todo.items.some(i=>i.pid==n.id&&!i.d);
  if(edit)return`<div class="pt"><div class="pr"><input class="ed" data-e="ren" data-id="${n.id}" value="${esc(n.t)}" aria-label="Spec point"><button class="ib del${armed=='d'+n.id?' arm':''}" data-a="del" data-id="${n.id}">${armed=='d'+n.id?'Delete?':'Delete'}</button></div></div>`;
  const b=(f,l)=>`<button class="pill${s[f]?' on':''}${f=='r'?' rd':''}" data-a="set" data-f="${f}" data-id="${n.id}" aria-pressed="${!!s[f]}">${l}</button>`;
- return`<div class="pt${s.r?' done':''}"><div class="pr"><button class="dot c${s.c||0}" data-a="dot" data-id="${n.id}" aria-label="Confidence: ${['not rated','red','amber','green'][s.c||0]}"><i></i></button><div class="ptx">${m?`<span class="ref">${esc(m[1])}</span>${esc(m[2])}`:esc(n.t)}</div><button class="ib${added?' added':''}" data-a="todo" data-id="${n.id}" aria-label="${added?'Remove from':'Add to'} to-do">${added?'✓':'+'}</button></div><div class="pb">${b('l','Learnt')}${SUB[k].notes?b('n','Notes'):''}${b('q','Qs')}${b('r','Ready')}</div>${partsDrop(n)}</div>`}
-function partsDrop(n){const B=BITS[n.id];if(!B)return'';const dn=B.filter(x=>S.bt[x.id]).length,o=U.open['bp'+n.id];
- return`<button class="bpt${o?' open':''}" data-a="tog" data-id="bp${n.id}" aria-expanded="${!!o}"><i class="chev"></i><span>${B.length} parts</span><span class="cnt${dn==B.length?' full':''}">${dn}/${B.length} done</span></button>${o?`<div class="bpl">${B.map(x=>`<button class="bpr${S.bt[x.id]?' on':''}" data-a="btk" data-id="${x.id}" aria-pressed="${!!S.bt[x.id]}"><i>${S.bt[x.id]?'✓':''}</i><span>${esc(x.t)}</span></button>`).join('')}</div>`:''}`}
+ return`<div class="pt${s.r?' done':''}"><div class="pr"><button class="dot c${s.c||0}" data-a="dot" data-id="${n.id}" aria-label="Confidence: ${['not rated','red','amber','green'][s.c||0]}"><i></i></button><div class="ptx">${m?`<span class="ref">${esc(m[1])}</span>${esc(m[2])}`:esc(n.t)}</div><button class="ib${added?' added':''}" data-a="todo" data-id="${n.id}" aria-label="${added?'Remove from':'Add to'} to-do">${added?'✓':'+'}</button></div><div class="pb">${b('l','Learnt')}${SUB[k].notes?b('n','Notes'):''}${b('q','Qs')}${b('r','Ready')}</div>${partsDrop(n,k)}</div>`}
+function partsDrop(n,k){const B=BITS[n.id];if(!B)return'';const o=U.open['bp'+n.id]||q&&B.some(x=>x.t.toLowerCase().includes(q)),rd=B.filter(x=>P(x.id).r).length,c=[0,0,0,0];B.forEach(x=>c[P(x.id).c||0]++);const TM=o?tmap():{};
+ return`<button class="bpt${o?' open':''}" data-a="tog" data-id="bp${n.id}" aria-expanded="${!!o}"><i class="chev"></i><span>${B.length} parts</span>${c[1]+c[2]+c[3]?`<span class="bpc" aria-label="${c[1]} red, ${c[2]} amber, ${c[3]} green">${[1,2,3].filter(i=>c[i]).map(i=>`<i class="k${i}"></i>${c[i]}`).join('')}</span>`:''}<span class="cnt${rd==B.length?' full':''}">${rd}/${B.length} ready</span></button>${o?`<div class="bpl">${B.map(x=>bpart(k,x,TM)).join('')}<p class="bph">Tap a dot to rate a part. The spec point ticks itself when every part is done.</p></div>`:''}`}
+function bpart(k,x,TM){const s=P(x.id),b=(f,l)=>`<button class="pill${s[f]?' on':''}${f=='r'?' rd':''}" data-a="set" data-f="${f}" data-id="${x.id}" aria-pressed="${!!s[f]}">${l}</button>`;
+ return`<div class="bpr${s.r?' done':''}"><button class="dot c${s.c||0}" data-a="dot" data-id="${x.id}" aria-label="Confidence in ${esc(x.t)}: ${CN[s.c||0].toLowerCase()}"><i></i></button><div class="bpx"><span class="bpn">${esc(x.t)}</span>${TM[x.id]?`<small class="bpd">${esc(TM[x.id])}</small>`:''}<div class="bpp">${b('l','Learnt')}${SUB[k].notes?b('n','Notes'):''}${b('q','Qs')}${b('r','Ready')}</div></div></div>`}
+/* which open tasks include each part */
+let TMc=null;function tmap(){if(TMc)return TMc;const m={},add=(b,l)=>(m[b]=m[b]||[]).push(l);S.todo.items.forEach(i=>{if(i.d)return;const lab=(i.act?ACT[i.act][1]:'Revise')+(i.due?' '+fmtD(i.due):'');
+ if(i.sel)i.sel.forEach(id=>(BITP[id]?[id]:(BITS[id]||[]).map(x=>x.id)).forEach(b=>add(b,lab)));else if(i.pid&&BITS[i.pid])BITS[i.pid].forEach(x=>add(x.id,lab))});
+ Object.keys(m).forEach(b=>m[b]='In to-do: '+[...new Set(m[b])].join(', '));return TMc=m}
 /* confidence chart: red / amber / green / not rated per subject and per section */
 const CN=['Not rated','Red','Amber','Green'];
 function rag(a){const c=[0,0,0,0];a.forEach(n=>c[P(n.id).c||0]++);return c}
@@ -2417,7 +3881,7 @@ function renderRag(k){const c=rag(pts({c:tree(k)})),o=U.open['rag'+k],dots=c=>`<
  let h=`<button class="rgh" data-a="tog" data-id="rag${k}" aria-expanded="${!!o}" aria-label="${o?'Hide':'Show'} confidence details"><span class="rgt"><b>Confidence</b>${dots(c)}</span><i class="chev"></i></button>${sbar(c,SUB[k].n)}`;
  if(o){h+=`<div class="lg">${[1,2,3,0].map(i=>`<span><i class="sw k${i}"></i>${CN[i]}</span>`).join('')}</div>`;
   KS.filter(x=>x!=k).forEach(x=>{const c=rag(pts({c:tree(x)}));h+=`<div class="rr"><div class="rn"><span>${SUB[x].n}</span>${nums(c)}</div>${sbar(c,SUB[x].n)}</div>`});
-  h+=`<div class="rsec">${SUB[k].n} by section</div>`;
+  const bp=pts({c:tree(k)}).flatMap(n=>BITS[n.id]||[]);if(bp.length){const c=rag(bp);h+=`<div class="rr"><div class="rn"><span>${SUB[k].n} parts</span>${nums(c)}</div>${sbar(c,SUB[k].n+' parts')}</div>`}h+=`<div class="rsec">${SUB[k].n} by section</div>`;
   tree(k).forEach(sec=>{const c=rag(pts(sec)),nm=(sec.g?sec.g.split('|')[0]+' · ':'')+sec.t.replace('|',' ');h+=`<div class="rr sm"><div class="rn"><span>${esc(nm)}</span><span class="nums"><b>${c[1]}</b> R · <b>${c[2]}</b> A · <b>${c[3]}</b> G · ${c[0]} –</span></div>${sbar(c,nm)}</div>`})}
  $('rag').innerHTML=h}
 /* ---------- tests: date, topics, focus list ---------- */
@@ -2471,10 +3935,10 @@ function testItem(x,k){const mock=!!x.mock,subs=testSubs(x),ps=subs.flatMap(([s,
    <div class="gact"><button class="lnk" data-a="tedit" data-id="${x.id}">Edit</button><button class="lnk" data-a="tfilt" data-id="${x.id}">${on?'Show all topics':'Show only these topics'}</button><button class="lnk" data-a="ttodo" data-id="${x.id}">Add to to-do</button><button class="lnk red${armed=='t'+x.id?' arm':''}" data-a="tdel" data-id="${x.id}">${armed=='t'+x.id?`Delete ${mock?'paper':'test'}?`:'Delete'}</button></div></div>`}
  return h+'</div>'}
 function renderTests(k){const L=testsOf(k),M=L.filter(x=>x.mock),C=L.filter(x=>!x.mock);
- let h=`<div class="rh tsh"><b>Mock papers</b><button class="lnk" data-a="tnew">+ Add paper</button></div>`;
- if(!M.length)h+=`<p class="hint in tsp">Add each ${SUB[k].n} mock paper with its date, start time and length, Papers use the topics you’ve ticked in In the mocks.</p>`;
- $('tests').innerHTML=h+M.map(x=>testItem(x,k)).join('');
- const c=$('ctests'),o=U.open['ct'+k];c.hidden=!C.length;c.innerHTML=C.length?`<button class="rgh" data-a="tog" data-id="ct${k}" aria-expanded="${!!o}"><span class="rgt"><b>Class tests</b><span class="cnt">${C.length}</span></span><i class="chev"></i></button>${o?C.map(x=>testItem(x,k)).join(''):''}`:''}
+ const po=U.open['pp'+k];let h=`<div class="rh tsh"><button class="mpt" data-a="tog" data-id="pp${k}" aria-expanded="${!!po}"><i class="chev"></i><b>${SUB[k].n} papers</b><span class="cnt">${M.length||''}</span></button><button class="lnk" data-a="tnew">+ Add</button></div>`;
+ if(po&&!M.length)h+=`<p class="hint in tsp">Add each paper with its date and time.</p>`;
+ $('tests').innerHTML=h+(po?M.map(x=>testItem(x,k)).join(''):'');
+ const c=$('ctests'),o=U.open['ct'+k];c.hidden=!C.length||!po;c.innerHTML=C.length?`<button class="rgh" data-a="tog" data-id="ct${k}" aria-expanded="${!!o}"><span class="rgt"><b>Class tests</b><span class="cnt">${C.length}</span></span><i class="chev"></i></button>${o?C.map(x=>testItem(x,k)).join(''):''}`:''}
 /* ---------- Mocks: countdown, readiness per topic, past papers, grades ---------- */
 const RL=['Not rated','Not ready','Shaky','Nearly there','Ready'],RS=['','Not ready','Shaky','Nearly','Ready'],GR=['A*','A','B','C','D','E'];
 let idK=null;const kOf=id=>{if(!idK){idK={};KS.forEach(k=>tree(k).forEach(sc=>sc.c.forEach(u=>idK[u.id]=k)))}return idK[id]};
@@ -2491,20 +3955,42 @@ function predicted(k){const L=[...S.mk.pp.filter(x=>x.s==k&&pctOf(x.g,x.m)!=null
 function weakTopics(k){const agg={};testsOf(k).forEach(x=>topicMarks(x).forEach(([u,v])=>{const a=agg[u]=agg[u]||{g:0,m:0};a.g+= +v.g;a.m+= +v.m}));
  const rows=Object.entries(agg).map(([u,a])=>({u,p:Math.round(a.g/a.m*100),nm:subName(k,u)})).filter(r=>r.nm).sort((a,b)=>a.p-b.p),lo=rows.filter(r=>r.p<60);return lo.length?lo:rows.slice(0,3)}
 function renderMkC(){const t=today(),all=S.tests.filter(y=>y.mock),key=y=>(y.date||'9')+(y.tm||''),up=all.filter(y=>y.date&&y.date>=t).sort((a,b)=>key(a)<key(b)?-1:1);let h;
- if(!all.length)h=`<div class="mkcd"><span class="mkn sm">–</span><span><b>No mock papers yet</b><small>Pick a subject below and tap + Add paper for each mock. The countdown starts once they have dates.</small></span></div>`;
- else if(!up.length){const dated=all.some(y=>y.date);h=`<div class="mkcd"><span class="mkn sm">${dated?'✓':'–'}</span><span><b>${dated?'Mocks finished':'Add dates to your papers'}</b><small>${dated?'Enter your marks in each paper to see your results and weakest topics.':'Give each paper a date to start the countdown.'}</small></span></div>`}
- else{const f=up[0],dd=daysTo(f.date),nx=all.some(y=>y.date&&y.date<t);
-  h=`<div class="mkcd"><span class="mkn${dd==0?' sm':''}">${dd==0?'Today':dd}</span><span><b>${dd==0?`Your ${nx?'next':'first'} mock is today`:`day${dd==1?'':'s'} until your ${nx?'next':'first'} mock`}</b><small>${up.length} paper${up.length==1?'':'s'} to go</small></span></div>`;
-  h+=up.slice(0,3).map(y=>{const d=daysTo(y.date);return`<button class="uprow" data-a="tsgo" data-id="${y.id}"><span class="upd"><b>${d==0?'Today':d}</b>${d==0?'':`<small>day${d==1?'':'s'}</small>`}</span><span class="tx"><b>${esc(y.name)}</b><em class="tag"><i style="background:var(--${y.s})"></i>${SUB[y.s].n} · ${fmtD(y.date)}${y.tm?' · '+y.tm:''}${y.len?' · '+fmtLen(y.len):''}</em></span><i class="chev"></i></button>`}).join('')+(up.length>3?`<p class="hint in" style="padding:8px 0 12px">and ${up.length-3} more in Papers</p>`:'')}
+ if(!all.length)h=`<button class="mkcd" data-a="tnew"><span class="mkn sm">+</span><span><b>Add your mock papers</b><small>Dates start the countdown</small></span><i class="chev"></i></button>`;
+ else if(!up.length){const dated=all.some(y=>y.date);h=`<div class="mkcd"><span class="mkn sm">${dated?'✓':'–'}</span><span><b>${dated?'Mocks finished':'Add dates to your papers'}</b></span></div>`}
+ else{const f=up[0],dd=daysTo(f.date),nx=all.some(y=>y.date&&y.date<t),o=U.open.mkup,row=y=>{const d=daysTo(y.date);return`<button class="uprow" data-a="tsgo" data-id="${y.id}"><span class="upd"><b>${d==0?'Today':d}</b>${d==0?'':`<small>day${d==1?'':'s'}</small>`}</span><span class="tx"><b>${esc(y.name)}</b><em class="tag"><i style="background:var(--${y.s})"></i>${SUB[y.s].n} · ${fmtD(y.date)}${y.tm?' · '+y.tm:''}</em></span><i class="chev"></i></button>`};
+  h=`<button class="mkcd" data-a="tsgo" data-id="${f.id}"><span class="mkn${dd==0?' sm':''}">${dd==0?'Today':dd}</span><span><b>${dd==0?'Mock today':`day${dd==1?'':'s'} to your ${nx?'next':'first'} mock`}</b><small><i style="background:var(--${f.s})"></i>${esc(f.name)} · ${fmtD(f.date)}${f.tm?' · '+f.tm:''}</small></span><i class="chev"></i></button>`;
+  if(up.length>1)h+=`<button class="donet${o?' open':''}" data-a="tog" data-id="mkup" aria-expanded="${!!o}"><span>${up.length-1} more paper${up.length==2?'':'s'}</span><i class="chev"></i></button>`+(o?up.slice(1).map(row).join(''):'')}
  $('mkc').innerHTML=h}
-function mkTopic(u){const o=isOut(u.id),l=rdOf(u.id);return`<div class="mkt${o?' out':''}"><div class="mkth"><button class="ck mkck${o?'':' on'}" data-a="mkIn" data-id="${u.id}" aria-pressed="${!o}" aria-label="${esc(u.t)} is in the mocks"><i>${o?'':'✓'}</i></button><span class="mktn">${title(u.t)}</span></div>${o?'':`<div class="mkc" role="group" aria-label="How ready are you?">${[1,2,3,4].map(i=>`<button class="rdb q${i}${l==i?' on':''}" data-a="mkRd" data-id="${u.id}" data-l="${i}" aria-pressed="${l==i}">${RS[i]}</button>`).join('')}</div>`}</div>`}
-function renderMkR(k){const t=tree(k),ids=t.flatMap(s=>s.c.map(u=>u.id)),inn=ids.filter(id=>!isOut(id)),rs=rdSum(inn),nOut=ids.length-inn.length;let g=null;
- let h=`<div class="rh tsh"><b>What’s in your mocks</b><span class="cnt">${inn.length} of ${ids.length} topics</span></div><div class="mkr">${inn.length?`${rdBar(rs.c,SUB[k].n+' readiness')}<div class="lg">${[1,2,3,4,0].map(i=>`<span><i class="sw q${i}"></i>${RL[i]} <b>${rs.c[i]}</b></span>`).join('')}</div>`:''}<p class="hint" style="margin:0">${inn.length?`Tick every topic that’s in your ${SUB[k].n} mocks, then rate how ready you are. You’re ${rs.p}% ready.`:`Tick every topic that’s in your ${SUB[k].n} mocks. Tick a section to add all of it, or open it to tick single topics.`}</p><div class="mkq"><button class="lnk" data-a="mkAll">Tick all</button>${inn.length?'<button class="lnk" data-a="mkNone">Clear ticks</button>':''}</div></div>`;
- t.forEach(sec=>{if(sec.g&&sec.g!=g){g=sec.g;h+=`<div class="tpg">${esc(g.split('|')[0])}</div>`}
-  const sid=sec.c.map(u=>u.id),si=sid.filter(id=>!isOut(id)),ss=rdSum(si),o=U.open['mk'+sec.id],allOut=sid.length&&!si.length,no=sid.length-si.length;
-  h+=`<div class="mks${o?' open':''}${allOut?' out':''}"><div class="sh"><button class="ck mkck${!allOut&&!no?' on':!allOut?' some':''}" data-a="mkSecIn" data-id="${sec.id}" aria-pressed="${!allOut&&!no}" aria-label="Whole section in the mocks"><i>${!allOut&&!no?'✓':!allOut?'–':''}</i></button><button class="tt" data-a="tog" data-id="mk${sec.id}" aria-expanded="${!!o}"><i class="chev"></i><span>${title(sec.t)}</span></button><span class="cnt">${si.length}/${sid.length}${si.length?` · ${ss.p}% ready`:''}</span></div>`;
-  if(o)h+=sec.c.map(mkTopic).join('');
+function plSt(k,id){const t=today(),L=linkedTo(k,{us:[id]}),dn=L.filter(i=>i.d),up=L.filter(i=>!i.d&&i.due&&i.due>=t).sort((a,b)=>a.due<b.due?-1:1),ov=L.filter(i=>!i.d&&i.due&&i.due<t),cv=!dn.length&&covOf(id,holSes(k));
+ const last=dn.map(i=>i.dn||i.due||'').filter(Boolean).sort().at(-1);return{z:dn.length||cv?2:up.length?1:ov.length?3:0,dn:dn.length,cv,last,next:up[0]&&up[0].due,nUp:up.length,ov:ov.length}}
+function plLine(k,u){const p=plSt(k,u.id),bits=[];
+ if(p.dn)bits.push(`<b><i class="pz2"></i>Done${p.dn>1?' ×'+p.dn:''}${p.last?' · '+fmtD(p.last):''}</b>`);else if(p.cv)bits.push('<b><i class="pz2"></i>Covered</b>');
+ if(p.next)bits.push(`<b><i class="pz1"></i>Planned ${fmtD(p.next)}${p.nUp>1?` +${p.nUp-1} more`:''}</b>`);
+ if(p.ov)bits.push(`<b><i class="pz3"></i>${p.ov} missed</b>`);
+ if(!bits.length)bits.push('<span class="no"><i class="sw pz0" style="width:8px;height:8px;border-radius:4px;margin-right:5px"></i>Not planned yet</span>');
+ return`<div class="pst">${bits.join('')}<button class="lnk" data-a="mkPlan" data-id="${u.id}">+ Plan</button></div>`}
+function mkTopic(u){const o=isOut(u.id),l=rdOf(u.id),op=!o&&U.open['mt'+u.id],p=o?null:plSt(kOf(u.id),u.id);
+ const st=!p?'':p.dn?`Done${p.dn>1?' ×'+p.dn:''}${p.last?' · '+fmtD(p.last):''}`:p.cv?'Covered':p.next?`Planned ${fmtD(p.next)}`:p.ov?`${p.ov} missed`:'Not planned';
+ return`<div class="mkt${o?' out':''}${op?' open':''}"><div class="mkth"><button class="ck mkck${o?'':' on'}" data-a="mkIn" data-id="${u.id}" aria-pressed="${!o}" aria-label="${esc(u.t)} is in the mocks"><i>${o?'':'✓'}</i></button>${o?`<button class="mktb" data-a="mkIn" data-id="${u.id}"><span class="mktn">${title(u.t)}</span></button>`:`<button class="mktb" data-a="tog" data-id="mt${u.id}" aria-expanded="${!!op}"><span class="mktn">${title(u.t)}</span><small class="mkss"><i class="pz${p.z}"></i>${st}</small></button><button class="rdp q${l}" data-a="tog" data-id="mt${u.id}" aria-label="How ready: ${l?RL[l]:'not rated'}">${l?RS[l]:'Rate'}</button>`}</div>${op?`<div class="rseg" role="group" aria-label="How ready are you?">${[1,2,3,4].map(i=>`<button class="q${i}${l==i?' on':''}" data-a="mkRd" data-id="${u.id}" data-l="${i}" aria-pressed="${l==i}"><i class="q${i}"></i>${RS[i]}</button>`).join('')}</div>${plLine(kOf(u.id),u)}`:''}</div>`}
+function mkMatch(f,id,Z){if(!f)return true;const n=+f[1];return f[0]=='r'?rdOf(id)==n:Z[id]==n}
+function renderMkR(k){const t=tree(k),ids=t.flatMap(s=>s.c.map(u=>u.id)),inn=ids.filter(id=>!isOut(id)),rs=rdSum(inn),Z={};let g=null;inn.forEach(id=>Z[id]=plSt(k,id).z);const zc=[0,0,0,0];inn.forEach(id=>zc[Z[id]]++);
+ U.mkf=U.mkf||{};let f=U.mkf[k]||'';if(!inn.length)f='';
+ const R=[1,2,3,4,0].map(i=>({f:'r'+i,c:'q'+i,l:i?RS[i]:'Unrated',n:rs.c[i]})),P=[[2,'Revised'],[1,'Planned'],[3,'Missed'],[0,'To plan']].map(([z,l])=>({f:'z'+z,c:'pz'+z,l,n:zc[z]})).filter(x=>x.n||x.f!='z3'),
+  bar=L=>`<div class="mbar${L.some(x=>x.f==f)?' f':''}">${L.filter(x=>x.n).map(x=>`<button class="${x.c}${x.f==f?' on':''}" style="flex-grow:${x.n}" data-a="mkF" data-f="${x.f}" aria-label="${x.l}: ${x.n}"></button>`).join('')}</div>`,
+  chips=L=>`<div class="mch">${L.map(x=>`<button class="${x.f==f?'on':''}${x.n?'':' z'}"${x.n||x.f==f?'':' disabled'} data-a="mkF" data-f="${x.f}" aria-pressed="${x.f==f}"><i class="${x.c}"></i>${x.l}<b>${x.n}</b></button>`).join('')}</div>`,
+  so=!U.open.mkS0;
+ let h=`<button class="mkhd" data-a="tog" data-id="mkS0" aria-expanded="${so}"><span><b>What’s in your mocks</b><small>${inn.length} of ${ids.length} topics</small></span>${inn.length?`<span class="mkpc"><b>${rs.p}%</b><small>ready</small></span>`:''}<i class="chev"></i></button>`;
+ if(!inn.length)h+=`<div class="mkfe"><p class="hint" style="margin:0">Tick the topics in your ${SUB[k].n} mocks below.</p><button class="abtn" data-a="mkAll">Tick them all</button></div>`;
+ else if(so)h+=`<div class="mkb"><div class="mkl"><span>How ready</span><small>${rs.c[4]} of ${inn.length} ready</small></div>${bar(R)}${chips(R)}<div class="mkl"><span>Revision</span><small>${zc[2]+zc[1]} of ${inn.length} planned</small></div>${bar(P)}${chips(P)}</div>`;
+ const fl=f&&(R.concat(P).find(x=>x.f==f)||{}).l,fn=f?inn.filter(id=>mkMatch(f,id,Z)).length:0;
+ if(f)h+=`<div class="mkfb"><span>Showing <b>${fl}</b> · ${fn}</span><button class="lnk" data-a="mkF" data-f="">Show all</button></div>`;
+ t.forEach(sec=>{const sid=sec.c.map(u=>u.id),si=sid.filter(id=>!isOut(id)),ss=rdSum(si),allOut=sid.length&&!si.length,no=sid.length-si.length,np=si.filter(id=>!Z[id]||Z[id]==3).length,show=f?sec.c.filter(u=>!isOut(u.id)&&mkMatch(f,u.id,Z)):sec.c;
+  if(f&&!show.length)return;const o=f||U.open['mk'+sec.id];
+  if(sec.g&&sec.g!=g){g=sec.g;h+=`<div class="tpg">${esc(g.split('|')[0])}</div>`}
+  h+=`<div class="mks${o?' open':''}${allOut?' out':''}"><div class="sh"><button class="ck mkck${!allOut&&!no?' on':!allOut?' some':''}" data-a="mkSecIn" data-id="${sec.id}" aria-pressed="${!allOut&&!no}" aria-label="Whole section in the mocks"><i>${!allOut&&!no?'✓':!allOut?'–':''}</i></button><button class="tt" data-a="tog" data-id="mk${sec.id}" aria-expanded="${!!o}"><i class="chev"></i><span class="mkst"><span>${title(sec.t)}</span>${si.length?`<span class="mbar sm">${[1,2,3,4,0].filter(i=>ss.c[i]).map(i=>`<i class="q${i}" style="flex-grow:${ss.c[i]}"></i>`).join('')}</span>`:''}</span></button><span class="mkm">${si.length?`<b>${ss.p}%</b><small>${np?np+' to plan':'all planned'}</small>`:'<small>Not in</small>'}</span></div>`;
+  if(o)h+=show.map(mkTopic).join('');
   h+='</div>'});
+ h+=`<div class="mkft"><span>${inn.length}/${ids.length} in your mocks</span><button class="lnk" data-a="mkAll">Tick all</button>${inn.length?'<button class="lnk" data-a="mkNone">Clear</button>':''}</div>`;
  $('mkr').innerHTML=h}
 function renderMkP(k){const L=S.mk.pp.filter(x=>x.s==k),dn=L.filter(x=>pctOf(x.g,x.m)!=null),avg=dn.length?Math.round(dn.reduce((a,x)=>a+pctOf(x.g,x.m),0)/dn.length):null;
  let h=`<div class="rh tsh"><b>Past papers</b><span class="cnt">${L.length?`${dn.length} of ${L.length} done${avg!=null?` · average ${avg}%`:''}`:''}</span></div>`;
@@ -2555,12 +4041,20 @@ function renderSubj(k){const t=tree(k),all=pts({c:t}),N=all.length||1,rd=all.fil
 const ACT={l:['Learn it','Learn'],n:['Make notes','Notes'],q:['Do questions','Questions'],r:['Get it Ready','Ready']};
 const actsFor=k=>['l',...(SUB[k].notes?['n']:[]),'q','r'];
 /* ticking a linked task sets the matching flag on its spec point; unticking undoes it if the task set it */
-function linkTick(t){if(t.sel)return linkSel(t);if(!t.pid||!t.act)return;const s=S.p[t.pid]=Object.assign({},S.p[t.pid]);
- if(t.d){t.prev=s[t.act]?1:0;s[t.act]=1;if(t.act=='r'){s.l=1;s.rt=s.rt||Date.now()}}else if(!t.prev){s[t.act]=0;if(t.act=='r')delete s.rt}}
-function linkSel(t){const pv=t.pv=t.pv||{};
- if(t.d){t.sel.forEach(id=>{if(BITP[id]&&!S.bt[id]){S.bt[id]=1;(pv.b=pv.b||[]).push(id)}});
-  if(t.act){const pids=new Set(t.sel.map(id=>BITP[id]||id).filter(id=>!kOf(id)));pids.forEach(pid=>{const B=BITS[pid];if(B&&!B.every(x=>S.bt[x.id]))return;const s=S.p[pid]=Object.assign({},S.p[pid]);if(s[t.act])return;s[t.act]=1;if(t.act=='r'){s.l=1;s.rt=s.rt||Date.now()}(pv.p=pv.p||[]).push(pid)})}}
- else{(pv.b||[]).forEach(id=>delete S.bt[id]);(pv.p||[]).forEach(pid=>{const s=S.p[pid]=Object.assign({},S.p[pid]);s[t.act]=0;if(t.act=='r')delete s.rt});t.pv={}}}
+function setRaw(id,f,v){const s=S.p[id]=Object.assign({},S.p[id]);s[f]=v;if(f=='r'){if(v)s.l=1;if(!BITP[id]){if(v)s.rt=s.rt||Date.now();else delete s.rt}}}
+function markPt(id,f){const v=P(id)[f];S.todo.items.forEach(i=>{if(i.pid==id&&i.act==f){if(v&&!i.d){markD(i,1);i.prev=0}else if(!v&&i.d)markD(i,0)}})}
+/* set a tick on a part or a spec point; returns the ticks that changed on the parent point */
+function setFlag(id,f,v,ui){const pid=BITP[id];if(pid){setRaw(id,f,v);const ch=upPt(S.p,pid);if(ui)ch.forEach(g=>markPt(pid,g));return ch}
+ const B=BITS[id];if(B)B.forEach(x=>setRaw(x.id,f,v));setRaw(id,f,v);if(B)upPt(S.p,id);if(ui)markPt(id,f);return[]}
+const ptRef=pid=>{const t=PTT[pid]||'',m=t.match(/^(\(\w+\)|\d+(?:\.\d+)+)\s/);return m?m[1]:ptShort(t)};
+/* ticking a linked task sets the matching tick on its spec point (and all its parts); unticking undoes only what the task set */
+function linkTick(t){if(t.sel)return linkSel(t);if(!t.pid||!t.act)return;const a=t.act;
+ if(t.d){t.prev=P(t.pid)[a]?1:0;t.pb=(BITS[t.pid]||[]).filter(x=>!P(x.id)[a]).map(x=>x.id);setFlag(t.pid,a,1)}
+ else if(!t.prev){if(t.pb&&BITS[t.pid]){t.pb.forEach(id=>setRaw(id,a,0));setRaw(t.pid,a,0);upPt(S.p,t.pid)}else setFlag(t.pid,a,0);delete t.pb}}
+function linkSel(t){const pv=t.pv=t.pv||{},a=t.act;if(!a)return;
+ if(t.d){const ids=new Set();t.sel.forEach(id=>{if(BITP[id])ids.add(id);else if(BITS[id])BITS[id].forEach(x=>ids.add(x.id));else{const r=kOf(id)&&subName(t.s,id);if(r)r[1].c.forEach(n=>(BITS[n.id]?BITS[n.id].map(x=>x.id):[n.id]).forEach(x=>ids.add(x)));else ids.add(id)}});
+  ids.forEach(id=>{if(!P(id)[a]){setRaw(id,a,1);(pv.b=pv.b||[]).push(id)}});new Set([...ids].map(id=>BITP[id]||id)).forEach(pid=>upPt(S.p,pid))}
+ else{const par=new Set();(pv.b||[]).forEach(id=>{setRaw(id,a,0);par.add(BITP[id]||id)});(pv.p||[]).forEach(pid=>{if(!BITS[pid])setRaw(pid,a,0);par.add(pid)});par.forEach(pid=>upPt(S.p,pid));t.pv={}}}
 /* names of the parts picked for a task */
 function partName(k,id){if(BITT[id])return BITT[id];const u=parentOf(k,id);if(u){const n=u.c.find(x=>x.id==id);if(n)return ptShort(n.t)}const r=subName(k,id);return r?shortT(r[1].t):''}
 const selNames=i=>{if(!i.sel||!i.sel.length||!KS.includes(i.s))return'';const n=i.sel.map(id=>partName(i.s,id)).filter(Boolean);return`${n.length} part${n.length==1?'':'s'}: ${n.slice(0,3).join(', ')}${n.length>3?` +${n.length-3} more`:''}`};
@@ -2716,12 +4210,12 @@ function renderHol(){const H=hol(),t=today(),days=[];for(let d=H.a;d<=H.b&&days.
 /* ---------- Tests tab: subject picker, coming up, tests and results ---------- */
 const curK=()=>U.tab=='x'?(U.ts||'m'):U.tab;
 function renderTestsTab(){if(U.mvv!=4){U.mvv=4;if(!U.mv||U.mv=='cal')U.mv='r';saveUI()}const k=U.ts=U.ts||'m',cal=U.xv=='cal',v=cal?'cal':U.mv||'r';$('mkc').hidden=cal;$('tseg').hidden=cal;$('mkv').hidden=cal;if(cal)$('mkc').innerHTML='';else renderMkC();
- $('tseg').innerHTML=KS.map(x=>{const n=S.tests.filter(y=>y.s==x&&y.mock).length;return`<button class="${x==k?'on':''}" data-a="ts" data-t="${x}" aria-pressed="${x==k}"><i style="background:var(--${x})"></i>${SUB[x].n}${n?` <span class="n">${n}</span>`:''}</button>`}).join('');
- $('mkv').innerHTML=cal?'':[['r','In the mocks'],['p','Papers'],['pp','Past papers'],['g','Results']].map(([a,l])=>`<button class="${a==v?'on':''}" data-a="mv" data-v="${a}" aria-pressed="${a==v}">${l}</button>`).join('');
- const vis=(id,on)=>{$(id).hidden=!on;if(!on)$(id).innerHTML=''};vis('mcal',v=='cal');vis('tests',v=='p');vis('mkr',v=='r');vis('mkp',v=='pp');vis('mkg',v=='g');
- if(v=='cal')renderMkCal();if(v=='p')renderTests(k);else vis('ctests',0);if(v=='r')renderMkR(k);if(v=='pp')renderMkP(k);if(v=='g')renderMkG(k);renderResults(k)}
+ $('tseg').innerHTML=KS.map(x=>{const n=0;return`<button class="${x==k?'on':''}" data-a="ts" data-t="${x}" aria-pressed="${x==k}"><i style="background:var(--${x})"></i>${SUB[x].n}${n?` <span class="n">${n}</span>`:''}</button>`}).join('');
+ U.mv='r';$('mkv').hidden=true;$('mkv').innerHTML='';
+ const vis=(id,on)=>{$(id).hidden=!on;if(!on)$(id).innerHTML=''};vis('mcal',cal);vis('tests',!cal);vis('mkr',!cal);vis('mkp',0);vis('mkg',0);vis('results',0);
+ if(cal){renderMkCal();vis('ctests',0)}else{renderTests(k);renderMkR(k)}}
 const NAV=[['s','Subjects'],['x','To do & mocks'],['c','Plan']],XV=[['t','To do'],['cal','Calendar'],['m','Mocks']];
-function render(){idK=null;if(U.tab=='t'){U.tab='x';U.xv='t'}if(!XV.some(a=>a[0]==U.xv))U.xv='cal';const k=U.tab,isC=k=='c',isX=k=='x',isT=isX&&U.xv=='t',isM=isX&&!isT,sub=!isC&&!isX;if(sub)U.sub=k;document.documentElement.style.setProperty('--ac','var(--ink)');document.documentElement.style.setProperty('--sc',`var(--${k})`);
+function render(){idK=null;TMc=null;if(U.tab=='t'){U.tab='x';U.xv='t'}if(!XV.some(a=>a[0]==U.xv))U.xv='cal';const k=U.tab,isC=k=='c',isX=k=='x',isT=isX&&U.xv=='t',isM=isX&&!isT,sub=!isC&&!isX;if(sub)U.sub=k;document.documentElement.style.setProperty('--ac','var(--ink)');document.documentElement.style.setProperty('--sc',`var(--${k})`);
  const tt=$('ttl');tt.classList.toggle('tabs',sub||isX);tt.classList.toggle('x3',isX);tt.innerHTML=sub?KS.map(x=>`<button class="${x==k?'on':''}" data-a="tab" data-t="${x}" aria-pressed="${x==k}">${SUB[x].n}</button>`).join(''):isX?XV.map(([v,l])=>`<button class="${v==U.xv?'on':''}" data-a="xv" data-v="${v}" aria-pressed="${v==U.xv}">${l}</button>`).join(''):esc(SUB[k].n);
  $('eye').textContent=sub?SUB[k].eye:'';$('eye').hidden=!sub;$('subj').hidden=!sub;$('todo').hidden=!isT;$('cal').hidden=!isC;$('edit').hidden=!sub||!edit;$('more').hidden=sub&&edit;$('edit').classList.add('on');
  $('setSub').hidden=!sub;if(sub)$('setN').textContent=SUB[k].n;$('untick').textContent=armed=='untick'?'Tap again to clear':`Clear ${sub?SUB[k].n+' ':''}progress`;$('untick').classList.toggle('arm',armed=='untick');
@@ -2741,7 +4235,7 @@ const A={
  edit:()=>{hide('setS');edit=!edit;render();scrollTo(0,0)},
  tog:e=>{const id=e.dataset.id;U.open[id]=!U.open[id];saveUI();render()},
  flt:e=>{U.flt=e.dataset.f;saveUI();render()},
- set:e=>{const id=e.dataset.id,f=e.dataset.f,s=S.p[id]=Object.assign({},S.p[id]);s[f]=s[f]?0:1;if(f=='r'){if(s.r){s.l=1;s.rt=Date.now()}else delete s.rt}S.todo.items.forEach(i=>{if(i.pid==id&&i.act==f){if(s[f]&&!i.d){markD(i,1);i.prev=0}else if(!s[f]&&i.d)markD(i,0)}});save();render()},
+ set:e=>{const id=e.dataset.id,f=e.dataset.f,v=P(id)[f]?0:1,pid=BITP[id],ch=setFlag(id,f,v,1);save();render();if(pid&&ch.includes(f))toast(v?`Every part done: ${ptRef(pid)} ticked ${FN[f]}`:`${ptRef(pid)} is no longer ticked ${FN[f]}`);else if(!pid&&BITS[id])toast(`${FN[f]} ${v?'ticked':'unticked'} on all ${BITS[id].length} parts`)},
  dot:e=>{const s=S.p[e.dataset.id]=Object.assign({},S.p[e.dataset.id]);s.c=((s.c||0)+1)%4;save();render()},
  todo:e=>openAdd(U.tab,e.dataset.id,0),
  addsec:e=>openAdd(U.tab,0,e.dataset.id),
@@ -2762,7 +4256,7 @@ const A={
  addpt:e=>{const id=e.dataset.id,v=val('np-'+id);if(!v)return;find(U.tab,id).n.c.push({id:U.tab+'~'+uid(),t:v});save();render();const n=$('np-'+id);n&&n.focus()},
  addsub:e=>{const id=e.dataset.id,v=val('ns-'+id);if(!v)return;const nid=U.tab+'~'+uid();find(U.tab,id).n.c.push({id:nid,t:v,c:[]});U.open[nid]=1;saveUI();save();render()},
  addsecn:()=>{const v=val('nsec');if(!v)return;const t=etree(U.tab),nid=U.tab+'~'+uid(),last=t[t.length-1],s={id:nid,t:v,c:[]};if(last&&last.g)s.g=last.g;t.push(s);U.open[nid]=1;saveUI();save();render()},
- untick:()=>{if(!arm('untick'))return;hide('setS');pts({c:tree(U.tab)}).forEach(n=>delete S.p[n.id]);save();toast(`${SUB[U.tab].n} progress cleared`);render()},
+ untick:()=>{if(!arm('untick'))return;hide('setS');pts({c:tree(U.tab)}).forEach(n=>{delete S.p[n.id];(BITS[n.id]||[]).forEach(x=>delete S.p[x.id])});save();toast(`${SUB[U.tab].n} progress cleared`);render()},
  tt:e=>{U.tt=e.dataset.t;saveUI();render()},
  tv:e=>{U.tv=e.dataset.v;saveUI();render()},
  addtask:()=>{const v=val('nt');if(!v)return;S.todo.items.push({id:uid(),t:v,s:U.tt,d:0});save();render();$('nt').focus()},
@@ -2781,7 +4275,7 @@ const A={
  gsched:e=>openSched(e.dataset.id,1),
  tnew:()=>openTest(curK(),0,1),tedit:e=>openTest(curK(),e.dataset.id),
  ts:e=>{U.ts=e.dataset.t;saveUI();render()},
- tsgo:e=>{const y=S.tests.find(z=>z.id==e.dataset.id);if(!y)return;U.ts=y.s;U.mv='p';U.open['t'+y.id]=1;saveUI();render();const el=document.querySelector(`[data-id="t${y.id}"]`);if(el)el.scrollIntoView({block:'center',behavior:'smooth'})},tsX:()=>hide('tstS'),
+ tsgo:e=>{const y=S.tests.find(z=>z.id==e.dataset.id);if(!y)return;U.ts=y.s;U.mv='r';U.open['pp'+y.s]=1;U.open['t'+y.id]=1;saveUI();render();const el=document.querySelector(`[data-id="t${y.id}"]`);if(el)el.scrollIntoView({block:'center',behavior:'smooth'})},tsX:()=>hide('tstS'),
  tpsub:e=>{const id=e.dataset.id;tsel.has(id)?tsel.delete(id):tsel.add(id);renderPick()},
  tpsec:e=>{const r=find(tsCtx.k,e.dataset.id,1),ids=r.n.c.map(u=>u.id),all=ids.every(i=>tsel.has(i));ids.forEach(i=>all?tsel.delete(i):tsel.add(i));renderPick()},
  tpall:()=>{tree(tsCtx.k).forEach(s=>s.c.forEach(u=>{if(!(tsCtx.mock&&isOut(u.id)))tsel.add(u.id)}));renderPick()},tpnone:()=>{tsel.clear();renderPick()},
@@ -2796,7 +4290,7 @@ const A={
  fdel:e=>{const x=S.tests.find(t=>t.id==e.dataset.id);x.focus=x.focus.filter(f=>f.id!=e.dataset.f);save();render()},
  ftodo:e=>{const[x,f]=findF(e.dataset.f);if(!f)return;const ex=S.todo.items.find(i=>i.fid==f.id);if(ex){S.todo.items=S.todo.items.filter(i=>i!==ex);toast('Removed from to-do')}else{S.todo.items.push({id:uid(),t:`${f.t} (${x.name})`,s:x.s,fid:f.id,d:f.d||0});toast(`Added to ${TL[x.s]} to-do`)}save();render()},
  dgtick:e=>{const ids=new Set(descIds(e.dataset.id)),its=S.todo.items.filter(i=>ids.has(i.g)&&i.due==(e.dataset.day||U.day)),v=its.every(i=>i.d)?0:1;its.forEach(i=>{if(i.d!=v){markD(i,v);linkTick(i)}});save();render()},
- day:e=>{U.day=e.dataset.d;U.mon=U.day.slice(0,7);saveUI();render();if(e.dataset.from)A.newT(e)},
+ day:e=>{U.day=e.dataset.d;U.mon=U.day.slice(0,7);saveUI();render();if(e.dataset.from)A.dayS(e)},
  mon:e=>{const[y,m]=U.mon.split('-').map(Number),d=new Date(y,m-1+ +e.dataset.v,1);U.mon=ymd(d).slice(0,7);saveUI();render()},
  addday:()=>{const v=val('ct');if(!v)return;U.cs=$('cs').value;saveUI();S.todo.items.push({id:uid(),t:v,s:U.cs,due:U.day,d:0});save();render();$('ct').focus()},
  ovtoday:()=>{const t=today();let n=0;S.todo.items.forEach(i=>{if(i.due&&!i.d&&i.due<t){i.due=t;n++}});save();toast(`Moved ${n} to today`);render()},
@@ -2823,8 +4317,8 @@ const A={
  copy:()=>{hide('setS');const txt=JSON.stringify(S);const fb=()=>sheet('Copy backup','Select all and copy this text, then keep it somewhere safe.',txt,null);
   try{navigator.clipboard.writeText(txt).then(()=>toast('Backup copied'),fb)}catch(e){fb()}},
  restore:()=>{hide('setS');sheet('Restore backup','Paste a backup you copied earlier. It replaces everything in this tracker.','',()=>{try{const o=JSON.parse($('shX').value);if(!o||typeof o!='object'||!o.p)throw 0;S=norm(o);mergeNew();save();hide('sheet');toast('Backup restored');render()}catch(e){toast('That text isn’t a valid backup')}},'Restore')},
- tnote:e=>{const i=S.todo.items.find(x=>x.id==e.dataset.id);if(!i)return;noteId=i.id;$('noteT').textContent=i.t;$('noteX').value=i.note||'';const ks=KS.includes(i.s);$('noteI').innerHTML=ks?revInfo(i.s,tgtOf(i.s,i),i.due||today(),i.id):'';const c=$('noteC');c.dataset.arm='';c.textContent='Delete task';c.classList.remove('arm');$('noteS').querySelector('.card').scrollTop=0;$('noteS').hidden=false;if(!ks)setTimeout(()=>$('noteX').focus(),30)},
- noteSave:()=>{const i=S.todo.items.find(x=>x.id==noteId),v=$('noteX').value.replace(/\s+$/,'').replace(/^\s*\n/,'');hide('noteS');if(!i)return;if((i.note||'')==v)return;if(v)i.note=v;else delete i.note;save();toast(v?'Notes saved':'Notes cleared');render()},
+ tnote:e=>{const i=S.todo.items.find(x=>x.id==e.dataset.id);if(!i)return;noteId=i.id;$('noteT').value=i.t;$('noteX').value=i.note||'';const ks=KS.includes(i.s);$('noteI').innerHTML=ks?revInfo(i.s,tgtOf(i.s,i),i.due||today(),i.id):'';const c=$('noteC');c.dataset.arm='';c.textContent='Delete task';c.classList.remove('arm');$('noteS').querySelector('.card').scrollTop=0;$('noteS').hidden=false;if(!ks)setTimeout(()=>$('noteX').focus(),30)},
+ noteSave:()=>{const i=S.todo.items.find(x=>x.id==noteId),v=$('noteX').value.replace(/\s+$/,'').replace(/^\s*\n/,''),nt=$('noteT').value.trim();hide('noteS');if(!i)return;const tc=nt&&nt!=i.t,nc=(i.note||'')!=v;if(!tc&&!nc)return;if(tc)i.t=nt;if(v)i.note=v;else delete i.note;save();toast(tc&&nc?'Task saved':tc?'Task renamed':v?'Notes saved':'Notes cleared');render()},
  noteDel:e=>{if(e.dataset.arm!='1'){e.dataset.arm='1';e.textContent='Delete?';e.classList.add('arm');return}hide('noteS');delTask(noteId)},
  noteX:()=>hide('noteS'),
  newT:e=>{ntAct='';const from=(e&&e.dataset&&e.dataset.from)||'t',cal=from!='t',tv=U.tv||'a',t=today(),dow=pd(t).getDay(),wk=dow==6||dow==0?t:addD(t,6-dow),cd=from=='d'?dyD:U.day||t;ntCtx=from;
@@ -2835,14 +4329,15 @@ const A={
  ntEx:e=>{const id=e.dataset.id;ntOpen.has(id)?ntOpen.delete(id):ntOpen.add(id);ntPick()},
  ntAll:()=>{const B=bigOf(ntS,$('ntU').value);if(!B)return;ntRoots(ntS,B).forEach(n=>pkLeaves(ntS,n.id,n.kind).forEach(x=>ntSel.add(x)));ntPick();ntInfo()},
  ntNone:()=>{ntSel.clear();ntPick();ntInfo()},
- btk:e=>{const id=e.dataset.id;if(S.bt[id])delete S.bt[id];else S.bt[id]=1;save();render()},
+ ntWeak:()=>{const B=bigOf(ntS,$('ntU').value);if(!B)return;const L=ntRoots(ntS,B).flatMap(n=>pkLeaves(ntS,n.id,n.kind)).filter(x=>{const c=P(x).c;return c==1||c==2});if(!L.length)return toast('No red or amber parts here yet. Rate parts in Subjects.');ntSel.clear();L.forEach(x=>{ntSel.add(x);const p=BITP[x];if(p)ntOpen.add(p);const u=parentOf(ntS,p||x);if(u)ntOpen.add(u.id)});ntPick();ntInfo()},
  ntQ:e=>{$('ntD').value=e.dataset.d;ntChips();ntInfo()},
  ntSave:()=>{const k=ntS,ks=KS.includes(k),o=ks?ntTarget():null,T=o&&tgtOf(k,o);let v=$('ntT').value.trim(),ses=0;if(!v&&T)v=(ntAct?ACT[ntAct][1]+': ':'Revise ')+T.name;else if(!v&&ks){v=`${TL[k]} revision`;ses=1}if(!v)return $('ntT').focus();
   const d=$('ntD').value,tm=$('ntM').value,n=$('ntN').value.replace(/\s+$/,''),i={id:uid(),t:v,s:k,d:0};if(T){if(o.bt)i.bt=o.bt;if(o.sub)i.sub=o.sub;if(o.pid)i.pid=o.pid}if(ks&&ntAct)i.act=ntAct;if(ks&&ntSel.size)i.sel=[...ntSel];if(ses)i.ses=1;if(d){i.due=d;if(tm)i.tm=tm}if(n)i.note=n;S.todo.items.push(i);hide('newS');if(ks)U.ns=k;
   if(ntCtx!='t'){if(d&&ntCtx!='d'){U.day=d;U.mon=d.slice(0,7)}saveUI();save();toast(d?`Added to ${fmtD(d)}`:`Added to ${TL[k]} in To do`);return render()}
   if((U.tv||'a')=='a')U.tt=ntS;saveUI();save();const tv=U.tv||'a',t=today(),dow=pd(t).getDay(),sat=dow==0?addD(t,-1):addD(t,6-dow),seen=tv=='a'||tv=='t'&&d==t||tv=='w'&&(d==sat||d==addD(sat,1));toast(seen?'Task added':d?`Added for ${fmtD(d)}`:'Added to '+TL[ntS]+' in All');render()},
  ntX:()=>hide('newS'),
- mkRd:e=>{const id=e.dataset.id,l=+e.dataset.l;if(rdOf(id)==l)delete S.mk.rd[id];else S.mk.rd[id]=l;save();render()},
+ mkPlan:e=>{const id=e.dataset.id,k=kOf(id);if(!k)return;const B=bigs(k).find(b=>b.us.includes(id));A.newT({dataset:{from:'x'}});ntS=k;ntFill();if(!B)return;$('ntU').value=B.key;ntSubs();if(B.us.length>1)pkLeaves(k,id,'s').forEach(x=>ntSel.add(x));ntPick();ntInfo()},
+ mkRd:e=>{const id=e.dataset.id,l=+e.dataset.l;if(rdOf(id)==l)delete S.mk.rd[id];else{S.mk.rd[id]=l;delete U.open['mt'+id];saveUI()}save();render()},
  inOpen:e=>openIn(e.dataset.v||curK()),
  inTp:e=>{const id=e.dataset.id;insel.has(id)?insel.delete(id):insel.add(id);renderIn()},
  inSec:e=>{const r=find(inK,e.dataset.id,1);if(!r)return;const ids=r.n.c.map(u=>u.id),all=ids.every(i=>insel.has(i));ids.forEach(i=>all?insel.delete(i):insel.add(i));renderIn()},
@@ -2876,6 +4371,7 @@ const A={
  opts:()=>{$('setS').hidden=false},optsX:()=>hide('setS'),
  thm:e=>{U.theme=e.dataset.v;saveUI();render()},
  mv:e=>{U.mv=e.dataset.v;saveUI();render()},
+ mkF:e=>{const k=curK(),f=e.dataset.f;U.mkf=U.mkf||{};U.mkf[k]=!f||U.mkf[k]==f?'':f;if(U.mkf[k])U.open.mkS0=false;saveUI();render()},
  pv:e=>{U.pv=e.dataset.v;saveUI();render();scrollTo(0,0)},
  ngo:()=>{ngOpen=!ngOpen;render();if(ngOpen&&$('ng'))$('ng').focus()},
  holEdit:()=>{holEd=!holEd;render()},
@@ -2883,10 +4379,10 @@ const A={
  dyO:e=>{const v=+e.dataset.v;if(v)S.off[dyD]=v;else delete S.off[dyD];save();renderDay();render()},
  dySub:e=>{const k=e.dataset.v,ex=S.todo.items.find(i=>i.ses&&i.due==dyD&&i.s==k);if(ex){S.todo.items=S.todo.items.filter(i=>i!==ex);toast(`Removed ${TL[k]} from ${fmtD(dyD)}`)}else{S.todo.items.push({id:uid(),t:`${TL[k]} revision`,s:k,due:dyD,ses:1,d:0});toast(`${TL[k]} added to ${fmtD(dyD)}`)}save();renderDay();render()},
  dyX:()=>hide('dayS'),
- ses:e=>{const i=S.todo.items.find(x=>x.id==e.dataset.id);if(!i)return;seId=i.id;sesel.clear();(i.tp||[]).forEach(x=>sesel.add(x));$('seT').textContent=`${TL[i.s]} · ${i.due?fmtD(i.due,1):'No date yet'}`;$('seN').value=i.note||'';const d=$('seD');d.dataset.arm='';d.textContent='Remove';d.classList.remove('arm');renderSes();$('seK').scrollTop=0;$('sesS').hidden=false},
+ ses:e=>{const i=S.todo.items.find(x=>x.id==e.dataset.id);if(!i)return;seId=i.id;sesel.clear();(i.tp||[]).forEach(x=>sesel.add(x));$('seT').textContent=`${TL[i.s]} · ${i.due?fmtD(i.due,1):'No date yet'}`;$('seN').value=i.note||'';$('seTt').value=i.t;const d=$('seD');d.dataset.arm='';d.textContent='Remove';d.classList.remove('arm');renderSes();$('seK').scrollTop=0;$('sesS').hidden=false},
  seTp:e=>{const id=e.dataset.id;sesel.has(id)?sesel.delete(id):sesel.add(id);renderSes()},
  seSec:e=>{const i=S.todo.items.find(x=>x.id==seId),b=i&&blocks(i.s).find(x=>x.id==e.dataset.id);if(!b)return;const ids=b.us.map(u=>u.id),all=ids.every(x=>sesel.has(x));ids.forEach(x=>all?sesel.delete(x):sesel.add(x));renderSes()},
- seSave:()=>{const i=S.todo.items.find(x=>x.id==seId);hide('sesS');if(!i)return;const v=$('seN').value.replace(/\s+$/,'');if(v)i.note=v;else delete i.note;if(sesel.size)i.tp=[...sesel];else delete i.tp;save();toast('Saved');render()},
+ seSave:()=>{const i=S.todo.items.find(x=>x.id==seId);hide('sesS');if(!i)return;const nt=$('seTt').value.trim();if(nt)i.t=nt;const v=$('seN').value.replace(/\s+$/,'');if(v)i.note=v;else delete i.note;if(sesel.size)i.tp=[...sesel];else delete i.tp;save();toast('Saved');render()},
  seDel:e=>{if(e.dataset.arm!='1'){e.dataset.arm='1';e.textContent='Remove?';e.classList.add('arm');return}const i=S.todo.items.find(x=>x.id==seId);hide('sesS');if(!i)return;const j=S.todo.items.indexOf(i);S.todo.items.splice(j,1);save();render();toast(`Removed ${TL[i.s]} from ${i.due?fmtD(i.due):'your list'}`,()=>{S.todo.items.splice(Math.min(j,S.todo.items.length),0,i);save();render()})},
  seX:()=>hide('sesS'),
  undo:()=>{const f=undoFn;undoFn=null;$('toast').classList.remove('show');if(f)f()},
@@ -2903,9 +4399,10 @@ function ntFill(){const k=ntS,ks=KS.includes(k),ch=ks&&chosen(k);ntChips();$('nt
 /* parts picker: subtopics → spec points → parts; tick any level */
 const ntSel=new Set(),ntOpen=new Set();let ntAct='';
 function pkKids(k,id,kind){if(kind=='s'){const r=subName(k,id);return r?r[1].c.map(x=>({id:x.id,t:x.t,kind:'p'})):[]}if(kind=='p')return(BITS[id]||[]).map(x=>({id:x.id,t:x.t,kind:'b'}));return[]}
+const pkSt=id=>{const s=P(id),d=ntAct&&s[ntAct];return s.c||d?`<small class="pks">${s.c?`<i class="k${s.c}" title="${CN[s.c]}"></i>`:''}${d?FN[ntAct]+' ✓':''}</small>`:''};
 function pkLeaves(k,id,kind){const c=pkKids(k,id,kind);return c.length?c.flatMap(x=>pkLeaves(k,x.id,x.kind)):[id]}
 function pkRows(k,nodes,dep){return nodes.map(n=>{const L=pkLeaves(k,n.id,n.kind),on=L.filter(x=>ntSel.has(x)).length,all=on&&on==L.length,c=pkKids(k,n.id,n.kind),o=ntOpen.has(n.id);
- return`<div class="pkr d${Math.min(dep,2)}"><button class="tpr pk${all?' on':on?' some':''}" data-a="ntTk" data-id="${n.id}" data-k="${n.kind}" aria-pressed="${!!all}"><i>${all?'✓':on?'–':''}</i><span>${n.kind=='b'?esc(n.t):title(n.t)}</span>${c.length?`<small>${on?on+'/':''}${L.length}</small>`:''}</button>${c.length?`<button class="pkx${o?' open':''}" data-a="ntEx" data-id="${n.id}" aria-expanded="${o}" aria-label="${o?'Hide':'Show'} parts"><i class="chev"></i></button>`:''}</div>${o?pkRows(k,c,dep+1):''}`}).join('')}
+ return`<div class="pkr d${Math.min(dep,2)}"><button class="tpr pk${all?' on':on?' some':''}" data-a="ntTk" data-id="${n.id}" data-k="${n.kind}" aria-pressed="${!!all}"><i>${all?'✓':on?'–':''}</i><span>${n.kind=='b'?esc(n.t):title(n.t)}</span>${c.length?`<small>${on?on+'/':''}${L.length}</small>`:n.kind=='b'?pkSt(n.id):''}</button>${c.length?`<button class="pkx${o?' open':''}" data-a="ntEx" data-id="${n.id}" aria-expanded="${o}" aria-label="${o?'Hide':'Show'} parts"><i class="chev"></i></button>`:''}</div>${o?pkRows(k,c,dep+1):''}`}).join('')}
 const ntRoots=(k,B)=>B.subs.map(x=>({id:x.id,t:x.t,kind:x.p?'p':'s'}));
 function ntSubs(){ntSel.clear();ntOpen.clear();ntPick()}
 function ntPick(){const k=ntS,ks=KS.includes(k),B=ks&&bigOf(k,$('ntU').value);$('ntAw').hidden=!ks;
@@ -3013,6 +4510,7 @@ $('nav').addEventListener('focusin',()=>setNav(false));
 mergeNew();render();
 })();
 </script>
+
 
 
 
