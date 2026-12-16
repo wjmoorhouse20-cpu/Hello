@@ -453,6 +453,8 @@ nav{max-width:400px}nav button{font-size:11px;min-height:50px}
 .bpd{font-size:12px;line-height:1.3;color:var(--fg2)}
 .bpp{display:flex;flex-wrap:wrap;gap:4px}.bpp .pill{min-height:28px;padding:0 10px;font-size:12.5px}
 .bph{font-size:12.5px;color:var(--fg2);margin:0 0 6px 12px}
+.sh>.dot{width:36px;height:40px;margin:0 -6px 0 -8px}.sh>.dot i{width:18px;height:18px}
+.dot.cm i{border-color:transparent;background:conic-gradient(var(--red) 0 33%,var(--amber) 0 66%,var(--green) 0)}
 .tk.tkp{flex-wrap:wrap}.tkd{flex:1 0 100%;min-width:0;padding:0 0 4px 46px}.tkd .bpt{margin:-6px 0 0 0}.tkd .bpl{margin-left:0}
 .bpg{font-size:12px;font-weight:600;color:var(--fg2);padding:6px 0 2px 12px}
 .mkpp{margin:0 -12px 0 -18px}.mkpp .bpt{margin:0 0 0 44px}.mkpp .pts{border-top:.5px solid var(--sep);margin-top:4px}
@@ -3861,8 +3863,13 @@ let tfSet=null;
 function match(n,sec,sub){const s=P(n.id);if(tfSet&&!tfSet.has(sub.id))return false;if(U.flt=='nl'&&(s.l||s.r))return false;if(U.flt=='rv'&&(s.r||!(s.l||s.c==1||s.c==2||(BITS[n.id]||[]).some(x=>{const c=P(x.id).c;return c==1||c==2}))))return false;if(q&&!(n.t+' '+sub.t+' '+sec.t+' '+(BITS[n.id]||[]).map(x=>x.t).join(' ')).toLowerCase().includes(q))return false;return true}
 const cnt=(a,k)=>{const c=f=>{const r=a.filter(n=>P(n.id)[f]).length;return`<span class="cnt${r==a.length&&a.length?' full':''}">${r}/${a.length} ${f=='r'?'ready':'notes'}</span>`};return SUB[k].notes?`<span class="cnts">${c('r')}${c('n')}</span>`:c('r')};
 const title=t=>{const [a,b]=t.split('|');return b?`<span class="ref">${esc(a)}</span>${esc(b)}`:(m=>m?`<span class="ref">${esc(m[1])}</span>${esc(m[2])}`:esc(t))(t.match(/^(\d+(?:\.\d+)*)\s+(.*)$/))};
+/* ratings: a topic's dot rates everything inside it; a point's dot rates all its parts */
+function rIds(n){return n.c?pts(n).flatMap(x=>[x.id,...(BITS[x.id]||[]).map(b=>b.id)]):[n.id,...(BITS[n.id]||[]).map(b=>b.id)]}
+function uniC(ids){if(!ids.length)return 0;const c=P(ids[0]).c||0;return ids.every(id=>(P(id).c||0)==c)?c:-1}
+function setC(id,c){const s=S.p[id]=Object.assign({},S.p[id]);if(c)s.c=c;else delete s.c}
+function nodeOf(id){for(const k of KS){const r=find(k,id,1);if(r)return r.n}return null}
 function head(k,n,lvl,open,a){const ttl=edit?(lvl?`<button class="ib" data-a="tog" data-id="${n.id}" aria-label="Open"><i class="chev"></i></button>`:'')+`<input class="ed" data-e="ren" data-id="${n.id}" value="${esc(n.t)}" aria-label="Name">`:`<button class="tt" data-a="tog" data-id="${n.id}" aria-expanded="${open}"><i class="chev"></i><span>${title(n.t)}</span></button>`;
- return`<div class="sh${lvl?' sub':''}${open?' open':''}${a.length&&a.every(x=>P(x.id).r)?' done':''}">${ttl}${edit?'':cnt(a,k)}${edit?`<button class="ib del${armed=='d'+n.id?' arm':''}" data-a="del" data-id="${n.id}">${armed=='d'+n.id?'Delete?':'Delete'}</button>`:`<button class="ib" data-a="addsec" data-id="${n.id}" aria-label="Add section to to-do">+</button>`}</div>`}
+ const u=edit?0:uniC(rIds(n));return`<div class="sh${lvl?' sub':''}${open?' open':''}${a.length&&a.every(x=>P(x.id).r)?' done':''}">${edit?'':`<button class="dot ${u<0?'cm':'c'+u}" data-a="dot" data-id="${n.id}" aria-label="Rate all of ${esc(n.t.replace('|',' '))}: ${u<0?'mixed':CN[u].toLowerCase()}"><i></i></button>`}${ttl}${edit?'':cnt(a,k)}${edit?`<button class="ib del${armed=='d'+n.id?' arm':''}" data-a="del" data-id="${n.id}">${armed=='d'+n.id?'Delete?':'Delete'}</button>`:`<button class="ib" data-a="addsec" data-id="${n.id}" aria-label="Add section to to-do">+</button>`}</div>`}
 function point(k,n){const s=P(n.id),m=n.t.match(/^(\(\w+\)|\d+(?:\.\d+)+)\s+(.*)$/),added=S.todo.items.some(i=>i.pid==n.id&&!i.d);
  if(edit)return`<div class="pt"><div class="pr"><input class="ed" data-e="ren" data-id="${n.id}" value="${esc(n.t)}" aria-label="Spec point"><button class="ib del${armed=='d'+n.id?' arm':''}" data-a="del" data-id="${n.id}">${armed=='d'+n.id?'Delete?':'Delete'}</button></div></div>`;
  const b=(f,l)=>`<button class="pill${s[f]?' on':''}${f=='r'?' rd':''}" data-a="set" data-f="${f}" data-id="${n.id}" aria-pressed="${!!s[f]}">${l}</button>`;
@@ -4250,7 +4257,11 @@ const A={
  tog:e=>{const id=e.dataset.id;U.open[id]=!U.open[id];saveUI();render()},
  flt:e=>{U.flt=e.dataset.f;saveUI();render()},
  set:e=>{const id=e.dataset.id,f=e.dataset.f,v=P(id)[f]?0:1,pid=BITP[id],ch=setFlag(id,f,v,1),ad=v?autoDone(f):0;save();render();if(ad)toast(`All parts done: ${ad} task${ad==1?'':'s'} ticked off`);else if(pid&&ch.includes(f))toast(v?`Every part done: ${ptRef(pid)} ticked ${FN[f]}`:`${ptRef(pid)} is no longer ticked ${FN[f]}`);else if(!pid&&BITS[id])toast(`${FN[f]} ${v?'ticked':'unticked'} on all ${BITS[id].length} parts`)},
- dot:e=>{const s=S.p[e.dataset.id]=Object.assign({},S.p[e.dataset.id]);s.c=((s.c||0)+1)%4;save();render()},
+ dot:e=>{const id=e.dataset.id,pid=BITP[id];
+  if(pid){setC(id,((P(id).c||0)+1)%4);const u=uniC(BITS[pid].map(x=>x.id));if(u>=0)setC(pid,u);save();return render()}
+  const n=nodeOf(id);if(!n)return;const ids=rIds(n),u=uniC(ids),c=u<0?1:(u+1)%4,old=ids.map(x=>[x,P(x).c||0]),N=ids.length-1;
+  ids.forEach(x=>setC(x,c));save();render();
+  if(N)toast(`${n.c?'Everything in this topic':'All '+N+' part'+(N==1?'':'s')} rated ${CN[c].toLowerCase()}`,u<0&&c==1?()=>{old.forEach(([x,v])=>setC(x,v));save();render();toast('Ratings put back')}:null)},
  todo:e=>openAdd(KS.includes(U.tab)?U.tab:e.dataset.id[0],e.dataset.id,0),
  addsec:e=>openAdd(U.tab,0,e.dataset.id),
  actT:e=>{e.classList.toggle('on');e.setAttribute('aria-pressed',e.classList.contains('on'));addBtn()},
