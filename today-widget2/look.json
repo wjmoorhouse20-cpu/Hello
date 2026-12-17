@@ -1,0 +1,8 @@
+{"level": 3, "use": "personal", "core": "every task in my revision planner for today, with the note written inside each task; if today is empty, the next planned day; days to first mock", "asked": "a smart dark theme that matches my other widgets: dark grey rounded tiles, white bold numbers, gray small labels, bright gradient rings (green-yellow, blue-violet)", "theme": false, "build": "tasks",
+"things": ["planner page", "subject colour tab", "sticky note", "progress ring", "exam countdown card", "highlighter"],
+"ideas": [
+ {"name": "Ring and list", "body": "dark grey ground, a bright gradient ring of tasks done today beside the date, rows below", "holds": "ring = done of today's tasks, rows = tasks with note line", "detail": "no textures", "own": false, "ground": "#1C1C1E #2C2C2E #FFFFFF #A1E05A #7D7AFF dark #1C1C1E", "type": "rounded", "rows": "subject dot, title, gray note line", "fit": 5, "calm": false},
+ {"name": "Subject tabs", "body": "each row led by a coloured tab of its subject", "holds": "tab colour = subject, rows = tasks", "detail": "no ring", "own": false, "ground": "#1C1C1E #2C2C2E #FFFFFF dark #1C1C1E", "type": "default", "rows": "colour tab + title + note", "fit": 4, "calm": false},
+ {"name": "Date block", "body": "big date stacked at left like a calendar tile, tasks at right", "holds": "date block, rows", "detail": "no chart", "own": false, "ground": "#1C1C1E #2C2C2E dark #1C1C1E", "type": "rounded", "rows": "title + note", "fit": 4, "calm": false},
+ {"name": "Calm dark", "body": "dark card, white titles, gray notes, one accent dot", "holds": "count on top, rows", "detail": "no shapes", "own": false, "ground": "#1C1C1E #FFFFFF #8E8E93 dark #1C1C1E", "type": "default", "rows": "dot + title + note", "fit": 4, "calm": true}
+]}

@@ -1,0 +1,38 @@
+{
+ "skill": "e66b5286.78c44864",
+ "harness": "1.1",
+ "name": "Revision Today",
+ "prompt": "A widget showing what I have to do today and tomorrow: all of the tasks in my revision planner for those days, and anything noted within each task, in a dark grey, nearly black theme. Tapping a task opens its details (what I am going for), and tapping its circle ticks it off. Update it 3 times a day.",
+ "look": {
+  "level": 3,
+  "style": "Subject tabs",
+  "idea": "Today's and tomorrow's tasks, notes, tick-off",
+  "hero": "Today's date with a ring of tasks done",
+  "archetype": "color-coded list",
+  "palette": "near-black ground, white ink, grey, subject colours on tabs",
+  "type": "default, date bold"
+ },
+ "hosts": [],
+ "location": false,
+ "settings": [],
+ "connector": null,
+ "feed": true,
+ "updates": [
+  {
+   "kind": "routine",
+   "origin": "asked",
+   "words": "3 times a day",
+   "cron": "CRON_TZ=Europe/London 44 6,12,17 * * *",
+   "when": "3 times a day, at about 7am, 1pm and 6pm",
+   "reads": [],
+   "most": {
+    "tasks": 40
+   }
+  },
+  {
+   "kind": "clock",
+   "origin": "inferred",
+   "every": 1440
+  }
+ ]
+}
