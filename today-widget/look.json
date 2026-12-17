@@ -1,0 +1,8 @@
+{"level": 3, "use": "personal", "core": "today's revision: tick Maths, Physics, PE done today; days to first mock; a button to open the planner to add a task or note", "asked": "", "theme": false, "build": "trip",
+"things": ["exam desk number card", "index card", "highlighter stripe", "timetable grid", "sticky note", "exam hall clock"],
+"ideas": [
+ {"name": "Sticky note day", "body": "pale yellow sticky note ground, ink text, subject ticks as handwritten-style rows", "holds": "note header shows date, big number days to mocks, rows tick subjects", "detail": "no curl, no tape, flat", "own": false, "ground": "#FFF4B8 #1F1D14 #E0A800 dark #2A2616", "type": "rounded", "rows": "empty circle + subject name, check when done", "fit": 4, "calm": false},
+ {"name": "Highlighter stripes", "body": "white card, each subject a thick colour stripe that fills when ticked", "holds": "stripe fill = done today, top number = days to mocks", "detail": "no gradients", "own": false, "ground": "#FFFFFF #111111 #0A84FF #5856D6 #0E9AA7 dark #161616", "type": "default", "rows": "colour bar with subject name inside", "fit": 5, "calm": false},
+ {"name": "Exam desk card", "body": "ink block holding days to mocks like a desk number, rows beside", "holds": "block = countdown, rows = subjects", "detail": "no clock face", "own": false, "ground": "#EDECE8 #111111 #F8F7F4 dark #000000", "type": "default", "rows": "ring + subject", "fit": 4, "calm": false},
+ {"name": "Calm card", "body": "warm white card, ink and grey text, subject colours only on dots", "holds": "number top left, subject rows with ticks", "detail": "no shapes", "own": false, "ground": "#F8F7F4 #111111 #8E8E93 dark #161616", "type": "default", "rows": "ring + name + state", "fit": 4, "calm": true}
+]}
