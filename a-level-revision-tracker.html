@@ -432,7 +432,8 @@ nav{max-width:400px}nav button{font-size:11px;min-height:50px}
 .hrow.off .hdate{background:repeating-linear-gradient(135deg,var(--fill) 0 3px,transparent 3px 7px)}
 .hmain{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .sp{display:flex;align-items:center;gap:6px;min-height:34px;padding:0 12px;border-radius:999px;background:var(--fill);font-size:14px;font-weight:500}
-.sp i{width:8px;height:8px;border-radius:4px}.sp small{font-size:12px;color:var(--fg2)}
+.sp i{width:8px;height:8px;border-radius:4px}
+.sp{max-width:100%;min-width:0}.sp i{flex:none}.sp small{flex:none}.spn{font-weight:500;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sp small{font-size:12px;color:var(--fg2)}
 .sp.sdn{color:var(--fg2);text-decoration:line-through}
 .ofb{font-size:13px;font-weight:600;padding:0 2px}.hx{font-size:13px;color:var(--fg2)}
 .hgo{color:var(--fg2)!important}
@@ -3875,7 +3876,7 @@ function mergeNew(){const mx=new Set(S.mx);let ch=0;KS.forEach(k=>{const T=S.tre
 const offOf=d=>+((S.off||{})[d]||0),offTag=d=>offOf(d)==2?' · Day off':offOf(d)==1?' · Half day':'';
 function hol(){if(S.hol)return S.hol;const n=new Date(),y=n.getMonth()>=6?n.getFullYear():n.getFullYear()-1;return{a:y+'-12-17',b:(y+1)+'-01-06'}}
 const saveUI=()=>{try{localStorage.setItem(LU,JSON.stringify(U))}catch(e){}};
-function save(){S.ts=Date.now();try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}push()}
+function save(){nameSes();S.ts=Date.now();try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}push()}
 let undoFn=null;
 function toast(m,un){const t=$('toast');clearTimeout(t._t);clearTimeout(t._u);t.innerHTML=esc(m)+(un?'<button class="tu" data-a="undo">Undo</button>':'');undoFn=un||null;t.classList.toggle('act',!!un);t.classList.add('show');t._t=setTimeout(()=>{t.classList.remove('show');undoFn=null;t._u=setTimeout(()=>t.classList.remove('act'),300)},un?4500:1800)}
 function arm(key){if(armed===key){armed=null;clearTimeout(armT);return true}armed=key;clearTimeout(armT);armT=setTimeout(()=>{armed=null;render()},3000);render();return false}
@@ -3946,6 +3947,8 @@ function resRows(x,subs){const r=x.res||{},sc=testScore(x),tp=sc&&sc.src=='topic
  return`<div class="lbl2">Results</div><div class="resw"><div class="res tot"><span class="rl">Overall score${tp?'<small>Added up from your topic marks</small>':''}</span><input class="num" type="number" min="0" step="any" inputmode="decimal" aria-label="Overall marks you got" data-e="rs" data-id="${x.id}" data-f="g" value="${fmtN(num(r.g))}" placeholder="${tp?fmtN(sc.g):'Got'}"><span class="of">/</span><input class="num" type="number" min="0" step="any" inputmode="decimal" aria-label="Overall marks available" data-e="rs" data-id="${x.id}" data-f="m" value="${fmtN(num(r.m))}" placeholder="${tp?fmtN(sc.m):'Out of'}">${pcB(sc?sc.p:null)}</div>
  ${subs.map(([s,u])=>{const v=(x.ts||{})[u.id]||{};return`<div class="res"><span class="rl">${title(u.t)}</span><input class="num" type="number" min="0" step="any" inputmode="decimal" aria-label="Marks you got in ${esc(u.t)}" data-e="rt" data-id="${x.id}" data-u="${u.id}" data-f="g" value="${fmtN(num(v.g))}" placeholder="Got"><span class="of">/</span><input class="num" type="number" min="0" step="any" inputmode="decimal" aria-label="Marks available in ${esc(u.t)}" data-e="rt" data-id="${x.id}" data-u="${u.id}" data-f="m" value="${fmtN(num(v.m))}" placeholder="Out of">${pcB(pctOf(v.g,v.m))}</div>`}).join('')}</div>`}
 function subName(k,id){for(const sec of tree(k))for(const u of sec.c)if(u.id==id)return[sec,u];return null}
+function sesName(i,M){if(!M){M={};bigs(i.s).forEach(B=>B.us.forEach(u=>M[u]=B.name))}const n=[];(i.tp||[]).forEach(id=>{const t=M[id];if(t&&!n.includes(t))n.push(t)});const L=n.length>3?[n[0],n[1],`${n.length-2} more`]:n;return`${L.length?(L.length>1?L.slice(0,-1).join(', ')+' & '+L[L.length-1]:L[0]):TL[i.s]} revision`}
+function nameSes(){let ch=0;const C={};S.todo.items.forEach(i=>{if(!i.ses||!KS.includes(i.s))return;if(!i.an&&i.t!=`${TL[i.s]} revision`)return;if(!C[i.s]){const M=C[i.s]={};bigs(i.s).forEach(B=>B.us.forEach(u=>M[u]=B.name))}const t=sesName(i,C[i.s]);i.an=1;if(i.t!=t){i.t=t;ch=1}});return ch}
 function renderResults(k){const L=testsOf(k).map(x=>[x,testScore(x)]).filter(a=>a[1]),el=$('results');if(!L.length||U.tab!='x'||U.xv!='m'||(U.mv||'p')!='g'){el.hidden=true;el.innerHTML='';return}el.hidden=false;
  const ps=L.map(a=>a[1].p),avg=Math.round(ps.reduce((a,b)=>a+b,0)/ps.length),last=ps.at(-1),best=Math.max(...ps),ch=ps.length>1?last-ps.at(-2):null;
  const W=320,H=150,l=30,r=14,t=16,b=28,xs=i=>L.length==1?(l+W-r)/2:l+i*(W-l-r)/(L.length-1),ys=p=>t+(100-Math.max(0,Math.min(100,p)))*(H-t-b)/100;
@@ -4249,7 +4252,7 @@ function renderHol(){const H=hol(),t=today(),days=[];for(let d=H.a;d<=H.b&&days.
  let h=holEd?`<div class="card hsum"><div class="hsh"><span><b>Christmas holidays</b><small>${sh(H.a)} – ${sh(H.b)} · ${days.length} days</small></span><button class="lnk" data-a="holEdit">${holEd?'Done':'Edit dates'}</button></div>${holEd?`<div class="two"><input type="date" id="holA" value="${H.a}" aria-label="First day of the holidays"><input type="date" id="holB" value="${H.b}" aria-label="Last day of the holidays"></div>`:''}<div class="hst"><span><b>${days.length-nO-nH}</b> full day${days.length-nO-nH==1?'':'s'}</span><span><b>${nH}</b> half day${nH==1?'':'s'}</span><span><b>${nO}</b> day${nO==1?'':'s'} off</span></div><div class="hst">${KS.map(k=>`<span><i class="sw" style="background:var(--${k})"></i>${SUB[k].n} <b>${c[k]||0}</b></span>`).join('')}</div></div>`:'';
  h+=renderCover();
  h+=`<div class="lbl">Day by day</div><div class="card">`+days.map((d,n)=>{const o=offOf(d),L=by[d]||[],ses=L.filter(i=>i.ses),tq=L.filter(i=>!i.ses&&(i.sub||i.bt)&&KS.includes(i.s)),oth=L.filter(i=>!i.ses&&!tq.includes(i)),dt=pd(d),dn=oth.filter(i=>i.d).length;
-  return(n==0||dt.getDate()==1?`<div class="hmon">${dt.toLocaleDateString('en-GB',{month:'long'})}</div>`:'')+`<div class="hrow${d==t?' tod':''}${o==2?' off':''}"><button class="hdate" data-a="dayS" data-d="${d}" aria-label="Plan ${fmtD(d,1)}"><small>${dt.toLocaleDateString('en-GB',{weekday:'short'})}</small><b>${dt.getDate()}</b></button><div class="hmain">${o?`<span class="ofb">${o==2?'Day off':'Half day'}</span>`:''}${ses.map(i=>`<button class="sp${i.d?' sdn':''}" data-a="ses" data-id="${i.id}"><i style="background:var(--${i.s})"></i>${TL[i.s]}${(i.tp||[]).length?`<small>${i.tp.length} topic${i.tp.length==1?'':'s'}</small>`:i.note?'<small>notes</small>':''}</button>`).join('')}${tq.map(i=>`<button class="sp${i.d?' sdn':''}" data-a="tnote" data-id="${i.id}"><i style="background:var(--${i.s})"></i>${TL[i.s]}<small>${esc(tnm(i))}</small></button>`).join('')}${oth.length?`<button class="hx" data-a="dayS" data-d="${d}">${oth.length} task${oth.length==1?'':'s'}${dn?` · ${dn} done`:''}</button>`:''}${!o&&!L.length?'<span class="hx">Free</span>':''}</div><button class="ib hgo" data-a="dayS" data-d="${d}" aria-label="Plan ${fmtD(d,1)}">+</button></div>`}).join('')+`</div>`;
+  return(n==0||dt.getDate()==1?`<div class="hmon">${dt.toLocaleDateString('en-GB',{month:'long'})}</div>`:'')+`<div class="hrow${d==t?' tod':''}${o==2?' off':''}"><button class="hdate" data-a="dayS" data-d="${d}" aria-label="Plan ${fmtD(d,1)}"><small>${dt.toLocaleDateString('en-GB',{weekday:'short'})}</small><b>${dt.getDate()}</b></button><div class="hmain">${o?`<span class="ofb">${o==2?'Day off':'Half day'}</span>`:''}${ses.map(i=>`<button class="sp${i.d?' sdn':''}" data-a="ses" data-id="${i.id}"><i style="background:var(--${i.s})"></i><b class="spn">${esc(i.t)}</b>${(i.tp||[]).length?`<small>${i.tp.length} topic${i.tp.length==1?'':'s'}</small>`:i.note?'<small>notes</small>':''}</button>`).join('')}${tq.map(i=>`<button class="sp${i.d?' sdn':''}" data-a="tnote" data-id="${i.id}"><i style="background:var(--${i.s})"></i>${TL[i.s]}<small>${esc(tnm(i))}</small></button>`).join('')}${oth.length?`<button class="hx" data-a="dayS" data-d="${d}">${oth.length} task${oth.length==1?'':'s'}${dn?` · ${dn} done`:''}</button>`:''}${!o&&!L.length?'<span class="hx">Free</span>':''}</div><button class="ib hgo" data-a="dayS" data-d="${d}" aria-label="Plan ${fmtD(d,1)}">+</button></div>`}).join('')+`</div>`;
  return h+`<p class="hint">Tap a date or + to block out a day, add a task or delete one. Tap a subject to see its topics and notes. It all shows on the calendar too.</p>`}
 /* ---------- render ---------- */
 /* ---------- Tests tab: subject picker, coming up, tests and results ---------- */
@@ -4431,7 +4434,7 @@ const A={
  ses:e=>{const i=S.todo.items.find(x=>x.id==e.dataset.id);if(!i)return;seId=i.id;sesel.clear();(i.tp||[]).forEach(x=>sesel.add(x));$('seT').textContent=`${TL[i.s]} · ${i.due?fmtD(i.due,1):'No date yet'}`;$('seN').value=i.note||'';$('seTt').value=i.t;const d=$('seD');d.dataset.arm='';d.textContent='Remove';d.classList.remove('arm');renderSes();$('seK').scrollTop=0;$('sesS').hidden=false},
  seTp:e=>{const id=e.dataset.id;sesel.has(id)?sesel.delete(id):sesel.add(id);renderSes()},
  seSec:e=>{const i=S.todo.items.find(x=>x.id==seId),b=i&&blocks(i.s).find(x=>x.id==e.dataset.id);if(!b)return;const ids=b.us.map(u=>u.id),all=ids.every(x=>sesel.has(x));ids.forEach(x=>all?sesel.delete(x):sesel.add(x));renderSes()},
- seSave:()=>{const i=S.todo.items.find(x=>x.id==seId);hide('sesS');if(!i)return;const nt=$('seTt').value.trim();if(nt)i.t=nt;const v=$('seN').value.replace(/\s+$/,'');if(v)i.note=v;else delete i.note;if(sesel.size)i.tp=[...sesel];else delete i.tp;save();toast('Saved');render()},
+ seSave:()=>{const i=S.todo.items.find(x=>x.id==seId);hide('sesS');if(!i)return;const nt=$('seTt').value.trim();if(nt&&nt!=i.t){i.t=nt;delete i.an}const v=$('seN').value.replace(/\s+$/,'');if(v)i.note=v;else delete i.note;if(sesel.size)i.tp=[...sesel];else delete i.tp;save();toast('Saved');render()},
  seDel:e=>{if(e.dataset.arm!='1'){e.dataset.arm='1';e.textContent='Remove?';e.classList.add('arm');return}const i=S.todo.items.find(x=>x.id==seId);hide('sesS');if(!i)return;const j=S.todo.items.indexOf(i);S.todo.items.splice(j,1);save();render();toast(`Removed ${TL[i.s]} from ${i.due?fmtD(i.due):'your list'}`,()=>{S.todo.items.splice(Math.min(j,S.todo.items.length),0,i);save();render()})},
  seX:()=>hide('sesS'),
  hSelOn:()=>{hSelOn=!hSelOn;hSel.clear();render()},
@@ -4567,7 +4570,7 @@ function push(){if(!doc)return;clearTimeout(pT);pT=setTimeout(async()=>{if(busy)
  doc=db.doc('data/users/'+id+'/state');syncMsg(0,'Connecting to your account…');const tm=setTimeout(()=>syncMsg(0,'Can’t reach cloud yet. Saved on this device.'),10000);
  doc.onSnapshot(sn=>{if(!sn.metadata.fromCache){clearTimeout(tm);syncMsg(1,'Synced to your account')}
   if(!sn.exists){if(!sn.metadata.fromCache&&S.ts)push();return}const d=sn.data();
-  if(d.ts>S.ts){try{S=norm(JSON.parse(d.s));S.ts=d.ts;linkOpen();mergeNew();localStorage.setItem(LS,JSON.stringify(S))}catch(e){}if(!dr&&(!document.activeElement||!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)))render()}
+  if(d.ts>S.ts){try{S=norm(JSON.parse(d.s));S.ts=d.ts;linkOpen();mergeNew();if(nameSes())save();localStorage.setItem(LS,JSON.stringify(S))}catch(e){}if(!dr&&(!document.activeElement||!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)))render()}
   else if(d.ts<S.ts&&!sn.metadata.fromCache)push()},err=>{clearTimeout(tm);syncMsg(0,'Cloud sync is off. Saved on this device.')})}catch(e){}})();
 /* ---------- tab bar: hides while scrolling down, shows on scroll up or from the handle ---------- */
 let lastY=scrollY,navHid=false;
@@ -4576,7 +4579,7 @@ addEventListener('scroll',()=>{const y=scrollY,dy=y-lastY;if(y<60){lastY=y;retur
  if(y<60||innerHeight+y>=document.documentElement.scrollHeight-4)setNav(false);else setNav(dy>0)},{passive:true});
 $('navh').addEventListener('click',()=>setNav(false));
 $('nav').addEventListener('focusin',()=>setNav(false));
-mergeNew();render();
+mergeNew();if(nameSes())save();render();
 })();
 </script>
 
