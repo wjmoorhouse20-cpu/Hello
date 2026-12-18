@@ -4211,7 +4211,7 @@ function renderCover(){const k=KS.includes(U.hk)?U.hk:'m',ses=holSes(k),ids=mock
   const cn=su.filter(u=>covOf(u.id,ses)).length,cl=U.open['hc'+sec.id];
   h+=`<div class="hcs"><button class="hch" data-a="tog" data-id="hc${sec.id}" aria-expanded="${!cl}"><i class="chev"></i><span>${title(sec.t)}</span><span class="cnt${cn==su.length?' full':''}">${cn}/${su.length}</span></button>`;
   if(!cl)h+=su.map(u=>{const c=covOf(u.id,ses),pl=(planned[u.id]||[]).sort(),r=rdOf(u.id);
-   return`<div class="tk hct${c?' d':''}"><button class="ck" data-a="hcov" data-id="${u.id}" data-k="${k}" aria-pressed="${c}" aria-label="${c?'Covered':'Mark as covered'}"><i>${c?'✓':''}</i></button><span class="tx"><span class="hcn">${title(u.t)}</span><small class="hcm">${[c?'Covered':pl.length?'<b class="hpl">Planned '+pl.map(x=>fmtD(x)).join(', ')+'</b>':'Not planned yet'].filter(Boolean).join(' · ')}</small></span></div>`}).join('');
+   return`<div class="tk hct${c?' d':''}"><button class="ck" data-a="hcov" data-id="${u.id}" data-k="${k}" aria-pressed="${c}" aria-label="${c?'Covered':'Mark as covered'}"><i>${c?'✓':''}</i></button><span class="tx"><span class="hcn">${title(u.t)}</span><small class="hcm">${[c?'<b class="hpl">Covered</b>':pl.length?'<b class="hpl">Planned '+pl.map(x=>fmtD(x)).join(', ')+'</b>':'Not planned yet'].filter(Boolean).join(' · ')}</small></span></div>`}).join('');
   h+='</div>'});
  return h+'</div>'}
 let inK=null;const insel=new Set();
