@@ -454,7 +454,10 @@ nav{max-width:400px}nav button{font-size:11px;min-height:50px}
 .bpp{display:flex;flex-wrap:wrap;gap:4px}.bpp .pill{min-height:28px;padding:0 10px;font-size:12.5px}
 .bph{font-size:12.5px;color:var(--fg2);margin:0 0 6px 12px}
 .hcov .hsh>span:last-child{display:flex}.hpl{color:var(--green);font-weight:600}.hnp{color:var(--red);font-weight:600}
-#plD{display:none}#plS .card{max-height:calc(100dvh - 40px);overflow-y:auto;grid-template-columns:minmax(0,1fr)}
+#plD{display:none}
+.hbar{position:fixed;left:50%;transform:translateX(-50%);width:calc(100% - 24px);max-width:560px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:25;display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 8px 8px 14px;border-radius:999px;background:var(--glass);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:0 6px 24px rgba(0,0,0,.18),inset 0 0 0 .5px var(--hair)}
+.hbar>span{flex:1;min-width:0;font-size:14px;font-weight:600}.hbar .abtn{min-height:38px;padding:0 16px}.hbar .lnk{min-height:38px}
+body:has(.hbar) .toast{bottom:calc(150px + env(safe-area-inset-bottom,0px))}.hct.sel .ck i{background:var(--ink);border-color:var(--ink)}#plS .card{max-height:calc(100dvh - 40px);overflow-y:auto;grid-template-columns:minmax(0,1fr)}
 .pcal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
 .pcal .wd{padding:0 0 2px}
 .pcd{min-height:52px;border-radius:12px;background:var(--fill);display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 1px;font-variant-numeric:tabular-nums;min-width:0}
@@ -4213,7 +4216,7 @@ function covOf(id,ses){const c=S.mk.cov[id];if(c!=null)return!!c;return ses.some
 function renderCover(){const k=KS.includes(U.hk)?U.hk:'m',ses=holSes(k),ids=mockIds(k),n=ids.filter(id=>covOf(id,ses)).length,p=ids.length?Math.round(n/ids.length*100):0,planned={};
  ses.forEach(i=>(i.tp||[]).forEach(id=>(planned[id]=planned[id]||[]).push(i.due)));
  const chips=KS.map(x=>{const a=mockIds(x),sx=holSes(x),c=a.filter(id=>covOf(id,sx)).length;return`<button class="${x==k?'on':''}" data-a="hk" data-v="${x}" aria-pressed="${x==k}"><i style="background:var(--${x})"></i>${SUB[x].n} <span class="n">${c}/${a.length}</span></button>`}).join('');
- let h=`<div class="card hcov"><div class="hsh"><span><b>What to cover</b><small>Everything in your ${SUB[k].n} mocks</small></span><span><button class="lnk" data-a="inOpen" data-v="${k}">Edit topics</button><button class="lnk" data-a="holEdit">${holEd?'Done':'Dates'}</button></span></div><div class="subs">${chips}</div>`;
+ let h=`<div class="card hcov"><div class="hsh"><span><b>What to cover</b><small>Everything in your ${SUB[k].n} mocks</small></span><span><button class="lnk" data-a="inOpen" data-v="${k}">Edit topics</button><button class="lnk" data-a="holEdit">${holEd?'Done':'Dates'}</button><button class="lnk" data-a="hSelOn">${hSelOn?'Cancel':'Select'}</button></span></div><div class="subs">${chips}</div>`;
  if(!ids.length)return h+`<p class="hint in" style="margin:0 0 10px">No ${SUB[k].n} topics are ticked as in your mocks yet. Tap Edit mock topics to tick them.</p></div>`;
  const unpl=ids.filter(id=>!covOf(id,ses)&&!planned[id]).length;
  h+=`<div class="hcp${n==ids.length?' full':''}"><div class="prh"><b>${n==ids.length?'All covered':`${n} of ${ids.length} covered`}</b><span>${p}%</span></div><div class="prb" role="progressbar" aria-label="${SUB[k].n} topics covered" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${p}"><i style="width:${p}%"></i></div></div>`;
@@ -4222,8 +4225,9 @@ function renderCover(){const k=KS.includes(U.hk)?U.hk:'m',ses=holSes(k),ids=mock
   const cn=su.filter(u=>covOf(u.id,ses)).length,cl=U.open['hc'+sec.id];
   h+=`<div class="hcs"><button class="hch" data-a="tog" data-id="hc${sec.id}" aria-expanded="${!cl}"><i class="chev"></i><span>${title(sec.t)}</span><span class="cnt${cn==su.length?' full':''}">${cn}/${su.length}</span></button>`;
   if(!cl)h+=su.map(u=>{const c=covOf(u.id,ses),pl=(planned[u.id]||[]).sort(),r=rdOf(u.id);
-   return`<div class="tk hct${c?' d':''}"><button class="ck" data-a="hcov" data-id="${u.id}" data-k="${k}" aria-pressed="${c}" aria-label="${c?'Covered':'Mark as covered'}"><i>${c?'✓':''}</i></button><span class="tx"><span class="hcn">${title(u.t)}</span><small class="hcm">${[c?'<b class="hpl">Covered</b>':pl.length?'<b class="hpl">Planned '+pl.map(x=>fmtD(x)).join(', ')+'</b>':'<b class="hnp">Not planned yet</b>'].filter(Boolean).join(' · ')}</small></span>${c?'':`<button class="due${pl.length?' set':''}" data-a="hPlan" data-id="${u.id}" data-k="${k}">${pl.length?'Move':'+ Plan'}</button>`}</div>`}).join('');
+   const sl=hSelOn&&!c,on=sl&&hSel.has(u.id);return`<div class="tk hct${c?' d':''}${on?' sel':''}">${sl?`<button class="ck" data-a="hSelT" data-id="${u.id}" aria-pressed="${on}" aria-label="Select ${esc(u.t)}"><i>${on?'✓':''}</i></button>`:`<button class="ck" data-a="hcov" data-id="${u.id}" data-k="${k}" aria-pressed="${c}" aria-label="${c?'Covered':'Mark as covered'}"><i>${c?'✓':''}</i></button>`}<span class="tx"><span class="hcn">${title(u.t)}</span><small class="hcm">${[c?'<b class="hpl">Covered</b>':pl.length?'<b class="hpl">Planned '+pl.map(x=>fmtD(x)).join(', ')+'</b>':'<b class="hnp">Not planned yet</b>'].filter(Boolean).join(' · ')}</small></span>${c||hSelOn?'':`<button class="due${pl.length?' set':''}" data-a="hPlan" data-id="${u.id}" data-k="${k}">${pl.length?'Move':'+ Plan'}</button>`}</div>`}).join('');
   h+='</div>'});
+ if(hSelOn){const avail=tree(k).flatMap(sc=>sc.c).filter(u=>!isOut(u.id)&&!covOf(u.id,ses)).map(u=>u.id),np=avail.filter(id=>!planned[id]);h+=`<div class="hbar"><span>${hSel.size?`${hSel.size} selected`:'Tap topics to select'}</span>${np.length?`<button class="lnk" data-a="hSelNP">All not planned</button>`:''}<button class="abtn" data-a="hPlanSel"${hSel.size?'':' disabled'}>Plan</button></div>`}
  return h+'</div>'}
 let inK=null;const insel=new Set();
 function openIn(k){inK=k;insel.clear();mockIds(k).forEach(id=>insel.add(id));$('inH').textContent=`What’s in your ${SUB[k].n} mocks?`;
@@ -4386,7 +4390,7 @@ const A={
  inPapers:()=>{insel.clear();S.tests.filter(x=>x.s==inK&&x.mock).forEach(x=>(x.topics||[]).forEach(id=>insel.add(id)));renderIn()},
  inX:()=>hide('inS'),
  inSave:()=>{const k=inK;S.mk.ch[k]=1;tree(k).forEach(sc=>sc.c.forEach(u=>{if(insel.has(u.id))delete S.mk.out[u.id];else S.mk.out[u.id]=1}));hide('inS');save();toast(`${insel.size} ${SUB[k].n} topic${insel.size==1?' is':'s are'} in your mocks`);render()},
- hk:e=>{U.hk=e.dataset.v;saveUI();render()},
+ hk:e=>{U.hk=e.dataset.v;hSel.clear();saveUI();render()},
  hcov:e=>{const id=e.dataset.id,k=e.dataset.k,c=covOf(id,holSes(k));S.mk.cov[id]=c?0:1;save();toast(c?'Marked as not covered':'Covered');render()},
  hSpread:e=>{const k=e.dataset.v,H=hol(),t=today(),ses=holSes(k),planned=new Set(ses.flatMap(i=>i.tp||[])),todo=mockIds(k).filter(id=>!covOf(id,ses)&&!planned.has(id));
   const days=[];for(let x=H.a>t?H.a:t;x<=H.b;x=addD(x,1)){if(offOf(x)==2)continue;if(ses.some(i=>i.due==x&&i.d))continue;days.push(x)}
@@ -4425,13 +4429,17 @@ const A={
  seSave:()=>{const i=S.todo.items.find(x=>x.id==seId);hide('sesS');if(!i)return;const nt=$('seTt').value.trim();if(nt)i.t=nt;const v=$('seN').value.replace(/\s+$/,'');if(v)i.note=v;else delete i.note;if(sesel.size)i.tp=[...sesel];else delete i.tp;save();toast('Saved');render()},
  seDel:e=>{if(e.dataset.arm!='1'){e.dataset.arm='1';e.textContent='Remove?';e.classList.add('arm');return}const i=S.todo.items.find(x=>x.id==seId);hide('sesS');if(!i)return;const j=S.todo.items.indexOf(i);S.todo.items.splice(j,1);save();render();toast(`Removed ${TL[i.s]} from ${i.due?fmtD(i.due):'your list'}`,()=>{S.todo.items.splice(Math.min(j,S.todo.items.length),0,i);save();render()})},
  seX:()=>hide('sesS'),
- hPlan:e=>{plId=e.dataset.id;plK=e.dataset.k;const H=hol(),t=today(),r=subName(plK,plId),cur=holSes(plK).filter(i=>!i.d&&(i.tp||[]).includes(plId)).map(i=>i.due).sort(),d0=cur[0]||(t>H.a?t:H.a),days=[];for(let x=t>H.a?t:H.a;x<=H.b&&days.length<6;x=addD(x,1))if(offOf(x)!=2)days.push(x);
-  $('plH').textContent=cur.length?'Move topic':'Plan topic';$('plP').textContent=`${SUB[plK].n} · ${r?shortT(r[1].t):''}. It goes on that day as part of your ${SUB[plK].n} revision.`;const D=$('plD');D.min=H.a;D.max=H.b;D.value=d0;
+ hSelOn:()=>{hSelOn=!hSelOn;hSel.clear();render()},
+ hSelT:e=>{const id=e.dataset.id;hSel.has(id)?hSel.delete(id):hSel.add(id);render()},
+ hSelNP:()=>{const k=KS.includes(U.hk)?U.hk:'m',ses=holSes(k),pl=new Set(ses.flatMap(i=>i.tp||[]));mockIds(k).forEach(id=>{if(!covOf(id,ses)&&!pl.has(id))hSel.add(id)});render()},
+ hPlanSel:()=>{if(!hSel.size)return;A.hPlan({dataset:{ids:[...hSel].join(','),k:KS.includes(U.hk)?U.hk:'m'}})},
+ hPlan:e=>{plIds=(e.dataset.ids||e.dataset.id).split(',');plK=e.dataset.k;const H=hol(),t=today(),nm=plIds.map(id=>{const r=subName(plK,id);return r?shortT(r[1].t):''}).filter(Boolean),cur=holSes(plK).filter(i=>!i.d&&(i.tp||[]).some(x=>plIds.includes(x))).map(i=>i.due).sort(),d0=cur[0]||(t>H.a?t:H.a),days=[];for(let x=t>H.a?t:H.a;x<=H.b&&days.length<6;x=addD(x,1))if(offOf(x)!=2)days.push(x);
+  const N=plIds.length;$('plH').textContent=N>1?`Plan ${N} topics`:cur.length?'Move topic':'Plan topic';$('plP').textContent=`${SUB[plK].n} · ${nm.length>3?nm.slice(0,3).join(', ')+` +${nm.length-3} more`:nm.join(', ')}. ${N>1?'They go':'It goes'} on that day as part of your ${SUB[plK].n} revision.`;const D=$('plD');D.min=H.a;D.max=H.b;D.value=d0;
   plChips=plCal;plCal();$('plC').hidden=!cur.length;$('plS').hidden=false},
  plQ:e=>{$('plD').value=e.dataset.d;plChips&&plChips()},
  plX:()=>hide('plS'),
- plClr:()=>{holSes(plK).forEach(i=>{if(!i.d&&i.tp)i.tp=i.tp.filter(x=>x!=plId)});hide('plS');save();toast('Taken off the plan');render()},
- plSave:()=>{const d=$('plD').value;if(!d)return $('plD').focus();holSes(plK).forEach(i=>{if(!i.d&&i.tp&&i.due!=d)i.tp=i.tp.filter(x=>x!=plId)});let it=S.todo.items.find(i=>i.ses&&i.s==plK&&i.due==d&&!i.d);if(!it){it={id:uid(),t:`${TL[plK]} revision`,s:plK,due:d,ses:1,d:0};S.todo.items.push(it)}it.tp=it.tp||[];if(!it.tp.includes(plId))it.tp.push(plId);hide('plS');save();toast(`Planned for ${fmtD(d)}`);render()},
+ plClr:()=>{holSes(plK).forEach(i=>{if(!i.d&&i.tp)i.tp=i.tp.filter(x=>!plIds.includes(x))});hide('plS');hSelOn=false;hSel.clear();save();toast('Taken off the plan');render()},
+ plSave:()=>{const d=$('plD').value;if(!d)return $('plD').focus();holSes(plK).forEach(i=>{if(!i.d&&i.tp&&i.due!=d)i.tp=i.tp.filter(x=>!plIds.includes(x))});let it=S.todo.items.find(i=>i.ses&&i.s==plK&&i.due==d&&!i.d);if(!it){it={id:uid(),t:`${TL[plK]} revision`,s:plK,due:d,ses:1,d:0};S.todo.items.push(it)}it.tp=it.tp||[];plIds.forEach(id=>{if(!it.tp.includes(id))it.tp.push(id)});const N=plIds.length;hide('plS');hSelOn=false;hSel.clear();save();toast(`${N>1?N+' topics planned':'Planned'} for ${fmtD(d)}`);render()},
  undo:()=>{const f=undoFn;undoFn=null;$('toast').classList.remove('show');if(f)f()},
  dyRm:e=>delTask(e.dataset.id),
  shClose:()=>hide('sheet'),shGo:()=>shGo&&shGo()};
@@ -4443,7 +4451,7 @@ function plCal(){const H=hol(),t=today(),D=$('plD'),sel=D.value,by={};S.todo.ite
  $('plQ').innerHTML=h+'</div>';
  const L=sel?(by[sel]||[]):[],o=offOf(sel);
  $('plI').innerHTML=sel?`<div class="pci"><b>${fmtD(sel,1)}${o==2?' · Day off':o==1?' · Half day':''}</b>${L.length?L.map(i=>{const tp=(i.tp||[]).map(id=>{const r=subName(i.s,id);return r?shortT(r[1].t):''}).filter(Boolean);return`<div><i style="background:var(--${i.s})"></i><span>${esc(i.t.replace(TL[i.s]+' · ',''))}${i.d?' ✓':''}${tp.length?`<small> · ${esc(tp.join(', '))}</small>`:''}</span></div>`}).join(''):'<small>Nothing planned yet</small>'}</div>`:''}
-let plId=null,plK=null,plChips=null,shGo=null,noteId=null,ntS='g',ntCtx='t',ngOpen=false,dyD=null,seId=null,holEd=false;const sesel=new Set();
+let plIds=[],hSelOn=false,plK=null,plChips=null,hSel=new Set(),shGo=null,noteId=null,ntS='g',ntCtx='t',ngOpen=false,dyD=null,seId=null,holEd=false;const sesel=new Set();
 function ntChips(){const t=today(),dow=pd(t).getDay(),sat=dow==0?addD(t,-1):addD(t,6-dow),cur=$('ntD').value,cal=ntCtx!='t',cd=ntCtx=='d'?dyD:U.day;
  $('ntS').innerHTML=(ntCtx=='t'||ntCtx=='c'?TK:KS).map(x=>`<button class="${x==ntS?'on':''}" data-a="ntSub" data-v="${x}" aria-pressed="${x==ntS}"><i style="background:var(--${x})"></i>${TL[x]}</button>`).join('');
  const Q=[...(cal&&cd?[[fmtD(cd),cd]]:[]),['Today',t],['Tomorrow',addD(t,1)],['Saturday',sat],['Sunday',addD(sat,1)],['No date','']],seen=new Set();
