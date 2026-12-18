@@ -453,7 +453,7 @@ nav{max-width:400px}nav button{font-size:11px;min-height:50px}
 .bpd{font-size:12px;line-height:1.3;color:var(--fg2)}
 .bpp{display:flex;flex-wrap:wrap;gap:4px}.bpp .pill{min-height:28px;padding:0 10px;font-size:12.5px}
 .bph{font-size:12.5px;color:var(--fg2);margin:0 0 6px 12px}
-.hcov .hsh>span:last-child{display:flex}.pt .pb{margin-left:0}.pt>.bpt{margin-left:0}.bpl{margin-left:6px}.bpx{padding:6px 0 0 12px}.sh{padding-left:14px}
+.hcov .hsh>span:last-child{display:flex}.hpl{color:var(--green);font-weight:600}.pt .pb{margin-left:0}.pt>.bpt{margin-left:0}.bpl{margin-left:6px}.bpx{padding:6px 0 0 12px}.sh{padding-left:14px}
 .sh>.dot{width:36px;height:40px;margin:0 -6px 0 -8px}.sh>.dot i{width:18px;height:18px}
 .dot.cm i{border-color:transparent;background:conic-gradient(var(--red) 0 33%,var(--amber) 0 66%,var(--green) 0)}
 .tk.tkp{flex-wrap:wrap}.tkd{flex:1 0 100%;min-width:0;padding:0 0 4px 46px}.tkd .bpt{margin:-6px 0 0 0}.tkd .bpl{margin-left:0}
@@ -3833,7 +3833,7 @@ function subOf(t,pid){if(pid&&'mpe'.includes(pid[0]))return pid[0];const m=(t||'
 const nmk=m=>{m=m&&typeof m=='object'?m:{};return{rd:m.rd||{},out:m.out||{},pp:Array.isArray(m.pp)?m.pp:[],tg:m.tg||{},cov:m.cov&&typeof m.cov=='object'?m.cov:{},ch:m.ch&&typeof m.ch=='object'?m.ch:{}}};
 function norm(o){o=o&&typeof o=='object'?o:{};const T=o.todo||{},groups=T.groups||[],items=T.items||[];
  groups.forEach(g=>{g.s=g.s||subOf(g.name);if(g.p&&(g.p==g.id||!groups.some(x=>x.id==g.p)))delete g.p});items.forEach(i=>{if(!i.s){const g=i.g&&groups.find(x=>x.id==i.g);i.s=g?g.s:subOf(i.t,i.pid)}});
- const r=({v:2,ts:+o.ts||0,p:o.p||{},exam:o.exam||{},tree:o.tree||{},plan:Object.assign({per:3},o.plan),tests:Array.isArray(o.tests)?o.tests.map(x=>{if(x&&x.mock==null&&/mock/i.test(x.name||''))x.mock=1;return x}):[],mk:nmk(o.mk),off:o.off&&typeof o.off=='object'?o.off:{},hol:o.hol&&o.hol.a&&o.hol.b?o.hol:null,mx:Array.isArray(o.mx)?o.mx:[],todo:{items,groups}});partsSync(r,o.bt);return r}
+ const r=({v:2,ts:+o.ts||0,p:o.p||{},exam:o.exam||{},tree:o.tree||{},plan:Object.assign({per:3},o.plan),tests:Array.isArray(o.tests)?o.tests.map(x=>{if(x&&x.mock==null&&/mock/i.test(x.name||''))x.mock=1;return x}):[],mk:nmk(o.mk),off:o.off&&typeof o.off=='object'?o.off:{},hol:o.hol&&o.hol.a&&o.hol.b?o.hol:null,mx:Array.isArray(o.mx)?o.mx:[],uo:o.uo&&typeof o.uo=='object'?o.uo:{},todo:{items,groups}});partsSync(r,o.bt);return r}
 /* parts: each part has its own rating and ticks; a spec point is ticked when every one of its parts is */
 function upPt(p,pid){const B=BITS[pid];if(!B)return[];const ch=[];FL.forEach(f=>{const all=B.every(x=>(p[x.id]||{})[f]),s=p[pid]||{};if(!!s[f]!=all){const t=p[pid]=Object.assign({},p[pid]);t[f]=all?1:0;if(f=='r'){if(all){t.l=1;t.rt=t.rt||Date.now()}else delete t.rt}ch.push(f)}});return ch}
 function partsSync(st,bt){const p=st.p;
@@ -3842,6 +3842,9 @@ function partsSync(st,bt){const p=st.p;
 let S=norm(),U={tab:'m',open:{},flt:'all',theme:'auto',tt:'g'};
 try{S=norm(JSON.parse(localStorage.getItem(LS)))}catch(e){}
 try{Object.assign(U,JSON.parse(localStorage.getItem(LU))||{})}catch(e){}
+/* open and closed tabs are kept in the synced state, so they survive the app clearing this device's storage */
+function linkOpen(){if(!U.open||typeof U.open!='object')U.open={};if(!Object.keys(S.uo).length)Object.keys(U.open).forEach(k=>{if(U.open[k])S.uo[k]=U.open[k]});U.open=S.uo}
+linkOpen();
 let edit=false,armed=null,armT,renaming=null,q='',schId=null,schG=false,combine=false;const csel=new Set();
 const tree=k=>S.tree[k]||DEF[k];
 const etree=k=>S.tree[k]||(S.tree[k]=JSON.parse(JSON.stringify(DEF[k])));
@@ -4208,7 +4211,7 @@ function renderCover(){const k=KS.includes(U.hk)?U.hk:'m',ses=holSes(k),ids=mock
   const cn=su.filter(u=>covOf(u.id,ses)).length,cl=U.open['hc'+sec.id];
   h+=`<div class="hcs"><button class="hch" data-a="tog" data-id="hc${sec.id}" aria-expanded="${!cl}"><i class="chev"></i><span>${title(sec.t)}</span><span class="cnt${cn==su.length?' full':''}">${cn}/${su.length}</span></button>`;
   if(!cl)h+=su.map(u=>{const c=covOf(u.id,ses),pl=(planned[u.id]||[]).sort(),r=rdOf(u.id);
-   return`<div class="tk hct${c?' d':''}"><button class="ck" data-a="hcov" data-id="${u.id}" data-k="${k}" aria-pressed="${c}" aria-label="${c?'Covered':'Mark as covered'}"><i>${c?'✓':''}</i></button><span class="tx"><span class="hcn">${title(u.t)}</span><small class="hcm">${[c?'Covered':pl.length?'Planned '+pl.map(x=>fmtD(x)).join(', '):'Not planned yet'].filter(Boolean).join(' · ')}</small></span></div>`}).join('');
+   return`<div class="tk hct${c?' d':''}"><button class="ck" data-a="hcov" data-id="${u.id}" data-k="${k}" aria-pressed="${c}" aria-label="${c?'Covered':'Mark as covered'}"><i>${c?'✓':''}</i></button><span class="tx"><span class="hcn">${title(u.t)}</span><small class="hcm">${[c?'Covered':pl.length?'<b class="hpl">Planned '+pl.map(x=>fmtD(x)).join(', ')+'</b>':'Not planned yet'].filter(Boolean).join(' · ')}</small></span></div>`}).join('');
   h+='</div>'});
  return h+'</div>'}
 let inK=null;const insel=new Set();
@@ -4255,7 +4258,7 @@ const A={
  tab:e=>{setNav(false);U.tab=e.dataset.t;edit=false;q='';$('q').value='';saveUI();render();scrollTo(0,0)},
  theme:()=>{U.theme={auto:'light',light:'dark',dark:'auto'}[U.theme];saveUI();render()},
  edit:()=>{hide('setS');edit=!edit;render();scrollTo(0,0)},
- tog:e=>{const id=e.dataset.id;U.open[id]=!U.open[id];saveUI();render()},
+ tog:e=>{const id=e.dataset.id;if(U.open[id])delete U.open[id];else U.open[id]=1;saveUI();save();render()},
  flt:e=>{U.flt=e.dataset.f;saveUI();render()},
  set:e=>{const id=e.dataset.id,f=e.dataset.f,v=P(id)[f]?0:1,pid=BITP[id],ch=setFlag(id,f,v,1),ad=v?autoDone(f):0;save();render();if(ad)toast(`All parts done: ${ad} task${ad==1?'':'s'} ticked off`);else if(pid&&ch.includes(f))toast(v?`Every part done: ${ptRef(pid)} ticked ${FN[f]}`:`${ptRef(pid)} is no longer ticked ${FN[f]}`);else if(!pid&&BITS[id])toast(`${FN[f]} ${v?'ticked':'unticked'} on all ${BITS[id].length} parts`)},
  dot:e=>{const id=e.dataset.id,pid=BITP[id];
@@ -4342,7 +4345,7 @@ const A={
  schX:()=>hide('sch'),
  copy:()=>{hide('setS');const txt=JSON.stringify(S);const fb=()=>sheet('Copy backup','Select all and copy this text, then keep it somewhere safe.',txt,null);
   try{navigator.clipboard.writeText(txt).then(()=>toast('Backup copied'),fb)}catch(e){fb()}},
- restore:()=>{hide('setS');sheet('Restore backup','Paste a backup you copied earlier. It replaces everything in this tracker.','',()=>{try{const o=JSON.parse($('shX').value);if(!o||typeof o!='object'||!o.p)throw 0;S=norm(o);mergeNew();save();hide('sheet');toast('Backup restored');render()}catch(e){toast('That text isn’t a valid backup')}},'Restore')},
+ restore:()=>{hide('setS');sheet('Restore backup','Paste a backup you copied earlier. It replaces everything in this tracker.','',()=>{try{const o=JSON.parse($('shX').value);if(!o||typeof o!='object'||!o.p)throw 0;S=norm(o);linkOpen();mergeNew();save();hide('sheet');toast('Backup restored');render()}catch(e){toast('That text isn’t a valid backup')}},'Restore')},
  tnote:e=>{const i=S.todo.items.find(x=>x.id==e.dataset.id);if(!i)return;noteId=i.id;$('noteT').value=i.t;$('noteX').value=i.note||'';const ks=KS.includes(i.s);$('noteI').innerHTML=ks?revInfo(i.s,tgtOf(i.s,i),i.due||today(),i.id):'';const c=$('noteC');c.dataset.arm='';c.textContent='Delete task';c.classList.remove('arm');$('noteS').querySelector('.card').scrollTop=0;$('noteS').hidden=false;if(!ks)setTimeout(()=>$('noteX').focus(),30)},
  noteSave:()=>{const i=S.todo.items.find(x=>x.id==noteId),v=$('noteX').value.replace(/\s+$/,'').replace(/^\s*\n/,''),nt=$('noteT').value.trim();hide('noteS');if(!i)return;const tc=nt&&nt!=i.t,nc=(i.note||'')!=v;if(!tc&&!nc)return;if(tc)i.t=nt;if(v)i.note=v;else delete i.note;save();toast(tc&&nc?'Task saved':tc?'Task renamed':v?'Notes saved':'Notes cleared');render()},
  noteDel:e=>{if(e.dataset.arm!='1'){e.dataset.arm='1';e.textContent='Delete?';e.classList.add('arm');return}hide('noteS');delTask(noteId)},
@@ -4524,7 +4527,7 @@ function push(){if(!doc)return;clearTimeout(pT);pT=setTimeout(async()=>{if(busy)
  doc=db.doc('data/users/'+id+'/state');syncMsg(0,'Connecting to your account…');const tm=setTimeout(()=>syncMsg(0,'Can’t reach cloud yet. Saved on this device.'),10000);
  doc.onSnapshot(sn=>{if(!sn.metadata.fromCache){clearTimeout(tm);syncMsg(1,'Synced to your account')}
   if(!sn.exists){if(!sn.metadata.fromCache&&S.ts)push();return}const d=sn.data();
-  if(d.ts>S.ts){try{S=norm(JSON.parse(d.s));S.ts=d.ts;mergeNew();localStorage.setItem(LS,JSON.stringify(S))}catch(e){}if(!dr&&(!document.activeElement||!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)))render()}
+  if(d.ts>S.ts){try{S=norm(JSON.parse(d.s));S.ts=d.ts;linkOpen();mergeNew();localStorage.setItem(LS,JSON.stringify(S))}catch(e){}if(!dr&&(!document.activeElement||!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)))render()}
   else if(d.ts<S.ts&&!sn.metadata.fromCache)push()},err=>{clearTimeout(tm);syncMsg(0,'Cloud sync is off. Saved on this device.')})}catch(e){}})();
 /* ---------- tab bar: hides while scrolling down, shows on scroll up or from the handle ---------- */
 let lastY=scrollY,navHid=false;
