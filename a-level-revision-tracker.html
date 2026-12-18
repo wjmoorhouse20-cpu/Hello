@@ -456,6 +456,8 @@ nav{max-width:400px}nav button{font-size:11px;min-height:50px}
 .hcov .hsh>span:last-child{display:flex}.hpl{color:var(--green);font-weight:600}.hnp{color:var(--red);font-weight:600}
 :root{--q:#C2410C}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--q:#FB923C}}:root[data-theme="dark"]{--q:#FB923C}
 #plD{display:none}
+:root{--blue:#007AFF}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--blue:#0A84FF}}:root[data-theme="dark"]{--blue:#0A84FF}
+.hch .cnts{flex:none}.hch .cnt{font-weight:600}.hch .cnt.hrv{color:var(--green)}.hch .cnt.hpv{color:var(--blue)}
 .hbar{position:fixed;left:50%;transform:translateX(-50%);width:calc(100% - 24px);max-width:560px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:25;display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 8px 8px 14px;border-radius:999px;background:var(--glass);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:0 6px 24px rgba(0,0,0,.18),inset 0 0 0 .5px var(--hair)}
 .hbar>span{flex:1;min-width:0;font-size:14px;font-weight:600}.hbar .abtn{min-height:38px;padding:0 16px}.hbar .lnk{min-height:38px}
 body:has(.hbar) .toast{bottom:calc(150px + env(safe-area-inset-bottom,0px))}.hct.sel .ck i{background:var(--ink);border-color:var(--ink)}#plS .card{max-height:calc(100dvh - 40px);overflow-y:auto;grid-template-columns:minmax(0,1fr)}
@@ -4224,7 +4226,7 @@ function renderCover(){const k=KS.includes(U.hk)?U.hk:'m',ses=holSes(k),ids=mock
  if(unpl)h+=`<button class="abtn g" data-a="hSpread" data-v="${k}">Spread ${unpl} unplanned topic${unpl==1?'':'s'} over the holidays</button>`;
  let g=null;tree(k).forEach(sec=>{const su=sec.c.filter(u=>!isOut(u.id));if(!su.length)return;if(sec.g&&sec.g!=g){g=sec.g;h+=`<div class="tpg hcg">${esc(g.split('|')[0])}</div>`}
   const cn=su.filter(u=>covOf(u.id,ses)).length,cl=U.open['hc'+sec.id];
-  h+=`<div class="hcs"><button class="hch" data-a="tog" data-id="hc${sec.id}" aria-expanded="${!cl}"><i class="chev"></i><span>${title(sec.t)}</span><span class="cnt${cn==su.length?' full':''}">${cn}/${su.length}</span></button>`;
+  h+=`<div class="hcs"><button class="hch" data-a="tog" data-id="hc${sec.id}" aria-expanded="${!cl}"><i class="chev"></i><span>${title(sec.t)}</span><span class="cnts"><span class="cnt hrv">${cn}/${su.length} revised</span><span class="cnt hpv">${su.filter(u=>!covOf(u.id,ses)&&planned[u.id]).length}/${su.length} planned</span></span></button>`;
   if(!cl)h+=su.map(u=>{const c=covOf(u.id,ses),pl=(planned[u.id]||[]).sort(),r=rdOf(u.id);
    const sl=hSelOn&&!c,on=sl&&hSel.has(u.id);return`<div class="tk hct${c?' d':''}${on?' sel':''}">${sl?`<button class="ck" data-a="hSelT" data-id="${u.id}" aria-pressed="${on}" aria-label="Select ${esc(u.t)}"><i>${on?'✓':''}</i></button>`:`<button class="ck" data-a="hcov" data-id="${u.id}" data-k="${k}" aria-pressed="${c}" aria-label="${c?'Covered':'Mark as covered'}"><i>${c?'✓':''}</i></button>`}<span class="tx"><span class="hcn">${title(u.t)}</span><small class="hcm">${[c?'<b class="hpl">Covered</b>':pl.length?'<b class="hpl">Planned '+pl.map(x=>fmtD(x)).join(', ')+'</b>':'<b class="hnp">Not planned yet</b>'].filter(Boolean).join(' · ')}</small></span>${c||hSelOn?'':`<button class="due${pl.length?' set':''}" data-a="hPlan" data-id="${u.id}" data-k="${k}">${pl.length?'Move':'+ Plan'}</button>`}</div>`}).join('');
   h+='</div>'});
