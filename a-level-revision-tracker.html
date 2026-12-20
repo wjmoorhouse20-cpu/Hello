@@ -442,6 +442,17 @@ nav{max-width:400px}nav button{font-size:11px;min-height:50px}
 #seN{font:16px/1.45 var(--ff);min-height:84px}
 #seKw{display:flex;flex-direction:column;gap:8px;flex:1 1 auto;min-height:0}#seK{flex:1 1 auto;min-height:140px}
 #seKw .tph b{margin:0}
+/* practice questions: marks per set and gaps */
+.pqh{display:flex;align-items:center;padding-right:6px}.pq .rgh{padding:4px 8px 4px 16px;min-height:54px;flex:1;min-width:0}
+.pq .tiles{margin:2px 0 8px}.pq .lbl2{padding-top:10px;padding-bottom:2px}.pq .more{padding:0 16px}.pq .foot{padding:12px 16px 14px}
+.pq .hint.in{padding:4px 0 2px}.pqg .tk{padding-left:8px}.pq .tk .tx small{display:block;font-size:12px;color:var(--fg2);margin-top:1px}
+.pqr{display:flex;align-items:center;gap:10px;width:100%;min-height:54px;padding:6px 12px 6px 16px;border-top:.5px solid var(--sep);text-align:left}
+.pqr .rl{flex:1;min-width:0;font-size:15px}.pqr .rl small{display:block;font-size:12px;color:var(--fg2)}.pqr .chev{transform:rotate(-45deg)}
+#pqS .card{max-height:calc(100dvh - 40px);overflow-y:auto;grid-template-columns:minmax(0,1fr)}
+#pqS .tin{border:0;border-radius:14px;background:var(--fill);padding:10px 12px;min-height:48px;font-size:16px;width:100%;color:var(--fg);min-width:0}
+#pqS select.tin{-webkit-appearance:none;appearance:none;text-overflow:ellipsis;padding-right:38px;background:var(--fill) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5l5-5' fill='none' stroke='%23888' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 15px center/12px 8px}
+.pqm{display:grid;grid-template-columns:1fr 1fr 1.7fr;gap:8px}.pqm label{display:grid;gap:8px;min-width:0}
+#pqS textarea{font:16px/1.45 var(--ff);min-height:110px}
 /* parts: drop-downs on spec points and the New task picker */
 .bpt{display:flex;align-items:center;gap:8px;margin:6px 0 0 54px;min-height:34px;font-size:13px;font-weight:600;color:var(--fg2)}
 .bpt span:first-of-type{flex:1;text-align:left}.bpt.open .chev{transform:rotate(45deg)}
@@ -673,6 +684,7 @@ button.mkcd{width:100%;text-align:left}button.mkcd>span:nth-child(2){flex:1;disp
     <div class="card sum"><div class="rings" id="rings"></div>
       <div class="row"><label for="exam">Exam</label><input type="date" id="exam"><span class="days" id="days"></span></div>
       </div>
+    <div class="card pq" id="pq"></div>
     <div class="search"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" style="color:var(--fg2)"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search spec points" autocomplete="off"></div>
     <div class="seg" id="flt"><button data-a="flt" data-f="all">All</button><button data-a="flt" data-f="nl">Not learnt yet</button><button data-a="flt" data-f="rv">To revise</button></div>
     <div id="list" class="stack"></div>
@@ -693,6 +705,7 @@ button.mkcd{width:100%;text-align:left}button.mkcd>span:nth-child(2){flex:1;disp
 <div class="sheet" id="sch" hidden><div class="card"><h2 id="schH">Plan task</h2><p id="schT"></p><div class="chips" id="schQ"></div><div class="two"><input type="date" id="schD" aria-label="Date"><input type="time" id="schM" aria-label="Time (optional)"></div><div class="mday" id="schMw"><b>Also do it on</b><div class="chips" id="schL"></div><div class="two"><input type="date" id="schE" aria-label="Another day"><button class="abtn g" data-a="schAdd">Add day</button></div><div class="two"><select id="schR" aria-label="Repeat"><option value="">Don’t repeat</option><option value="1">Every day</option><option value="2">Every other day</option><option value="7">Every week</option></select><input type="date" id="schRU" aria-label="Repeat until"></div><small>Each day gets its own copy of the task, so you tick each day off separately.</small></div><label class="until" id="schUw" hidden>Spread until (optional)<input type="date" id="schU"><small>Leave blank to give every task the same day. Pick an end date to share the tasks out evenly between the two dates.</small></label><div class="foot"><button class="abtn r" data-a="schClr">Remove date</button><button class="abtn g" data-a="schX">Cancel</button><button class="abtn" data-a="schSave">Save</button></div></div></div>
 <div class="sheet" id="newS" hidden><div class="card"><h2>New task</h2><div class="fl">Subject</div><div class="chips" id="ntS"></div><div class="ntf" id="ntUw"><div class="fl">Topic</div><select class="tin" id="ntU" aria-label="Topic"></select></div><div class="ntf" id="ntAw" hidden><div class="fl">What are you doing?</div><div class="chips" id="ntA"></div></div><div class="ntf" id="ntVw" hidden><div class="lrow tph"><span class="fl">Which parts? <b id="ntVc"></b></span><span><button class="lnk" data-a="ntAll">All</button><button class="lnk" data-a="ntNone">None</button></span></div><div class="tpk ntpk" id="ntV"></div><p class="hint" style="margin:0">Tick the subtopics or parts you’ll do in this stint. Tap the arrow to see what’s inside each one.</p></div><div class="tinfo" id="ntI" aria-live="polite"></div><div class="fl" id="ntTl">Task</div><input class="tin" id="ntT" placeholder="What do you need to do?" aria-label="Task" data-enter="ntSave" autocomplete="off"><div class="fl">When</div><div class="chips" id="ntQ"></div><div class="two"><input type="date" id="ntD" aria-label="Date"><input type="time" id="ntM" aria-label="Starts (optional)"></div><div class="two"><input type="time" id="ntE" aria-label="Ends (optional)"><select id="ntAl" aria-label="Alert"><option value="">No alert</option><option value="0">At time of event</option><option value="5">5 minutes before</option><option value="10">10 minutes before</option><option value="15">15 minutes before</option><option value="30">30 minutes before</option><option value="60">1 hour before</option><option value="120">2 hours before</option><option value="1440">1 day before</option></select></div><div class="fl">Notes (optional)</div><textarea id="ntN" placeholder="What do you want to do within this task?" aria-label="Notes"></textarea><div class="foot"><button class="abtn g" data-a="ntX">Cancel</button><button class="abtn" data-a="ntSave">Add task</button></div></div></div>
 <div class="sheet" id="noteS" hidden><div class="card"><h2>Task</h2><input class="tin" id="noteT" aria-label="Task name" autocomplete="off" data-enter="noteSave"><div id="noWh"></div><div class="tinfo" id="noteI"></div><div id="noteP"></div><div class="fl">Notes</div><textarea id="noteX" placeholder="What do you want to do in this task? e.g. Do Q3–7 from the past paper, redo the ones I got wrong" aria-label="Notes"></textarea><div class="foot"><button class="abtn r" id="noteC" data-a="noteDel">Delete task</button><button class="abtn g" data-a="noteX">Cancel</button><button class="abtn" data-a="noteSave">Save</button></div></div></div>
+<div class="sheet" id="pqS" hidden><div class="card"><h2 id="pqH">Log practice questions</h2><div class="fl">Topic</div><select class="tin" id="pqU" aria-label="Topic"></select><div class="fl">What did you do?</div><input class="tin" id="pqN" placeholder="e.g. June 2022 Q4–7, textbook 4B" autocomplete="off" data-enter="pqSave"><div class="pqm"><label><span class="fl">Marks got</span><input class="tin" id="pqG" type="number" min="0" step="any" inputmode="decimal" placeholder="Got"></label><label><span class="fl">Out of</span><input class="tin" id="pqM" type="number" min="0" step="any" inputmode="decimal" placeholder="Out of"></label><label><span class="fl">Date</span><input class="tin" id="pqD" type="date"></label></div><div class="fl">Gaps: what you got wrong or didn’t know (one per line)</div><textarea id="pqX" placeholder="e.g. Forgot to square v in KE = ½mv²"></textarea><div class="foot"><button class="abtn r" id="pqDel" data-a="pqDel">Delete</button><button class="abtn g" data-a="pqX">Cancel</button><button class="abtn" data-a="pqSave">Save</button></div></div></div>
 <div class="sheet" id="plS" hidden><div class="card"><h2 id="plH"></h2><p id="plP"></p><div id="plQ"></div><div id="plI"></div><input type="date" class="tin" id="plD" aria-label="Or pick a date"><div class="foot"><button class="abtn r" id="plC" data-a="plClr">Remove</button><button class="abtn g" data-a="plX">Cancel</button><button class="abtn" data-a="plSave">Save</button></div></div></div>
 <div class="sheet" id="calS" hidden><div class="card"><h2>Calendars</h2><p>Choose what shows on your calendar.</p><div id="calL"></div><div class="foot"><button class="abtn" data-a="calX">Done</button></div></div></div>
 <div class="sheet" id="sheet" hidden><div class="card"><h2 id="shT"></h2><p id="shP"></p><textarea id="shX" spellcheck="false"></textarea><div class="foot"><button class="abtn g" data-a="shClose">Cancel</button><button class="abtn" id="shGo" data-a="shGo"></button></div></div></div>
@@ -3949,7 +3962,7 @@ function subOf(t,pid){if(pid&&'mpe'.includes(pid[0]))return pid[0];const m=(t||'
 const nmk=m=>{m=m&&typeof m=='object'?m:{};return{rd:m.rd||{},out:m.out||{},pp:Array.isArray(m.pp)?m.pp:[],tg:m.tg||{},cov:m.cov&&typeof m.cov=='object'?m.cov:{},ch:m.ch&&typeof m.ch=='object'?m.ch:{}}};
 function norm(o){o=o&&typeof o=='object'?o:{};const T=o.todo||{},groups=T.groups||[],items=T.items||[];
  groups.forEach(g=>{g.s=g.s||subOf(g.name);if(g.p&&(g.p==g.id||!groups.some(x=>x.id==g.p)))delete g.p});items.forEach(i=>{if(!i.s){const g=i.g&&groups.find(x=>x.id==i.g);i.s=g?g.s:subOf(i.t,i.pid)}});
- const r=({v:2,ts:+o.ts||0,p:o.p||{},exam:o.exam||{},tree:o.tree||{},plan:Object.assign({per:3},o.plan),tests:Array.isArray(o.tests)?o.tests.map(x=>{if(x&&x.mock==null&&/mock/i.test(x.name||''))x.mock=1;return x}):[],mk:nmk(o.mk),off:o.off&&typeof o.off=='object'?o.off:{},hol:o.hol&&o.hol.a&&o.hol.b?o.hol:null,mx:Array.isArray(o.mx)?o.mx:[],uo:o.uo&&typeof o.uo=='object'?o.uo:{},todo:{items,groups}});partsSync(r,o.bt);return r}
+ const r=({v:2,ts:+o.ts||0,p:o.p||{},exam:o.exam||{},tree:o.tree||{},plan:Object.assign({per:3},o.plan),tests:Array.isArray(o.tests)?o.tests.map(x=>{if(x&&x.mock==null&&/mock/i.test(x.name||''))x.mock=1;return x}):[],mk:nmk(o.mk),off:o.off&&typeof o.off=='object'?o.off:{},hol:o.hol&&o.hol.a&&o.hol.b?o.hol:null,mx:Array.isArray(o.mx)?o.mx:[],uo:o.uo&&typeof o.uo=='object'?o.uo:{},pq:Array.isArray(o.pq)?o.pq:[],todo:{items,groups}});partsSync(r,o.bt);return r}
 /* parts: each part has its own rating and ticks; a spec point is ticked when every one of its parts is */
 function upPt(p,pid){const B=BITS[pid];if(!B)return[];const ch=[];FL.forEach(f=>{const all=B.every(x=>(p[x.id]||{})[f]),s=p[pid]||{};if(!!s[f]!=all){const t=p[pid]=Object.assign({},p[pid]);t[f]=all?1:0;if(f=='r'){if(all){t.l=1;t.rt=t.rt||Date.now()}else delete t.rt}ch.push(f)}});return ch}
 function partsSync(st,bt){const p=st.p;
@@ -4164,7 +4177,7 @@ function renderPick(){const k=tsCtx.k,box=$('tsT'),st=box.scrollTop;let h='',g=n
  tree(k).forEach(sec=>{if(sec.g&&sec.g!=g){g=sec.g;h+=`<div class="tpg">${esc(g.split('|')[0])}</div>`}const ids=sec.c.map(u=>u.id),n=ids.filter(i=>tsel.has(i)).length,all=n&&n==ids.length;
   h+=`<button class="tpr sec${all?' on':n?' some':''}" data-a="tpsec" data-id="${sec.id}" aria-pressed="${!!all}"><i>${all?'✓':n?'–':''}</i><span>${title(sec.t)}</span><small>${n}/${ids.length}</small></button>`+sec.c.map(u=>`<button class="tpr${tsel.has(u.id)?' on':''}" data-a="tpsub" data-id="${u.id}" aria-pressed="${tsel.has(u.id)}"><i>${tsel.has(u.id)?'✓':''}</i><span>${title(u.t)}</span><small>${tsCtx.mock&&isOut(u.id)?'not in mocks':`${u.c.length} pt${u.c.length==1?'':'s'}`}</small></button>`).join('')});
  box.innerHTML=h;box.scrollTop=st;$('tsGo').textContent=tsel.size?`Save · ${tsel.size} topic${tsel.size==1?'':'s'}`:tsCtx.mock?'Save paper':'Save test'}
-function renderSubj(k){const t=tree(k),all=pts({c:t}),N=all.length||1,rd=all.filter(n=>P(n.id).r).length,nt=all.filter(n=>P(n.id).n).length;
+function renderSubj(k){renderPQ(k);const t=tree(k),all=pts({c:t}),N=all.length||1,rd=all.filter(n=>P(n.id).r).length,nt=all.filter(n=>P(n.id).n).length;
  $('rings').innerHTML=ring(pc(rd,N),'','Ready',`${rd} of ${all.length} points`)+(SUB[k].notes?ring(pc(nt,N),'rnote','Notes',`${nt} of ${all.length} done`):'');
  $('exam').value=S.exam[k]||'';const d=S.exam[k]?daysTo(S.exam[k]):null;
  $('days').innerHTML=d==null?'Pick a date':d>0?`<b>${d}</b> day${d==1?'':'s'} to go`:d==0?'<b>Today</b>':'Exam passed';
@@ -4180,6 +4193,30 @@ function renderSubj(k){const t=tree(k),all=pts({c:t}),N=all.length||1,rd=all.fil
   h+=`<div class="card${so?' open':''}">${head(k,sec,0,so,pts(sec))}${so?inner+(edit?`<div class="add"><input class="ed" id="ns-${sec.id}" placeholder="New sub-topic" data-enter="addsub" data-id="${sec.id}"><button class="abtn" data-a="addsub" data-id="${sec.id}">Add</button></div>`:''):''}</div>`});
  if(edit)h+=`<div class="card"><div class="add" style="border:0"><input class="ed" id="nsec" placeholder="New section" data-enter="addsecn"><button class="abtn" data-a="addsecn">Add section</button></div></div>`;
  $('list').innerHTML=h||`<div class="card empty">No spec points match. Try another search or filter.</div>`}
+/* ---------- practice questions: a mark for each set, and the gaps to fix ---------- */
+const pqOf=k=>S.pq.filter(x=>x.s==k).sort((a,b)=>(a.dt||'')<(b.dt||'')?-1:(a.dt||'')>(b.dt||'')?1:0);
+function pqTot(L){const s=L.filter(x=>pctOf(x.g,x.m)!=null),g=s.reduce((a,x)=>a+ +x.g,0),m=s.reduce((a,x)=>a+ +x.m,0);return{n:s.length,g,m,p:m?Math.round(g/m*100):null}}
+function pqGap(gid){for(const x of S.pq){const g=(x.gp||[]).find(y=>y.id==gid);if(g)return[x,g]}return[]}
+function gapRow(g){const x=g.x,inT=S.todo.items.some(i=>i.gid==g.id),r=x.u&&subName(x.s,x.u);
+ return`<div class="tk${g.d?' d':''}"><button class="ck" data-a="pqGap" data-id="${g.id}" aria-pressed="${!!g.d}" aria-label="${g.d?'Fixed':'Mark as fixed'}"><i>${g.d?'✓':''}</i></button><span class="tx">${esc(g.t)}<small>${[r?esc(shortT(r[1].t)):'',x.n?esc(x.n):'',x.dt?fmtD(x.dt):''].filter(Boolean).join(' · ')}</small></span>${g.d?'':`<button class="due${inT?' set':''}" data-a="pqTodo" data-id="${g.id}">${inT?'In to-do':'+ To do'}</button>`}</div>`}
+function renderPQ(k){const el=$('pq');el.hidden=edit;if(edit){el.innerHTML='';return}const L=pqOf(k),T=pqTot(L),wk=pqTot(L.filter(x=>x.dt&&x.dt>=addD(today(),-6))),G=L.slice().reverse().flatMap(x=>(x.gp||[]).map(g=>({id:g.id,t:g.t,d:g.d,x}))),og=G.filter(g=>!g.d).length,op=!U.open['pqc'+k];
+ let h=`<div class="pqh"><button class="rgh" data-a="tog" data-id="pqc${k}" aria-expanded="${op}"><span class="rgt"><b>Practice questions</b>${L.length?`<span class="nums">${T.n?`<span class="cnt sc ${band(T.p)}">${T.p}%</span> · `:''}${L.length} set${L.length==1?'':'s'}${og?` · ${og} gap${og==1?'':'s'}`:''}</span>`:''}</span><i class="chev"></i></button><button class="ib" data-a="pqNew" aria-label="Log practice questions">+</button></div>`;
+ if(op&&!L.length)h+=`<p class="hint in" style="padding:0 0 4px">Log each set of questions: your mark and what you got wrong. Your gaps collect here so you can fix them.</p><div class="foot"><button class="abtn" data-a="pqNew">Log questions</button></div>`;
+ else if(op){const tile=(l,v,s)=>`<div class="tile"><small>${l}</small><b>${v}</b>${s?`<span>${s}</span>`:''}</div>`,fx=G.length-og;
+  h+=`<div class="tiles">${tile('Overall',T.p==null?'–':T.p+'%',T.n?`${fmtN(T.g)}/${fmtN(T.m)} marks`:'')}${tile('Last 7 days',wk.p==null?'–':wk.p+'%',`${wk.n} set${wk.n==1?'':'s'}`)}${tile('Gaps',og,fx?`${fx} fixed`:'to fix')}</div>`;
+  const by={};L.forEach(x=>{if(!x.u||pctOf(x.g,x.m)==null)return;const a=by[x.u]=by[x.u]||{g:0,m:0,n:0};a.g+= +x.g;a.m+= +x.m;a.n++});
+  const rows=Object.entries(by).map(([u,a])=>({u,p:Math.round(a.g/a.m*100),n:a.n,nm:subName(k,u)})).filter(r=>r.nm).sort((a,b)=>a.p-b.p),ot=U.open['pqt'+k],show=ot?rows:rows.slice(0,4);
+  if(rows.length)h+=`<div class="lbl2">Topics, weakest first</div>${show.map(r=>`<div class="trow"><span class="rl">${title(r.nm[1].t)}<small>${r.n} set${r.n==1?'':'s'}</small></span><span class="tb"><i class="${band(r.p)}" style="width:${Math.max(3,r.p)}%"></i></span>${pcB(r.p)}</div>`).join('')}${rows.length>4?`<button class="more" data-a="tog" data-id="pqt${k}"><i class="chev"></i>${ot?'Show fewer':`Show all ${rows.length} topics`}</button>`:''}`;
+  h+=`<div class="lbl2">Gaps to fix</div><div class="pqg">${G.length?withDone(G,'pqg'+k,gapRow):'<p class="hint in">No gaps logged yet. Add what went wrong when you log a set.</p>'}</div>`;
+  const R=L.slice().reverse(),or=U.open['pqr'+k],rs=or?R:R.slice(0,4);
+  h+=`<div class="lbl2">Log</div>${rs.map(x=>{const p=pctOf(x.g,x.m),r=x.u&&subName(k,x.u),ng=(x.gp||[]).filter(g=>!g.d).length;return`<button class="pqr" data-a="pqEd" data-id="${x.id}"><span class="rl">${esc(x.n||(r?shortT(r[1].t):'Practice questions'))}<small>${[x.dt?fmtD(x.dt):'',x.n&&r?esc(shortT(r[1].t)):'',p!=null?`${fmtN(x.g)}/${fmtN(x.m)}`:'',ng?`${ng} gap${ng==1?'':'s'}`:''].filter(Boolean).join(' · ')}</small></span>${pcB(p)}<i class="chev"></i></button>`}).join('')}${R.length>4?`<button class="more" data-a="tog" data-id="pqr${k}"><i class="chev"></i>${or?'Show fewer':`Show all ${R.length}`}</button>`:''}<div class="foot"><button class="abtn g" data-a="pqNew">Log questions</button></div>`}
+ el.innerHTML=h}
+let pqId=null,pqK='m';
+function openPQ(k,id){const x=id&&S.pq.find(y=>y.id==id);pqId=x?x.id:null;pqK=k;let h='<option value="">No specific topic</option>';
+ tree(k).forEach(sec=>{if(sec.c.length)h+=`<optgroup label="${esc((sec.g?sec.g.split('|')[0]+' · ':'')+sec.t.replace('|',' – '))}">${sec.c.map(u=>`<option value="${u.id}">${esc(u.t)}</option>`).join('')}</optgroup>`});
+ const U2=$('pqU');U2.innerHTML=h;U2.value=x?x.u||'':(U.pqu||{})[k]||'';if(U2.selectedIndex<0)U2.value='';
+ $('pqH').textContent=x?'Edit practice questions':`Log ${SUB[k].n} questions`;$('pqN').value=x?x.n||'':'';$('pqG').value=x?fmtN(num(x.g)):'';$('pqM').value=x?fmtN(num(x.m)):'';$('pqD').value=x?x.dt||'':today();$('pqX').value=x?(x.gp||[]).map(g=>g.t).join('\n'):'';
+ const d=$('pqDel');d.hidden=!x;d.dataset.arm='';d.textContent='Delete';d.classList.remove('arm');$('pqS').querySelector('.card').scrollTop=0;$('pqS').hidden=false;if(!x)setTimeout(()=>$('pqG').focus(),30)}
 /* ---------- tasks ---------- */
 const ACT={l:['Learn it','Learn'],n:['Make notes','Notes'],q:['Do questions','Questions'],r:['Get it Ready','Ready']};
 const actsFor=k=>['l',...(SUB[k].notes?['n']:[]),'q','r'];
@@ -4410,7 +4447,7 @@ const A={
  addtask:()=>{const v=val('nt');if(!v)return;S.todo.items.push({id:uid(),t:v,s:U.tt,d:0});save();render();$('nt').focus()},
  addgt:e=>{const g=e.dataset.id,v=val('gt-'+g);if(!v)return;S.todo.items.push({id:uid(),t:v,g,s:S.todo.groups.find(x=>x.id==g).s,d:0});save();render();$('gt-'+g).focus()},
  addgrp:()=>{const v=val('ng');if(!v)return;const g={id:uid(),name:v,s:U.tt};S.todo.groups.push(g);U.open[g.id]=1;ngOpen=false;saveUI();save();render()},
- tick:e=>{const t=S.todo.items.find(i=>i.id==e.dataset.id);if(t){markD(t,t.d?0:1);linkTick(t);if(t.fid){const f=findF(t.fid)[1];if(f)f.d=t.d}if(t.d&&t.act&&t.pid)toast(`${ACT[t.act][1]} ticked off. Moved to Done.`);else if(t.d)toast('Moved to Done');save();render()}},
+ tick:e=>{const t=S.todo.items.find(i=>i.id==e.dataset.id);if(t){markD(t,t.d?0:1);linkTick(t);if(t.fid){const f=findF(t.fid)[1];if(f)f.d=t.d}if(t.gid){const g=pqGap(t.gid)[1];if(g)g.d=t.d}if(t.d&&t.act&&t.pid)toast(`${ACT[t.act][1]} ticked off. Moved to Done.`);else if(t.d)toast('Moved to Done');save();render()}},
  rmtask:e=>delTask(e.dataset.id),
  gren:e=>{if(renaming==e.dataset.id)commitG($('todo').querySelector('[data-e=gren]'));else{renaming=e.dataset.id;render()}},
  gdel:e=>{const g=e.dataset.id;if(!arm('g'+g))return;const ids=new Set(descIds(g));S.todo.groups=S.todo.groups.filter(x=>!ids.has(x.id));S.todo.items=S.todo.items.filter(i=>!ids.has(i.g));save();toast('Group deleted');render()},
@@ -4546,6 +4583,19 @@ const A={
  plX:()=>hide('plS'),
  plClr:()=>{holSes(plK).forEach(i=>{if(!i.d&&i.tp)i.tp=i.tp.filter(x=>!plIds.includes(x))});hide('plS');hSelOn=false;hSel.clear();save();toast('Taken off the plan');render()},
  plSave:()=>{const d=$('plD').value;if(!d)return $('plD').focus();holSes(plK).forEach(i=>{if(!i.d&&i.tp&&i.id!=plTo)i.tp=i.tp.filter(x=>!plIds.includes(x))});let it=plTo&&S.todo.items.find(i=>i.id==plTo&&i.due==d&&!i.d);if(!it){it={id:uid(),t:`${TL[plK]} revision`,s:plK,due:d,ses:1,d:0};S.todo.items.push(it)}it.tp=it.tp||[];plIds.forEach(id=>{if(!it.tp.includes(id))it.tp.push(id)});const N=plIds.length;hide('plS');hSelOn=false;hSel.clear();plTo='';save();toast(`${N>1?N+' topics planned':'Planned'} for ${fmtD(d)}${it.tp.length>N?'':' as a new task'}`);render()},
+ pqNew:()=>openPQ(KS.includes(U.tab)?U.tab:'m'),pqEd:e=>openPQ(U.tab,e.dataset.id),pqX:()=>hide('pqS'),
+ pqSave:()=>{const k=pqK,g=$('pqG').value.trim(),m=$('pqM').value.trim(),lines=$('pqX').value.split('\n').map(s=>s.trim().replace(/^[-•*]\s*/,'')).filter(Boolean);
+  if((g==='')!=(m===''))return toast(g===''?'Add the marks you got':'Add what it was out of');
+  if(g!==''&&(!(+m>0)||+g<0))return toast('Check the marks');if(g!==''&&+g>+m)return toast('Marks got can’t be more than the total');
+  if(g===''&&!lines.length)return toast('Add your marks or a gap');
+  let x=pqId&&S.pq.find(y=>y.id==pqId);if(!x){x={id:uid(),s:k,gp:[]};S.pq.push(x)}
+  const old=(x.gp||[]).slice();x.gp=lines.map(t=>{const j=old.findIndex(o=>o.t==t);return j>=0?old.splice(j,1)[0]:{id:uid(),t,d:0}});
+  Object.assign(x,{u:$('pqU').value,n:$('pqN').value.trim(),dt:$('pqD').value,g:g===''?'':+g,m:m===''?'':+m});
+  U.pqu=U.pqu||{};U.pqu[k]=x.u;delete U.open['pqc'+k];saveUI();hide('pqS');save();const p=pctOf(x.g,x.m),ng=x.gp.length,gs=`${ng} gap${ng==1?'':'s'}`;
+  toast(pqId?'Saved':p!=null?`Logged ${p}%${ng?' and '+gs:''}`:`Logged ${gs}`);render()},
+ pqDel:e=>{if(e.dataset.arm!='1'){e.dataset.arm='1';e.textContent='Delete?';e.classList.add('arm');return}const j=S.pq.findIndex(y=>y.id==pqId);hide('pqS');if(j<0)return;const x=S.pq.splice(j,1)[0];save();render();toast('Deleted',()=>{S.pq.splice(Math.min(j,S.pq.length),0,x);save();render()})},
+ pqGap:e=>{const[x,g]=pqGap(e.dataset.id);if(!g)return;g.d=g.d?0:1;S.todo.items.forEach(i=>{if(i.gid==g.id&&!!i.d!=!!g.d)markD(i,g.d)});save();toast(g.d?'Gap fixed':'Back on your gaps');render()},
+ pqTodo:e=>{const[x,g]=pqGap(e.dataset.id);if(!g)return;const ex=S.todo.items.find(i=>i.gid==g.id);if(ex){S.todo.items=S.todo.items.filter(i=>i!==ex);toast('Removed from to-do')}else{const it={id:uid(),t:'Fix: '+g.t,s:x.s,gid:g.id,d:0,note:`A gap from ${x.n||'practice questions'}${x.dt?' on '+fmtD(x.dt,1):''}.`};if(x.u)it.sub=x.u;S.todo.items.push(it);toast(`Added to ${TL[x.s]} to-do`)}save();render()},
  undo:()=>{const f=undoFn;undoFn=null;$('toast').classList.remove('show');if(f)f()},
  dyRm:e=>delTask(e.dataset.id),
  shClose:()=>hide('sheet'),shGo:()=>shGo&&shGo()};
@@ -4658,7 +4708,7 @@ function saveMark(i){const x=S.tests.find(t=>t.id==i.dataset.id);if(!x)return;co
  renderResults(x.s);const hdr=i.closest('.tst').querySelector('.cnts .sc');if(hdr&&sc){hdr.textContent=`Scored ${sc.p}%`;hdr.className=`cnt sc ${band(sc.p)}`}else if(!hdr&&sc)setTimeout(()=>{const a=document.activeElement,ds=a&&a.dataset&&a.dataset.e?{...a.dataset}:null;renderTests(x.s);if(ds){const n=document.querySelector(`[data-e="${ds.e}"][data-id="${ds.id}"][data-f="${ds.f}"]`+(ds.u?`[data-u="${ds.u}"]`:''));if(n)n.focus()}},0)}
 document.addEventListener('change',e=>{const i=e.target;if(i.dataset.e=='rs'||i.dataset.e=='rt')return saveMark(i);if(i.dataset.e=='pp'||i.dataset.e=='mkb')return saveMk(i);if(i.dataset.e=='ren'){const v=i.value.trim();const r=find(U.tab,i.dataset.id);if(r&&v){r.n.t=v;save()}}else if(i.id=='cs'){U.cs=i.value;saveUI()}else if(i.id=='ntD'){ntChips();ntInfo()}else if(i.id=='plD'){plChips&&plChips()}else if(i.id=='ntU'){ntSubs();ntInfo()}else if(i.id=='holA'||i.id=='holB'){const a=$('holA').value,b=$('holB').value;if(a&&b&&a<=b&&daysTo(b)-daysTo(a)<62){S.hol={a,b};save();render()}else toast('Pick a first day before the last day')}});
 document.addEventListener('focusout',e=>{const i=e.target;if(i.dataset&&i.dataset.e=='gren'&&renaming)setTimeout(()=>{if(renaming==i.dataset.id&&document.contains(i))commitG(i)},150)});
-document.addEventListener('keydown',e=>{const i=e.target;if(e.key=='Escape'){hide('sheet');hide('sch');hide('addS');hide('tstS');hide('inS');hide('noteS');hide('newS');hide('setS');hide('dayS');hide('sesS');hide('plS');hide('calS');return}if(e.key!='Enter')return;if(i.dataset.enter){e.preventDefault();A[i.dataset.enter](i)}else if(i.dataset.e=='gren'){e.preventDefault();commitG(i)}else if(i.dataset.e=='ren')i.blur()});
+document.addEventListener('keydown',e=>{const i=e.target;if(e.key=='Escape'){hide('sheet');hide('sch');hide('addS');hide('tstS');hide('inS');hide('noteS');hide('newS');hide('setS');hide('dayS');hide('sesS');hide('plS');hide('calS');hide('pqS');return}if(e.key!='Enter')return;if(i.dataset.enter){e.preventDefault();A[i.dataset.enter](i)}else if(i.dataset.e=='gren'){e.preventDefault();commitG(i)}else if(i.dataset.e=='ren')i.blur()});
 $('q').addEventListener('input',e=>{q=e.target.value.trim().toLowerCase();renderSubj(U.tab)});
 $('exam').addEventListener('change',e=>{S.exam[U.tab]=e.target.value;save();render()});
 /* ---------- cloud sync (artifact storage) ---------- */
@@ -4780,13 +4830,6 @@ addEventListener('touchend',e=>{const s=swp;swp=null;if(!s||evD||cvJust>s.t)retu
 mergeNew();if(nameSes())save();render();
 })();
 </script>
-
-
-
-
-
-
-
 
 </body>
 </html>
