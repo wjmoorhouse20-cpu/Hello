@@ -4469,7 +4469,7 @@ const A={
  addtask:()=>{const v=val('nt');if(!v)return;S.todo.items.push({id:uid(),t:v,s:U.tt,d:0});save();render();$('nt').focus()},
  addgt:e=>{const g=e.dataset.id,v=val('gt-'+g);if(!v)return;S.todo.items.push({id:uid(),t:v,g,s:S.todo.groups.find(x=>x.id==g).s,d:0});save();render();$('gt-'+g).focus()},
  addgrp:()=>{const v=val('ng');if(!v)return;const g={id:uid(),name:v,s:U.tt};S.todo.groups.push(g);U.open[g.id]=1;ngOpen=false;saveUI();save();render()},
- tick:e=>{const t=S.todo.items.find(i=>i.id==e.dataset.id);if(t){markD(t,t.d?0:1);linkTick(t);if(t.fid){const f=findF(t.fid)[1];if(f)f.d=t.d}if(t.gid){const g=pqGap(t.gid)[1];if(g)g.d=t.d}if(t.d&&t.act&&t.pid)toast(`${ACT[t.act][1]} ticked off. Moved to Done.`);else if(t.d)toast('Moved to Done');save();render()}},
+ tick:e=>A.cvTick(e),
  rmtask:e=>delTask(e.dataset.id),
  gren:e=>{if(renaming==e.dataset.id)commitG($('todo').querySelector('[data-e=gren]'));else{renaming=e.dataset.id;render()}},
  gdel:e=>{const g=e.dataset.id;if(!arm('g'+g))return;const ids=new Set(descIds(g));S.todo.groups=S.todo.groups.filter(x=>!ids.has(x.id));S.todo.items=S.todo.items.filter(i=>!ids.has(i.g));save();toast('Group deleted');render()},
@@ -4496,7 +4496,7 @@ const A={
  ftick:e=>{const[x,f]=findF(e.dataset.f);if(!f)return;f.d=f.d?0:1;S.todo.items.forEach(i=>{if(i.fid==f.id&&i.d!=f.d){markD(i,f.d);linkTick(i)}});save();render()},
  fdel:e=>{const x=S.tests.find(t=>t.id==e.dataset.id);x.focus=x.focus.filter(f=>f.id!=e.dataset.f);save();render()},
  ftodo:e=>{const[x,f]=findF(e.dataset.f);if(!f)return;const ex=S.todo.items.find(i=>i.fid==f.id);if(ex){S.todo.items=S.todo.items.filter(i=>i!==ex);toast('Removed from to-do')}else{S.todo.items.push({id:uid(),t:`${f.t} (${x.name})`,s:x.s,fid:f.id,d:f.d||0});toast(`Added to ${TL[x.s]} to-do`)}save();render()},
- dgtick:e=>{const ids=new Set(descIds(e.dataset.id)),its=S.todo.items.filter(i=>ids.has(i.g)&&i.due==(e.dataset.day||U.day)),v=its.every(i=>i.d)?0:1;its.forEach(i=>{if(i.d!=v){markD(i,v);linkTick(i)}});save();render()},
+ dgtick:e=>{const ids=new Set(descIds(e.dataset.id)),its=S.todo.items.filter(i=>ids.has(i.g)&&i.due==(e.dataset.day||U.day)),v=its.every(i=>i.d)?0:1;its.forEach(i=>{if(i.d!=v){markD(i,v);linkTick(i);if(!v)ckUndo(i)}});save();render();if(v&&its.length==1)ckOpen(its[0].id);else if(v)toast(`${its.length} tasks ticked off`)},
  day:e=>{U.day=e.dataset.d;U.mon=U.day.slice(0,7);saveUI();render();if(e.dataset.from)A.dayS(e)},
  mon:e=>{const[y,m]=U.mon.split('-').map(Number),d=new Date(y,m-1+ +e.dataset.v,1);U.mon=ymd(d).slice(0,7);saveUI();render()},
  addday:()=>{const v=val('ct');if(!v)return;U.cs=$('cs').value;saveUI();S.todo.items.push({id:uid(),t:v,s:U.cs,due:U.day,d:0});save();render();$('ct').focus()},
@@ -4593,8 +4593,8 @@ const A={
  seTick:e=>{const i=S.todo.items.find(x=>x.id==seId);if(!i)return;const id=e.dataset.id,ids=[...sesel],was=seDone(i,id);
   if(i.d)ids.forEach(x=>{if(S.mk.cov[x]==null)S.mk.cov[x]=1});S.mk.cov[id]=was?0:1;
   if(!(i.tp||[]).includes(id)){i.tp=i.tp||[];i.tp.push(id)}
-  const all=ids.every(x=>seDone(i,x));let m='';if(all&&!i.d){markD(i,1);m='All topics done. Task ticked off'}else if(!all&&i.d){markD(i,0);m='Task back on your list'}
-  save();renderSes();render();toast(m||(was?'Not done yet':'Ticked off'))},
+  const all=ids.every(x=>seDone(i,x));let m='';if(all&&!i.d){markD(i,1);m='All topics done. Task ticked off'}else if(!all&&i.d){markD(i,0);ckUndo(i);m='Task back on your list'}
+  save();renderSes();render();toast(m||(was?'Not done yet':'Ticked off'));if(all&&i.d&&m)ckOpen(i.id)},
  seSave:()=>{const i=S.todo.items.find(x=>x.id==seId);hide('sesS');if(!i)return;const nt=$('seTt').value.trim();if(nt&&nt!=i.t){i.t=nt;delete i.an}const v=$('seN').value.replace(/\s+$/,'');if(v)i.note=v;else delete i.note;if(sesel.size)i.tp=[...sesel];else delete i.tp;whenRead(i,'se');save();toast('Saved');render()},
  seDel:e=>{if(e.dataset.arm!='1'){e.dataset.arm='1';e.textContent='Remove?';e.classList.add('arm');return}const i=S.todo.items.find(x=>x.id==seId);hide('sesS');if(!i)return;const j=S.todo.items.indexOf(i);S.todo.items.splice(j,1);save();render();toast(`Removed ${TL[i.s]} from ${i.due?fmtD(i.due):'your list'}`,()=>{S.todo.items.splice(Math.min(j,S.todo.items.length),0,i);save();render()})},
  seX:()=>hide('sesS'),
@@ -4866,6 +4866,7 @@ addEventListener('touchend',e=>{const s=swp;swp=null;if(!s||evD||cvJust>s.t)retu
 
 /* tick off from the calendar: choose what's next (look over again, questions, finished) and keep a log of it */
 let ckE=null,ckO='',ckW=3;
+function ckUndo(t){const nx=S.ck.filter(c=>c.tid==t.id).map(c=>c.nid);S.todo.items=S.todo.items.filter(i=>!(nx.includes(i.id)&&!i.d));S.ck=S.ck.filter(c=>c.tid!=t.id)}
 const CKO={r:['Look over again','Adds a task to go over it again'],q:['Questions','Adds a task to do practice questions on it'],f:['Finished','Nothing more to do on this']},CKL={r:'Look over',q:'Questions',f:'Finished'};
 const ckBase=t=>String(t||'').replace(/^(Look over|Questions|Revise|Learn|Notes|Ready|Fix): /i,'');
 function ckOpen(tid,cid){const c=cid&&S.ck.find(x=>x.id==cid),t=S.todo.items.find(i=>i.id==(c?c.tid:tid));if(!c&&!t)return;
@@ -4882,7 +4883,7 @@ function ckLog(){const A0=S.ck.slice().sort((a,b)=>(b.dt||'').localeCompare(a.dt
  ${L.length>4?`<button class="more" data-a="ckAll">${U.ckAll?'Show less':`Show all ${L.length}`}</button>`:''}</div>`}
 Object.assign(A,{
  cvTick:e=>{const t=S.todo.items.find(i=>i.id==e.dataset.id);if(!t)return;markD(t,t.d?0:1);linkTick(t);if(t.fid){const f=findF(t.fid)[1];if(f)f.d=t.d}if(t.gid){const g=pqGap(t.gid)[1];if(g)g.d=t.d}
-  if(!t.d){const nx=S.ck.filter(c=>c.tid==t.id).map(c=>c.nid);S.todo.items=S.todo.items.filter(i=>!(nx.includes(i.id)&&!i.d));S.ck=S.ck.filter(c=>c.tid!=t.id);save();toast('Marked not done');return render()}save();render();ckOpen(t.id)},
+  if(!t.d){ckUndo(t);save();toast('Marked not done');return render()}save();render();ckOpen(t.id)},
  ckO:e=>{ckO=e.dataset.v;ckFill()},
  ckW:e=>{ckW=+e.dataset.v;ckFill()},
  ckX:()=>{hide('ckS');ckE=null},
