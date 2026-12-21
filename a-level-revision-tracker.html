@@ -4438,7 +4438,7 @@ const A={
  edit:()=>{hide('setS');edit=!edit;render();scrollTo(0,0)},
  tog:e=>{const id=e.dataset.id;if(U.open[id])delete U.open[id];else U.open[id]=1;saveUI();save();render()},
  flt:e=>{U.flt=e.dataset.f;saveUI();render()},
- set:e=>{const id=e.dataset.id,f=e.dataset.f,v=P(id)[f]?0:1,pid=BITP[id],ch=setFlag(id,f,v,1),ad=v?autoDone(f):0;save();render();if(ad)toast(`All parts done: ${ad} task${ad==1?'':'s'} ticked off`);else if(pid&&ch.includes(f))toast(v?`Every part done: ${ptRef(pid)} ticked ${FN[f]}`:`${ptRef(pid)} is no longer ticked ${FN[f]}`);else if(!pid&&BITS[id])toast(`${FN[f]} ${v?'ticked':'unticked'} on all ${BITS[id].length} parts`)},
+ set:e=>{const id=e.dataset.id,f=e.dataset.f,v=P(id)[f]?0:1,pid=BITP[id],ch=setFlag(id,f,v,1),ad=v?autoDone(f):0;save();render();{const key='pt:'+id+':'+f,k=kOfPt(id),p=BITP[id]||id,u=k&&parentOf(k,p);if(!v){ckUndoK(key);save();render()}else if(k){const nm=ptName(id)||'Spec point';setTimeout(()=>ckAsk({key,t:`${nm} · ${FN[f]}`,s:k,src:Object.assign({pid:p},u?{sub:u.id}:{})}),0)}}if(ad)toast(`All parts done: ${ad} task${ad==1?'':'s'} ticked off`);else if(pid&&ch.includes(f))toast(v?`Every part done: ${ptRef(pid)} ticked ${FN[f]}`:`${ptRef(pid)} is no longer ticked ${FN[f]}`);else if(!pid&&BITS[id])toast(`${FN[f]} ${v?'ticked':'unticked'} on all ${BITS[id].length} parts`)},
  dot:e=>{const id=e.dataset.id,pid=BITP[id];
   if(pid){setC(id,((P(id).c||0)+1)%4);const u=uniC(BITS[pid].map(x=>x.id));if(u>=0)setC(pid,u);save();return render()}
   const n=nodeOf(id);if(!n)return;const ids=rIds(n),u=uniC(ids),c=u<0?1:(u+1)%4,old=ids.map(x=>[x,P(x).c||0]),N=ids.length-1;
@@ -4493,10 +4493,10 @@ const A={
  ttodo:e=>openAdd(curK(),0,0,e.dataset.id),
  fadd:e=>{const x=S.tests.find(t=>t.id==e.dataset.id),v=val('tf-'+x.id);if(!v)return;x.focus.push({id:uid(),t:v,d:0});save();render();$('tf-'+x.id).focus()},
  fsug:e=>{const x=S.tests.find(t=>t.id==e.dataset.id),pid=e.dataset.p,u=parentOf(x.s,pid),n=u.c.find(y=>y.id==pid);x.focus.push({id:uid(),t:'Revise '+ptLab(u,n),pid,d:0});save();toast('Added to focus list');render()},
- ftick:e=>{const[x,f]=findF(e.dataset.f);if(!f)return;f.d=f.d?0:1;S.todo.items.forEach(i=>{if(i.fid==f.id&&i.d!=f.d){markD(i,f.d);linkTick(i)}});save();render()},
+ ftick:e=>{const[x,f]=findF(e.dataset.f);if(!f)return;f.d=f.d?0:1;S.todo.items.forEach(i=>{if(i.fid==f.id&&i.d!=f.d){markD(i,f.d);linkTick(i)}});save();render();const key='f:'+f.id;if(!f.d){ckUndoK(key);save();render()}else ckAsk({key,t:f.t,s:x.s,src:f.pid?{pid:f.pid}:{}})},
  fdel:e=>{const x=S.tests.find(t=>t.id==e.dataset.id);x.focus=x.focus.filter(f=>f.id!=e.dataset.f);save();render()},
  ftodo:e=>{const[x,f]=findF(e.dataset.f);if(!f)return;const ex=S.todo.items.find(i=>i.fid==f.id);if(ex){S.todo.items=S.todo.items.filter(i=>i!==ex);toast('Removed from to-do')}else{S.todo.items.push({id:uid(),t:`${f.t} (${x.name})`,s:x.s,fid:f.id,d:f.d||0});toast(`Added to ${TL[x.s]} to-do`)}save();render()},
- dgtick:e=>{const ids=new Set(descIds(e.dataset.id)),its=S.todo.items.filter(i=>ids.has(i.g)&&i.due==(e.dataset.day||U.day)),v=its.every(i=>i.d)?0:1;its.forEach(i=>{if(i.d!=v){markD(i,v);linkTick(i);if(!v)ckUndo(i)}});save();render();if(v&&its.length==1)ckOpen(its[0].id);else if(v)toast(`${its.length} tasks ticked off`)},
+ dgtick:e=>{const ids=new Set(descIds(e.dataset.id)),its=S.todo.items.filter(i=>ids.has(i.g)&&i.due==(e.dataset.day||U.day)),v=its.every(i=>i.d)?0:1;its.forEach(i=>{if(i.d!=v){markD(i,v);linkTick(i);if(!v)ckUndo(i)}});const day=e.dataset.day||U.day,key='grp:'+e.dataset.id+':'+day,G=S.todo.groups.find(x=>x.id==e.dataset.id);if(!v)ckUndoK(key);save();render();if(v&&its.length==1)ckOpen(its[0].id);else if(v&&G)ckAsk({key,t:`${G.name} · ${its.length} tasks`,s:G.s})},
  day:e=>{U.day=e.dataset.d;U.mon=U.day.slice(0,7);saveUI();render();if(e.dataset.from)A.dayS(e)},
  mon:e=>{const[y,m]=U.mon.split('-').map(Number),d=new Date(y,m-1+ +e.dataset.v,1);U.mon=ymd(d).slice(0,7);saveUI();render()},
  addday:()=>{const v=val('ct');if(!v)return;U.cs=$('cs').value;saveUI();S.todo.items.push({id:uid(),t:v,s:U.cs,due:U.day,d:0});save();render();$('ct').focus()},
@@ -4554,7 +4554,7 @@ const A={
  inX:()=>hide('inS'),
  inSave:()=>{const k=inK;S.mk.ch[k]=1;tree(k).forEach(sc=>sc.c.forEach(u=>{if(insel.has(u.id))delete S.mk.out[u.id];else S.mk.out[u.id]=1}));hide('inS');save();toast(`${insel.size} ${SUB[k].n} topic${insel.size==1?' is':'s are'} in your mocks`);render()},
  hk:e=>{U.hk=e.dataset.v;hSel.clear();saveUI();render()},
- hcov:e=>{const id=e.dataset.id,k=e.dataset.k,c=covOf(id,holSes(k));S.mk.cov[id]=c?0:1;save();toast(c?'Marked as not covered':'Covered');render()},
+ hcov:e=>{const id=e.dataset.id,k=e.dataset.k,c=covOf(id,holSes(k));S.mk.cov[id]=c?0:1;save();toast(c?'Marked as not covered':'Covered');render();const key='cov:'+id;if(c){ckUndoK(key);save();render()}else{const r=subName(k,id);ckAsk({key,t:(r?shortT(r[1].t):'Topic')+' · Covered',s:k,src:{sub:id}})}},
  hSpread:e=>{const k=e.dataset.v,H=hol(),t=today(),ses=holSes(k),planned=new Set(ses.flatMap(i=>i.tp||[])),todo=mockIds(k).filter(id=>!covOf(id,ses)&&!planned.has(id));
   const days=[];for(let x=H.a>t?H.a:t;x<=H.b;x=addD(x,1)){if(offOf(x)==2)continue;if(ses.some(i=>i.due==x&&i.d))continue;days.push(x)}
   if(!days.length)return toast('No free days left in the holidays');if(!todo.length)return toast('Everything is already planned');
@@ -4594,7 +4594,7 @@ const A={
   if(i.d)ids.forEach(x=>{if(S.mk.cov[x]==null)S.mk.cov[x]=1});S.mk.cov[id]=was?0:1;
   if(!(i.tp||[]).includes(id)){i.tp=i.tp||[];i.tp.push(id)}
   const all=ids.every(x=>seDone(i,x));let m='';if(all&&!i.d){markD(i,1);m='All topics done. Task ticked off'}else if(!all&&i.d){markD(i,0);ckUndo(i);m='Task back on your list'}
-  save();renderSes();render();toast(m||(was?'Not done yet':'Ticked off'));if(all&&i.d&&m)ckOpen(i.id)},
+  save();renderSes();render();toast(m||(was?'Not done yet':'Ticked off'));const key='cov:'+id;if(was){ckUndoK(key);save();render()}if(all&&i.d&&m)ckOpen(i.id);else if(!was){const r=subName(i.s,id);ckAsk({key,t:(r?shortT(r[1].t):'Topic')+' · Covered',s:i.s,src:{sub:id}})}},
  seSave:()=>{const i=S.todo.items.find(x=>x.id==seId);hide('sesS');if(!i)return;const nt=$('seTt').value.trim();if(nt&&nt!=i.t){i.t=nt;delete i.an}const v=$('seN').value.replace(/\s+$/,'');if(v)i.note=v;else delete i.note;if(sesel.size)i.tp=[...sesel];else delete i.tp;whenRead(i,'se');save();toast('Saved');render()},
  seDel:e=>{if(e.dataset.arm!='1'){e.dataset.arm='1';e.textContent='Remove?';e.classList.add('arm');return}const i=S.todo.items.find(x=>x.id==seId);hide('sesS');if(!i)return;const j=S.todo.items.indexOf(i);S.todo.items.splice(j,1);save();render();toast(`Removed ${TL[i.s]} from ${i.due?fmtD(i.due):'your list'}`,()=>{S.todo.items.splice(Math.min(j,S.todo.items.length),0,i);save();render()})},
  seX:()=>hide('sesS'),
@@ -4621,7 +4621,7 @@ const A={
   U.pqu=U.pqu||{};U.pqu[k]=x.u;delete U.open['pqc'+k];saveUI();hide('pqS');save();const p=pctOf(x.g,x.m),ng=x.gp.length,gs=`${ng} gap${ng==1?'':'s'}`;
   toast(pqId?'Saved':p!=null?`Logged ${p}%${ng?' and '+gs:''}`:`Logged ${gs}`);render()},
  pqDel:e=>{if(e.dataset.arm!='1'){e.dataset.arm='1';e.textContent='Delete?';e.classList.add('arm');return}const j=S.pq.findIndex(y=>y.id==pqId);hide('pqS');if(j<0)return;const x=S.pq.splice(j,1)[0];save();render();toast('Deleted',()=>{S.pq.splice(Math.min(j,S.pq.length),0,x);save();render()})},
- pqGap:e=>{const[x,g]=pqGap(e.dataset.id);if(!g)return;g.d=g.d?0:1;S.todo.items.forEach(i=>{if(i.gid==g.id&&!!i.d!=!!g.d)markD(i,g.d)});save();toast(g.d?'Gap fixed':'Back on your gaps');render()},
+ pqGap:e=>{const[x,g]=pqGap(e.dataset.id);if(!g)return;g.d=g.d?0:1;S.todo.items.forEach(i=>{if(i.gid==g.id&&!!i.d!=!!g.d)markD(i,g.d)});save();toast(g.d?'Gap fixed':'Back on your gaps');render();const key='gap:'+g.id;if(!g.d){ckUndoK(key);save();render()}else ckAsk({key,t:g.t,s:x.s,src:x.u?{sub:x.u}:{}})},
  pqTodo:e=>{const[x,g]=pqGap(e.dataset.id);if(!g)return;const ex=S.todo.items.find(i=>i.gid==g.id);if(ex){S.todo.items=S.todo.items.filter(i=>i!==ex);toast('Removed from to-do')}else{const it={id:uid(),t:'Fix: '+g.t,s:x.s,gid:g.id,d:0,note:`A gap from ${x.n||'practice questions'}${x.dt?' on '+fmtD(x.dt,1):''}.`};if(x.u)it.sub=x.u;S.todo.items.push(it);toast(`Added to ${TL[x.s]} to-do`)}save();render()},
  undo:()=>{const f=undoFn;undoFn=null;$('toast').classList.remove('show');if(f)f()},
  dyRm:e=>delTask(e.dataset.id),
@@ -4866,11 +4866,16 @@ addEventListener('touchend',e=>{const s=swp;swp=null;if(!s||evD||cvJust>s.t)retu
 
 /* tick off from the calendar: choose what's next (look over again, questions, finished) and keep a log of it */
 let ckE=null,ckO='',ckW=3;
-function ckUndo(t){const nx=S.ck.filter(c=>c.tid==t.id).map(c=>c.nid);S.todo.items=S.todo.items.filter(i=>!(nx.includes(i.id)&&!i.d));S.ck=S.ck.filter(c=>c.tid!=t.id)}
+function ckUndoK(key){const nx=S.ck.filter(c=>c.tid==key).map(c=>c.nid);S.todo.items=S.todo.items.filter(i=>!(nx.includes(i.id)&&!i.d));S.ck=S.ck.filter(c=>c.tid!=key)}
+const ckUndo=t=>ckUndoK(t.id);
+/* the same pop-up for things that aren't tasks: spec points, covered topics, focus items, gaps, a whole group */
+const ckAsk=x=>ckOpen(null,null,x);
+const kOfPt=id=>{const p=BITP[id]||id;return KS.find(k=>parentOf(k,p))};
+function ptName(id){if(BITT[id])return BITT[id];const t=PTT[id];return t?ptRef(id)+' '+ptShort(t):''}
 const CKO={r:['Look over again','Adds a task to go over it again'],q:['Questions','Adds a task to do practice questions on it'],f:['Finished','Nothing more to do on this']},CKL={r:'Look over',q:'Questions',f:'Finished'};
-const ckBase=t=>String(t||'').replace(/^(Look over|Questions|Revise|Learn|Notes|Ready|Fix): /i,'');
-function ckOpen(tid,cid){const c=cid&&S.ck.find(x=>x.id==cid),t=S.todo.items.find(i=>i.id==(c?c.tid:tid));if(!c&&!t)return;
- ckE={tid:c?c.tid:tid,cid:c?c.id:null,t:c?c.t:t.t,s:c?c.s:t.s};ckO=c?c.o:'';ckW=c&&c.w!=null?c.w:3;
+const ckBase=t=>String(t||'').replace(/^(Look over|Questions|Revise|Learn|Notes|Ready|Fix): /i,'').replace(/ · (Covered|Learnt|Notes|Qs|Ready|\d+ tasks)$/,'');
+function ckOpen(tid,cid,x){const c=cid&&S.ck.find(y=>y.id==cid),t=!x&&S.todo.items.find(i=>i.id==(c?c.tid:tid));if(!c&&!t&&!x)return;
+ ckE=x&&!c?{tid:x.key,cid:null,t:x.t,s:x.s,src:x.src||{}}:{tid:c?c.tid:tid,cid:c?c.id:null,t:c?c.t:t.t,s:c?c.s:t.s,src:c&&c.src};ckO=c?c.o:'';ckW=c&&c.w!=null?c.w:3;
  $('ckH').textContent=c?'What next?':'Ticked off ✓';$('ckT').textContent=ckE.t;$('ckDel').hidden=!c;ckFill();$('ckS').hidden=false}
 function ckFill(){$('ckA').innerHTML=Object.entries(CKO).map(([k,[l,d]])=>`<button class="${ckO==k?'on':''}" data-a="ckO" data-v="${k}" aria-pressed="${ckO==k}">${l}<small>${d}</small></button>`).join('');
  $('ckWw').hidden=!ckO||ckO=='f';$('ckW').innerHTML=[[1,'Tomorrow'],[3,'In 3 days'],[7,'In a week'],[0,'No date']].map(([n,l])=>`<button class="${ckW==n?'on':''}" data-a="ckW" data-v="${n}" aria-pressed="${ckW==n}">${l}</button>`).join('');$('ckGo').disabled=!ckO}
@@ -4893,9 +4898,9 @@ Object.assign(A,{
  ckDel:()=>{if(!ckE||!ckE.cid)return;const c=S.ck.find(x=>x.id==ckE.cid);if(c&&c.nid)S.todo.items=S.todo.items.filter(i=>!(i.id==c.nid&&!i.d));S.ck=S.ck.filter(x=>x!==c);hide('ckS');ckE=null;save();toast('Removed from log');render()},
  ckSave:()=>{if(!ckE||!ckO)return;let c=ckE.cid&&S.ck.find(x=>x.id==ckE.cid);
   if(c&&c.nid&&(c.o!=ckO||(c.w??3)!=ckW)){S.todo.items=S.todo.items.filter(i=>!(i.id==c.nid&&!i.d));delete c.nid}
-  if(!c){S.ck=S.ck.filter(x=>x.tid!=ckE.tid);c={id:uid(),tid:ckE.tid,t:ckE.t,s:ckE.s,dt:today()};S.ck.push(c)}
+  if(!c){S.ck=S.ck.filter(x=>x.tid!=ckE.tid);c={id:uid(),tid:ckE.tid,t:ckE.t,s:ckE.s,dt:today()};if(ckE.src)c.src=ckE.src;S.ck.push(c)}
   c.o=ckO;if(ckO=='f')delete c.w;else c.w=ckW;let m='Logged as finished';
-  if(ckO!='f'&&!c.nid){const src=S.todo.items.find(i=>i.id==c.tid)||{},n={id:uid(),t:(ckO=='q'?'Questions: ':'Look over: ')+ckBase(c.t),s:c.s,d:0};['sub','bt','pid'].forEach(f=>{if(src[f])n[f]=src[f]});if(ckO=='q'&&src.pid)n.act='q';
+  if(ckO!='f'&&!c.nid){const src=S.todo.items.find(i=>i.id==c.tid)||c.src||{},n={id:uid(),t:(ckO=='q'?'Questions: ':'Look over: ')+ckBase(c.t),s:c.s,d:0};['sub','bt','pid'].forEach(f=>{if(src[f])n[f]=src[f]});if(ckO=='q'&&src.pid)n.act='q';
    if(ckW){n.due=addD(today(),ckW);if(src.tm){n.tm=src.tm;if(src.dur)n.dur=src.dur}}S.todo.items.push(n);c.nid=n.id;m=`${CKL[ckO]} added${n.due?' for '+fmtD(n.due):''}`}
   hide('ckS');ckE=null;save();toast(m);render()}
 });
